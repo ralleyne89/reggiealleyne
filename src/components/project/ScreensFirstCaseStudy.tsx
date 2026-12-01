@@ -22,6 +22,17 @@ import SelectionFrame from "./SelectionFrame";
 import TechNoirInteractiveDemo from "./TechNoirInteractiveDemo";
 import AppPhoneDemo from "./AppPhoneDemo";
 import { getAppDemo } from "@/config/appDemos";
+import { getCaseStudyUx } from "@/config/caseStudyUx";
+import { CONTACT_EMAIL } from "@/config/contact";
+import {
+  UxAccessibility,
+  UxChapter,
+  UxNextSteps,
+  UxOverview,
+  UxPrototypeLink,
+  UxStarting,
+  UxUnderstanding,
+} from "./CaseStudyUxSections";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -48,6 +59,8 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
   const narrative = getCaseStudyNarrative(project.slug);
   const tldr = getCaseStudyTldr(project.slug);
   const impact = getCaseStudyImpact(project.slug);
+  const ux = getCaseStudyUx(project.slug);
+  const appDemo = getAppDemo(project.slug);
 
   const steps = useMemo(() => {
     const screens = getPlatformScreens(project);
@@ -71,7 +84,9 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
 
   const meta = [
     { label: "Role", value: role },
-    { label: "Year", value: project.year },
+    ux
+      ? { label: "Timeline", value: ux.duration || project.year }
+      : { label: "Year", value: project.year },
     { label: "Built with", value: tools.join(", ") },
   ].filter((item) => Boolean(item.value));
 
@@ -152,6 +167,35 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
           }),
       });
 
+      // Chapter rules draw across as each chapter arrives.
+      gsap.utils.toArray<HTMLElement>("[data-ux-rule]").forEach((rule) => {
+        gsap.fromTo(
+          rule,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: { trigger: rule, start: "top 90%", end: "top 55%", scrub: SCRUB.tight },
+          },
+        );
+      });
+
+      // The journey line fills as the steps scroll past.
+      gsap.utils.toArray<HTMLElement>("[data-ux-journey]").forEach((journey) => {
+        const line = journey.querySelector("[data-ux-line]");
+        if (!line) return;
+        gsap.fromTo(
+          line,
+          { scaleX: 0, scaleY: 0 },
+          {
+            scaleX: 1,
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: { trigger: journey, start: "top 80%", end: "bottom 60%", scrub: SCRUB.base },
+          },
+        );
+      });
+
       // Proof band: the project name drifts behind the figures.
       gsap.fromTo(
         "[data-cs-drift]",
@@ -202,6 +246,78 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
       context.revert();
     };
   }, [project.slug, shouldReduceMotion]);
+
+  const walkthrough = (
+    steps.length > 0 ? (
+        <section className="cs-walk" aria-labelledby="cs-walk-title" data-layer="Walkthrough">
+          <div className="cs-shell cs-shell--wide cs-walk__grid">
+            <div className="cs-walk__stage" aria-hidden="true">
+              <SelectionFrame
+                label={
+                  isGenericLabel(steps[activeStep]?.label || "")
+                    ? `Screen ${padIndex(activeStep)}`
+                    : steps[activeStep]?.label
+                }
+              >
+                <div className="cs-stage">
+                  {steps.map((step, index) => (
+                    <img
+                      key={step.src}
+                      src={step.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className={cn(
+                        "cs-stage__screen",
+                        step.orientation === "tall" && "cs-stage__screen--tall",
+                        index === activeStep && "is-active",
+                      )}
+                    />
+                  ))}
+                </div>
+              </SelectionFrame>
+              <p className="cs-stage__count">
+                <span>{padIndex(activeStep)}</span> / {padIndex(steps.length - 1)}
+              </p>
+            </div>
+
+            <div className="cs-walk__copy">
+              <p className="cs-eyebrow">{ux ? "Mockups" : "The product"}</p>
+              <h2 id="cs-walk-title" className="cs-h2">
+                {ux ? "The final screens." : "Walk through the screens."}
+              </h2>
+              <ol className="cs-steps">
+                {steps.map((step, index) => {
+                  const generic = isGenericLabel(step.label);
+                  return (
+                    <li
+                      key={step.src}
+                      ref={(element) => {
+                        stepRefs.current[index] = element;
+                      }}
+                      className={cn("cs-step", index === activeStep && "is-active")}
+                    >
+                      <img
+                        src={step.src}
+                        alt={generic ? `${project.title} screen ${index + 1}` : step.label}
+                        loading="lazy"
+                        decoding="async"
+                        className={cn("cs-step__image", step.orientation === "tall" && "cs-step__image--tall")}
+                      />
+                      <p className="cs-index">{padIndex(index)}</p>
+                      <h3 className="cs-step__title">
+                        {generic ? `Screen ${index + 1}` : step.label}
+                      </h3>
+                      {generic ? null : <p className="cs-step__note">{step.note}</p>}
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </div>
+        </section>
+      ) : null
+  );
 
   return (
     <div ref={rootRef} className="cs-page">
@@ -264,7 +380,9 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
 
       {project.slug === "tech-noir" ? <TechNoirInteractiveDemo /> : null}
 
-      {brief.length > 0 ? (
+      {ux ? (
+        <UxOverview ux={ux} problem={tldr?.problem || narrative?.setup} role={role} index={0} />
+      ) : brief.length > 0 ? (
         <section className="cs-shell cs-brief" aria-label="Project brief" data-layer="Brief">
           {brief.map((item, index) => (
             <div key={item.label} className="cs-brief__item" data-cs-reveal>
@@ -285,79 +403,30 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
         </section>
       ) : null}
 
-      {steps.length > 0 ? (
-        <section className="cs-walk" aria-labelledby="cs-walk-title" data-layer="Walkthrough">
-          <div className="cs-shell cs-shell--wide cs-walk__grid">
-            <div className="cs-walk__stage" aria-hidden="true">
-              <SelectionFrame
-                label={
-                  isGenericLabel(steps[activeStep]?.label || "")
-                    ? `Screen ${padIndex(activeStep)}`
-                    : steps[activeStep]?.label
-                }
-              >
-                <div className="cs-stage">
-                  {steps.map((step, index) => (
-                    <img
-                      key={step.src}
-                      src={step.src}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className={cn(
-                        "cs-stage__screen",
-                        step.orientation === "tall" && "cs-stage__screen--tall",
-                        index === activeStep && "is-active",
-                      )}
-                    />
-                  ))}
-                </div>
-              </SelectionFrame>
-              <p className="cs-stage__count">
-                <span>{padIndex(activeStep)}</span> / {padIndex(steps.length - 1)}
-              </p>
-            </div>
-
-            <div className="cs-walk__copy">
-              <p className="cs-eyebrow">The product</p>
-              <h2 id="cs-walk-title" className="cs-h2">
-                Walk through the screens.
-              </h2>
-              <ol className="cs-steps">
-                {steps.map((step, index) => {
-                  const generic = isGenericLabel(step.label);
-                  return (
-                    <li
-                      key={step.src}
-                      ref={(element) => {
-                        stepRefs.current[index] = element;
-                      }}
-                      className={cn("cs-step", index === activeStep && "is-active")}
-                    >
-                      <img
-                        src={step.src}
-                        alt={generic ? `${project.title} screen ${index + 1}` : step.label}
-                        loading="lazy"
-                        decoding="async"
-                        className={cn("cs-step__image", step.orientation === "tall" && "cs-step__image--tall")}
-                      />
-                      <p className="cs-index">{padIndex(index)}</p>
-                      <h3 className="cs-step__title">
-                        {generic ? `Screen ${index + 1}` : step.label}
-                      </h3>
-                      {generic ? null : <p className="cs-step__note">{step.note}</p>}
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {getAppDemo(project.slug) ? (
-        <AppPhoneDemo demo={getAppDemo(project.slug)!} title={project.title} />
-      ) : null}
+      {ux ? (
+        <>
+          <UxUnderstanding slug={project.slug} ux={ux} index={1} />
+          <UxStarting slug={project.slug} ux={ux} index={2} />
+          <UxChapter
+            index={3}
+            id="ux-refining"
+            label="Refining the design"
+            title="From wireframes to the finished product."
+          >
+            {walkthrough}
+            {appDemo ? <AppPhoneDemo demo={appDemo} title={project.title} /> : null}
+            {!appDemo && project.liveUrl ? (
+              <UxPrototypeLink href={project.liveUrl} label={getProjectLiveLabel(project.slug)} />
+            ) : null}
+            <UxAccessibility ux={ux} />
+          </UxChapter>
+        </>
+      ) : (
+        <>
+          {walkthrough}
+          {appDemo ? <AppPhoneDemo demo={appDemo} title={project.title} /> : null}
+        </>
+      )}
 
       <FigmaCanvasSection slug={project.slug} title={project.title} />
 
@@ -366,7 +435,7 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
           {project.title}
         </p>
         <div className="cs-shell cs-proof__inner">
-          <p className="cs-eyebrow cs-eyebrow--on-dark">Proof</p>
+          <p className="cs-eyebrow cs-eyebrow--on-dark">{ux ? "05 / Takeaways · Impact" : "Proof"}</p>
           <h2 id="cs-proof-title" className="cs-h2 cs-h2--on-dark" data-cs-reveal>
             {impact?.title || "What it proved"}
           </h2>
@@ -402,7 +471,15 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
             </ul>
           ) : null}
 
-          {narrative?.reflection ? (
+          {ux ? (
+            <>
+              <div className="cs-reflection" data-cs-reveal>
+                <h3>What I learned</h3>
+                <p>{ux.learned}</p>
+              </div>
+              <UxNextSteps ux={ux} />
+            </>
+          ) : narrative?.reflection ? (
             <div className="cs-reflection" data-cs-reveal>
               <h3>Reflection</h3>
               <p>{narrative.reflection}</p>
@@ -420,6 +497,33 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
               {getProjectLiveLabel(project.slug)}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
+          ) : null}
+
+          {ux ? (
+            <div className="ux-connect" data-cs-reveal>
+              <h3>Let's connect</h3>
+              <p>
+                Want the full Figma file or a walkthrough of how this was built? I'm happy to talk
+                through it.
+              </p>
+              <div className="ux-connect__links">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="cs-link ux-connect__link">
+                  {CONTACT_EMAIL}
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/reggiealleyne"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cs-link ux-connect__link"
+                >
+                  LinkedIn
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <Link to="/work" className="cs-link ux-connect__link">
+                  More work
+                </Link>
+              </div>
+            </div>
           ) : null}
         </div>
       </section>
