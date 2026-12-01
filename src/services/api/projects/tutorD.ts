@@ -90,6 +90,6 @@ export const getTutorDProject = (): ProjectType => {
     methodologies: ["Agile", "User Testing", "Iterative Design"],
     summary: "A distance learning platform supporting student learning in underserved communities through SMS-based technology. The educator-facing web dashboard helps teachers manage student progress, engagement, and communication.",
     date: "2021-06-01",
-    liveUrl: "https://tutord-demo.web.app/"
+    liveUrl: "https://tutord-demo.netlify.app/"
   };
 };
