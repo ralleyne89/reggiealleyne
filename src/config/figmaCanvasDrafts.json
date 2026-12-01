@@ -3009,7 +3009,7 @@
       "x": 200,
       "y": 220,
       "width": 1440,
-      "height": 1589
+      "height": 1616
      },
      {
       "name": "Research / Scope and validation",
@@ -3025,7 +3025,7 @@
       "x": 3580,
       "y": 220,
       "width": 1440,
-      "height": 1600
+      "height": 1591
      },
      {
       "name": "Research / Sources",
@@ -3033,7 +3033,7 @@
       "x": 5120,
       "y": 220,
       "width": 1120,
-      "height": 2895
+      "height": 1837
      },
      {
       "name": "Research / Findings",
@@ -3049,7 +3049,7 @@
       "x": 1740,
       "y": 3535,
       "width": 1440,
-      "height": 1130
+      "height": 1104
      }
     ]
    },
@@ -4010,7 +4010,7 @@
       "x": 200,
       "y": 220,
       "width": 1440,
-      "height": 1526
+      "height": 1286
      },
      {
       "name": "Research / 01B Scope and validation plan",
@@ -4018,7 +4018,7 @@
       "x": 1740,
       "y": 220,
       "width": 1440,
-      "height": 1692
+      "height": 1662
      },
      {
       "name": "Research / 01C Assumptions register",
@@ -4026,7 +4026,7 @@
       "x": 200,
       "y": 2332,
       "width": 1440,
-      "height": 1533
+      "height": 1563
      },
      {
       "name": "Research / 01D Sources",
@@ -4034,7 +4034,7 @@
       "x": 1740,
       "y": 2332,
       "width": 1120,
-      "height": 3200
+      "height": 1891
      },
      {
       "name": "Research / 01E Findings",
@@ -4071,7 +4071,7 @@
       "x": 1040,
       "y": 220,
       "width": 740,
-      "height": 1157
+      "height": 1136
      },
      {
       "name": "Public sitemap",
