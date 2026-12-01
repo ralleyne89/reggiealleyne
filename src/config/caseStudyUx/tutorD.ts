@@ -1,8 +1,8 @@
 import type { CaseStudyUx } from "./types";
 
 // Sources: Tutor D project archive (src/services/api/projects/tutorD.ts),
-// existing case study copy in portfolioCuration.ts, and wireframes from the
-// "TutorD Scholars" Figma file. Tutor D is SMS-first: students receive and
+// existing case study copy in portfolioCuration.ts, and the SMS-first
+// "TutorD Scholars" Figma file (personas, core flow, wireframes). Tutor D is SMS-first: students receive and
 // answer lessons by text; teachers plan, send and track from a web dashboard.
 export const tutorDUx: CaseStudyUx = {
   evidence: "project-archive",
@@ -44,9 +44,9 @@ export const tutorDUx: CaseStudyUx = {
       name: "Ms. Carter",
       descriptor: "Remote learning teacher · SMS-first classroom",
       image: {
-        src: "/images/personas/tutor-d.webp",
+        file: "02-01-persona-ms-carter-the-remote-learning-teacher",
         label: "Ms. Carter / Working persona",
-        note: "Generated portrait for the teacher persona.",
+        note: "The teacher who plans, sends and tracks lessons from one dashboard.",
       },
       goals: [
         "Send assignments students can receive on a basic phone",
@@ -63,6 +63,11 @@ export const tutorDUx: CaseStudyUx = {
     {
       name: "Maya",
       descriptor: "Ninth-grade student · Basic phone, patchy internet",
+      image: {
+        file: "02-02-persona-maya-the-ninth-grade-student",
+        label: "Maya / Working persona",
+        note: "The student who gets lessons and replies by text.",
+      },
       goals: [
         "Get the week's work without logging into a website",
         "Reply to her teacher from the phone she has",
@@ -77,6 +82,11 @@ export const tutorDUx: CaseStudyUx = {
   ],
   journey: {
     note: "The teacher's loop runs from planning to follow-up. The student only ever sees the SMS step and replies the same way.",
+    image: {
+      file: "02-05-core-user-flow",
+      label: "TutorD / Core user flow",
+      note: "Plan → Preview → Send → Reply → Track → Follow up.",
+    },
     steps: [
       { title: "Prepare the lesson", body: "Choose the assignment and shape it into a format students can receive on basic phones." },
       { title: "Send by SMS", body: "Deliver the work through the channel students can actually access instead of a full web session." },
@@ -90,12 +100,17 @@ export const tutorDUx: CaseStudyUx = {
       {
         file: "03-03-w02-lesson-planner-create-lesson-desktop",
         label: "W02 / Lesson Planner",
-        note: "One form for the whole lesson: objectives, materials and content, ready to send.",
+        note: "One form for the whole lesson, with a Send by SMS card that previews the text students will get.",
       },
       {
         file: "03-07-w05-teacher-dashboard-desktop",
         label: "W05 / Teacher Dashboard",
-        note: "Progress, responses and who needs follow-up, answering the teacher's daily question at a glance.",
+        note: "The SMS responses panel shows who received the lesson, who replied and who needs follow-up.",
+      },
+      {
+        file: "03-13-w07-5-student-dashboard-mobile-390",
+        label: "W07.5 / Student Dashboard, 390 px",
+        note: "For students with web access, the same lesson thread they already get by text.",
       },
     ],
   },

@@ -4835,7 +4835,7 @@
       "x": 1740,
       "y": 220,
       "width": 1440,
-      "height": 1596
+      "height": 1692
      },
      {
       "name": "Research / 01C Assumptions register",
@@ -4843,7 +4843,7 @@
       "x": 200,
       "y": 2236,
       "width": 1440,
-      "height": 1611
+      "height": 1680
      },
      {
       "name": "Research / 01D Sources",
@@ -4851,7 +4851,7 @@
       "x": 1740,
       "y": 2236,
       "width": 1120,
-      "height": 2988
+      "height": 3021
      },
      {
       "name": "Research / 01E Findings",
@@ -4867,7 +4867,7 @@
       "x": 1740,
       "y": 5644,
       "width": 1440,
-      "height": 1051
+      "height": 1081
      }
     ]
    },
@@ -4875,8 +4875,8 @@
     "name": "Personas & Flows",
     "frames": [
      {
-      "name": "Persona / Jordan, the middle-school teacher",
-      "file": "02-01-persona-jordan-the-middle-school-teacher",
+      "name": "Persona / Ms. Carter, the remote learning teacher",
+      "file": "02-01-persona-ms-carter-the-remote-learning-teacher",
       "x": 200,
       "y": 220,
       "width": 740,
@@ -4888,7 +4888,7 @@
       "x": 1040,
       "y": 220,
       "width": 740,
-      "height": 1217
+      "height": 1223
      },
      {
       "name": "Public sitemap",
@@ -4896,7 +4896,7 @@
       "x": 200,
       "y": 1992,
       "width": 740,
-      "height": 1060
+      "height": 1105
      },
      {
       "name": "Visual sitemap",
@@ -4904,7 +4904,7 @@
       "x": 1040,
       "y": 1992,
       "width": 1440,
-      "height": 1183
+      "height": 1243
      },
      {
       "name": "Core user flow",
@@ -4912,7 +4912,7 @@
       "x": 2580,
       "y": 1992,
       "width": 1440,
-      "height": 659
+      "height": 713
      },
      {
       "name": "Recovery paths",
@@ -4920,7 +4920,7 @@
       "x": 200,
       "y": 3595,
       "width": 1440,
-      "height": 707
+      "height": 677
      },
      {
       "name": "Walkthrough checks",
@@ -4928,7 +4928,7 @@
       "x": 1740,
       "y": 3595,
       "width": 1440,
-      "height": 860
+      "height": 887
      },
      {
       "name": "Screen coverage",
@@ -4944,7 +4944,7 @@
       "x": 1740,
       "y": 4875,
       "width": 740,
-      "height": 834
+      "height": 864
      }
     ]
    },
@@ -4965,7 +4965,7 @@
       "x": 200,
       "y": 1500,
       "width": 1440,
-      "height": 5496
+      "height": 5472
      },
      {
       "name": "W02 / Lesson Planner, Create Lesson — Desktop",
@@ -4973,7 +4973,7 @@
       "x": 2040,
       "y": 1500,
       "width": 1440,
-      "height": 2407
+      "height": 2670
      },
      {
       "name": "W02b / Lesson Planner, Saved Lessons — Desktop",
@@ -4997,7 +4997,7 @@
       "x": 7100,
       "y": 1500,
       "width": 1440,
-      "height": 1845
+      "height": 2374
      },
      {
       "name": "W05 / Teacher Dashboard — Desktop",
@@ -5005,7 +5005,7 @@
       "x": 8780,
       "y": 1500,
       "width": 1440,
-      "height": 1845
+      "height": 2391
      },
      {
       "name": "W06 / Page not found — Desktop",
@@ -5021,7 +5021,7 @@
       "x": 200,
       "y": 7416,
       "width": 390,
-      "height": 8222
+      "height": 8043
      },
      {
       "name": "W07.2 / Homepage, menu open — Mobile 390",
@@ -5029,7 +5029,7 @@
       "x": 670,
       "y": 7416,
       "width": 390,
-      "height": 8222
+      "height": 8043
      },
      {
       "name": "W07.3 / Lesson Planner — Mobile 390",
@@ -5037,7 +5037,7 @@
       "x": 1140,
       "y": 7416,
       "width": 390,
-      "height": 3725
+      "height": 4189
      },
      {
       "name": "W07.4 / Dashboard selector — Mobile 390",
@@ -5053,7 +5053,7 @@
       "x": 2080,
       "y": 7416,
       "width": 390,
-      "height": 3673
+      "height": 4396
      },
      {
       "name": "W07.6 / Teacher Dashboard — Mobile 390",
@@ -5061,7 +5061,7 @@
       "x": 2550,
       "y": 7416,
       "width": 390,
-      "height": 3665
+      "height": 4564
      },
      {
       "name": "Wireframe / Navigation / Desktop",
@@ -5089,40 +5089,40 @@
       "file": "04-01-foundations-typography",
       "x": 200,
       "y": 220,
-      "width": 1440,
-      "height": 1228
+      "width": 1600,
+      "height": 1425
      },
      {
       "name": "Foundations / Color",
       "file": "04-02-foundations-color",
       "x": 2040,
       "y": 220,
-      "width": 1440,
-      "height": 1549
+      "width": 1600,
+      "height": 1746
      },
      {
       "name": "Foundations / Spacing and layout",
       "file": "04-03-foundations-spacing-and-layout",
       "x": 3880,
       "y": 220,
-      "width": 1440,
-      "height": 872
+      "width": 1600,
+      "height": 1069
      },
      {
       "name": "Foundations / Radius, elevation, motion",
       "file": "04-04-foundations-radius-elevation-motion",
       "x": 200,
       "y": 2206,
-      "width": 1440,
-      "height": 905
+      "width": 1600,
+      "height": 1102
      },
      {
       "name": "Foundations / Logo and imagery",
       "file": "04-05-foundations-logo-and-imagery",
       "x": 2040,
       "y": 2206,
-      "width": 1440,
-      "height": 1265
+      "width": 1600,
+      "height": 1462
      }
     ]
    },
@@ -5132,74 +5132,74 @@
      {
       "name": "00 — Library index",
       "file": "05-01-00-library-index",
-      "x": 7800,
-      "y": 120,
-      "width": 1600,
-      "height": 1527
+      "x": 7880,
+      "y": 220,
+      "width": 1440,
+      "height": 1347
      },
      {
       "name": "01 — Brand & navigation",
       "file": "05-02-01-brand-navigation",
-      "x": 120,
-      "y": 736,
-      "width": 1840,
-      "height": 1846
+      "x": 200,
+      "y": 836,
+      "width": 1680,
+      "height": 1643
      },
      {
       "name": "02 — Actions",
       "file": "05-03-02-actions",
-      "x": 2040,
-      "y": 736,
-      "width": 1840,
-      "height": 1727
+      "x": 2120,
+      "y": 836,
+      "width": 1680,
+      "height": 1547
      },
      {
       "name": "03 — Form controls",
       "file": "05-04-03-form-controls",
-      "x": 3960,
-      "y": 736,
-      "width": 1840,
-      "height": 1252
+      "x": 4040,
+      "y": 836,
+      "width": 1680,
+      "height": 1072
      },
      {
       "name": "04 — Cards",
       "file": "05-05-04-cards",
-      "x": 5880,
-      "y": 736,
-      "width": 1840,
-      "height": 2905
+      "x": 5960,
+      "y": 836,
+      "width": 1680,
+      "height": 2725
      },
      {
       "name": "05 — Dashboard modules",
       "file": "05-06-05-dashboard-modules",
-      "x": 120,
-      "y": 2822,
-      "width": 1840,
-      "height": 1973
+      "x": 200,
+      "y": 2922,
+      "width": 1680,
+      "height": 1793
      },
      {
       "name": "06 — Sections",
       "file": "05-07-06-sections",
-      "x": 2040,
-      "y": 2703,
-      "width": 1840,
-      "height": 1794
+      "x": 2120,
+      "y": 2803,
+      "width": 1680,
+      "height": 1614
      },
      {
       "name": "07 — Feedback & menus",
       "file": "05-08-07-feedback-menus",
-      "x": 3960,
-      "y": 2228,
-      "width": 1840,
-      "height": 1040
+      "x": 4040,
+      "y": 2328,
+      "width": 1680,
+      "height": 860
      },
      {
       "name": "08 — Icons",
       "file": "05-09-08-icons",
-      "x": 5880,
-      "y": 3881,
-      "width": 1840,
-      "height": 848
+      "x": 5960,
+      "y": 3981,
+      "width": 1680,
+      "height": 668
      }
     ]
    },
@@ -5228,7 +5228,7 @@
       "x": 2040,
       "y": 1500,
       "width": 1440,
-      "height": 2407
+      "height": 2709
      },
      {
       "name": "Lesson Planner, Saved Lessons / Desktop",
@@ -5252,7 +5252,7 @@
       "x": 7100,
       "y": 1500,
       "width": 1440,
-      "height": 1845
+      "height": 2399
      },
      {
       "name": "Teacher Dashboard / Desktop",
@@ -5260,7 +5260,7 @@
       "x": 8780,
       "y": 1500,
       "width": 1440,
-      "height": 1845
+      "height": 2471
      },
      {
       "name": "Page not found / Desktop",
@@ -5276,7 +5276,7 @@
       "x": 200,
       "y": 7416,
       "width": 390,
-      "height": 8222
+      "height": 7983
      },
      {
       "name": "Homepage, menu open / Mobile · 390 px",
@@ -5284,7 +5284,7 @@
       "x": 670,
       "y": 7416,
       "width": 390,
-      "height": 8222
+      "height": 7983
      },
      {
       "name": "Lesson Planner / Mobile · 390 px",
@@ -5292,7 +5292,7 @@
       "x": 1140,
       "y": 7416,
       "width": 390,
-      "height": 3725
+      "height": 4211
      },
      {
       "name": "Dashboard selector / Mobile · 390 px",
@@ -5308,7 +5308,7 @@
       "x": 2080,
       "y": 7416,
       "width": 390,
-      "height": 3673
+      "height": 4495
      },
      {
       "name": "Teacher Dashboard / Mobile · 390 px",
@@ -5316,7 +5316,7 @@
       "x": 2550,
       "y": 7416,
       "width": 390,
-      "height": 3665
+      "height": 4670
      }
     ]
    },
@@ -5324,96 +5324,96 @@
     "name": "Presentation",
     "frames": [
      {
-      "name": "Slide 01 / A Smarter Way to Learn & Teach",
-      "file": "09-01-slide-01-a-smarter-way-to-learn-teach",
+      "name": "Slide 01 / Lessons that reach every student",
+      "file": "09-01-slide-01-lessons-that-reach-every-student",
       "x": 200,
       "y": 340,
       "width": 1920,
       "height": 1080
      },
      {
-      "name": "Slide 02 / Help teachers plan and students see progress",
-      "file": "09-02-slide-02-help-teachers-plan-and-students-see-pro",
+      "name": "Slide 02 / Plan a lesson, text it, see who replied",
+      "file": "09-02-slide-02-plan-a-lesson-text-it-see-who-replied",
       "x": 2200,
       "y": 340,
       "width": 1920,
       "height": 1080
      },
      {
-      "name": "Slide 03 / Two people, two views",
-      "file": "09-03-slide-03-two-people-two-views",
+      "name": "Slide 03 / Ms. Carter and Maya",
+      "file": "09-03-slide-03-ms-carter-and-maya",
       "x": 200,
       "y": 1530,
       "width": 1920,
       "height": 1080
      },
      {
-      "name": "Slide 04 / How the pieces connect",
-      "file": "09-04-slide-04-how-the-pieces-connect",
+      "name": "Slide 04 / The teacher's loop",
+      "file": "09-04-slide-04-the-teacher-s-loop",
       "x": 2200,
       "y": 1530,
       "width": 1920,
       "height": 1080
      },
      {
-      "name": "Slide 05 / Split by role, not by feature",
-      "file": "09-05-slide-05-split-by-role-not-by-feature",
+      "name": "Slide 05 / SMS is the requirement",
+      "file": "09-05-slide-05-sms-is-the-requirement",
       "x": 200,
       "y": 2720,
       "width": 1920,
       "height": 1080
      },
      {
-      "name": "Slide 06 / Lead with the promise",
-      "file": "09-06-slide-06-lead-with-the-promise",
+      "name": "Slide 06 / Say who it reaches",
+      "file": "09-06-slide-06-say-who-it-reaches",
       "x": 2200,
       "y": 2720,
       "width": 1920,
       "height": 1080
      },
      {
-      "name": "Slide 07 / Ask for the role first",
-      "file": "09-07-slide-07-ask-for-the-role-first",
+      "name": "Slide 07 / The dashboard carries the complexity",
+      "file": "09-07-slide-07-the-dashboard-carries-the-complexity",
       "x": 200,
       "y": 3910,
       "width": 1920,
       "height": 1080
      },
      {
-      "name": "Slide 08 / One screen for a whole lesson",
-      "file": "09-08-slide-08-one-screen-for-a-whole-lesson",
+      "name": "Slide 08 / Plan once, send as texts",
+      "file": "09-08-slide-08-plan-once-send-as-texts",
       "x": 2200,
       "y": 3910,
       "width": 1920,
       "height": 1080
      },
      {
-      "name": "Slide 09 / Show what needs attention",
-      "file": "09-09-slide-09-show-what-needs-attention",
+      "name": "Slide 09 / One view of who replied",
+      "file": "09-09-slide-09-one-view-of-who-replied",
       "x": 200,
       "y": 5100,
       "width": 1920,
       "height": 1080
      },
      {
-      "name": "Slide 10 / Same system on a phone",
-      "file": "09-10-slide-10-same-system-on-a-phone",
+      "name": "Slide 10 / A teacher view that fits a phone",
+      "file": "09-10-slide-10-a-teacher-view-that-fits-a-phone",
       "x": 2200,
       "y": 5100,
       "width": 1920,
       "height": 1080
      },
      {
-      "name": "Slide 11 / How to evaluate the design",
-      "file": "09-11-slide-11-how-to-evaluate-the-design",
+      "name": "Slide 11 / Validation plan",
+      "file": "09-11-slide-11-validation-plan",
       "x": 200,
       "y": 6290,
       "width": 1920,
       "height": 1080
      },
      {
-      "name": "Slide 12 / Make saving real, then test it",
-      "file": "09-12-slide-12-make-saving-real-then-test-it",
+      "name": "Slide 12 / Learned and next steps",
+      "file": "09-12-slide-12-learned-and-next-steps",
       "x": 2200,
       "y": 6290,
       "width": 1920,
