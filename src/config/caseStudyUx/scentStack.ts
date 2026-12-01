@@ -3,6 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: "ScentStack — Web App + Brand Design" Figma case file (pages 01, 02, 03, 07).
 export const scentStackUx: CaseStudyUx = {
   evidence: "figma-case-file",
+  duration: "Sep 2026 – Nov 2026",
   goal: "Let someone type the perfume they love, see the cheaper bottles beside it with both prices, and save the ones worth trying, with no account and no expert vocabulary.",
   responsibilities: [
     "Product audit and desk research",

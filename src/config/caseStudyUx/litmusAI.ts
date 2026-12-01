@@ -3,6 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: "Litmus AI" Figma case file (pages 01, 02, 03, 07).
 export const litmusAIUx: CaseStudyUx = {
   evidence: "figma-case-file",
+  duration: "Apr 2025 – Aug 2025",
   goal: "Help a learner see where they stand with AI, choose a next learning step they can explain, and understand what a Litmus credential does and does not represent, without losing progress or hitting a surprise account or payment wall.",
   responsibilities: [
     "Desk research and product audit",

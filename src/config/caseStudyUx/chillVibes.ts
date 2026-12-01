@@ -3,6 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: project archive (portfolioCuration.ts, services/api/projects/chillVibes.ts, src/projects/chill-vibes).
 export const chillVibesUx: CaseStudyUx = {
   evidence: "project-archive",
+  duration: "Jul 2020 – Sep 2020",
   goal: "Let someone start calm music in a couple of taps and keep it going without touching the player again, with saving that never interrupts playback.",
   responsibilities: [
     "Interaction design",

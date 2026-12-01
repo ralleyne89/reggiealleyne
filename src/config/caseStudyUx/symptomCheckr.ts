@@ -5,6 +5,7 @@ import type { CaseStudyUx } from "./types";
 // (src/projects/symptom-checkr, portfolioCuration.ts). Prototype copy and wireframes come from the Figma file.
 export const symptomCheckrUx: CaseStudyUx = {
   evidence: "project-archive",
+  duration: "Feb 2024 – May 2024",
   goal: "Help a worried person describe a symptom in plain words or a photo, see how confident the guidance is and where it comes from, and know when to move to care outside the app.",
   responsibilities: [
     "Informal user conversations and competitive review",

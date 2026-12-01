@@ -3,6 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: project archive (portfolioCuration.ts, services/api/projects/vaultjsValidate.ts, src/projects/vaultjs-validate).
 export const vaultjsValidateUx: CaseStudyUx = {
   evidence: "project-archive",
+  duration: "Feb 2026 – Apr 2026",
   goal: "Help a security analyst see which third-party scripts create risk, understand why in plain English, and review a fix before applying it.",
   responsibilities: [
     "Risk dashboard",

@@ -3,6 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: "Motorflow — Website & Brand Design" Figma case file (pages 01, 02, 03, 07).
 export const motorflowUx: CaseStudyUx = {
   evidence: "figma-case-file",
+  duration: "Jul 2026 – Nov 2026",
   goal: "Help an independent shop owner see which part of the front desk needs help, understand what each service includes and costs, and move into setup without a sales call.",
   responsibilities: [
     "Desk research and competitive review",

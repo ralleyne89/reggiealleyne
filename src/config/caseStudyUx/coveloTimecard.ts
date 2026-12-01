@@ -3,7 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: project archive (portfolioCuration.ts, services/api/projects/coveloTimecard.ts).
 export const coveloTimecardUx: CaseStudyUx = {
   evidence: "project-archive",
-  duration: "Completed March 2026",
+  duration: "Jan 2026 – Mar 2026",
   goal: "Let staff, approvers and operations users work on the same time record in one portal, each with the context and permissions they need.",
   responsibilities: [
     "Product design",

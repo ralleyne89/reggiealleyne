@@ -1,20 +1,21 @@
 import type { CaseStudyUx } from "./types";
 
 // Source: project archive (portfolioCuration.ts, services/api/projects/techNoir.ts, src/projects/tech-noir).
-// Team project: Reggie was one of the UX/UI designers who took it from 0 to 1.
+// Team project (3 people): Reggie was one of the UX/UI designers who took it from 0 to 1.
 export const techNoirUx: CaseStudyUx = {
   evidence: "project-archive",
+  duration: "Mar 2016 – Sep 2016",
   goal: "Help style-minded shoppers understand how wearable technology fits into an outfit, so they can discover, learn and buy in one mobile flow without it feeling like a gadget store.",
   responsibilities: [
     "Research synthesis",
     "Mobile commerce flow",
     "Luxury visual system",
     "Prototype testing",
-    "Working alongside the team from first concept to a shipped app",
+    "Part of a 3-person team from first concept to a shipped app",
   ],
   research: {
     summary:
-      "We started from a simple observation. People knew smartwatches and fitness trackers existed, but many did not know how to wear them with real outfits. The project record describes shopper interviews and surveys on that gap, plus a competitive review of Net-A-Porter, Nordstrom and Farfetch. From that I took one direction: product education had to sit next to the shopping, not in front of it.",
+      "We were a 3-person team, and we started from a simple observation. People knew smartwatches and fitness trackers existed, but many did not know how to wear them with real outfits. The project record describes shopper interviews and surveys on that gap, plus a competitive review of Net-A-Porter, Nordstrom and Farfetch. From that I took one direction: product education had to sit next to the shopping, not in front of it.",
     method:
       "The project archive does not keep interview notes or study data, so I am not reporting findings from them. The persona below is a design hypothesis built from the archived brief and competitive review, not a measured persona.",
   },
@@ -97,7 +98,7 @@ export const techNoirUx: CaseStudyUx = {
     },
   ],
   learned:
-    "Product education works best next to the choice it helps someone make. Working as part of a team on a first full product brief taught me to keep one clear path (discover, learn, visualize, buy) while several people shape the screens. I also want to measure whether styling guidance improves understanding before adding personalization or live AR.",
+    "Product education works best next to the choice it helps someone make. Working as part of a team on a first full product brief taught me to keep one clear path (discover, learn, visualize, buy) while the three of us shaped the screens. I also want to measure whether styling guidance improves understanding before adding personalization or live AR.",
   nextSteps: [
     {
       title: "Run the moderated test",

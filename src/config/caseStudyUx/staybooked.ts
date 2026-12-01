@@ -3,6 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: "Staybooked" Figma case file (pages 01, 02, 03, 07), desk research dated 12 Nov 2026.
 export const staybookedUx: CaseStudyUx = {
   evidence: "figma-case-file",
+  duration: "Jan 2026 – Apr 2026",
   goal: "Help an independent host see what is weakening a listing, rewrite it without inventing claims, and keep the next fixes in a saved place they can return to.",
   responsibilities: [
     "Desk research and competitive review",

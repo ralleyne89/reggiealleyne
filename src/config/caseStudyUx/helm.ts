@@ -3,6 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: "Helm — Web App + Brand Design" Figma case file (pages 01, 02, 03, 07).
 export const helmUx: CaseStudyUx = {
   evidence: "figma-case-file",
+  duration: "Oct 2026 – Nov 2026",
   goal: "Let one person hand real work to a crew of AI agents and still stay in control of anything that sends, spends or publishes.",
   responsibilities: [
     "Desk research and competitive review",

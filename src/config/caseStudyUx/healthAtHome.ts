@@ -4,6 +4,7 @@ import type { CaseStudyUx } from "./types";
 // plus the existing project copy. No external statistics are used.
 export const healthAtHomeUx: CaseStudyUx = {
   evidence: "figma-case-file",
+  duration: "Mar 2022 – Oct 2022",
   goal: "Help an adult find the right kind of care, see who has a time soon, and book it in one sitting, for themselves or for someone in their family.",
   responsibilities: [
     "Product critique and working personas",

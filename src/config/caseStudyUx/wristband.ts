@@ -3,6 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: project archive (portfolioCuration.ts, services/api/projects/wristband.ts, src/projects/wristband).
 export const wristbandUx: CaseStudyUx = {
   evidence: "project-archive",
+  duration: "Feb 2020 – Jun 2020",
   goal: "Give mobile readers a story app where characters feel specific and choices feel connected to the story, and give creators a clear place in the product.",
   responsibilities: [
     "Product strategy",
