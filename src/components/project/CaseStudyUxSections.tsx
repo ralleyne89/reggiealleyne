@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { CaseStudyUx, UxImage, UxPersona, UxPoint } from "@/config/caseStudyUx/types";
 import SelectionFrame from "./SelectionFrame";
+import { uxImageSrc } from "@/config/caseStudyUx/imageSrc";
 
 /**
  * Sections that give each case study the Google UX case study structure:
@@ -11,8 +12,6 @@ import SelectionFrame from "./SelectionFrame";
 
 const pad = (index: number) => String(index + 1).padStart(2, "0");
 
-export const uxImageSrc = (slug: string, image: UxImage) =>
-  image.file ? `/images/figma-canvas/${slug}/${image.file}.webp` : image.src || "";
 
 type ChapterProps = {
   index: number;
