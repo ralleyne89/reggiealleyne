@@ -13,7 +13,7 @@ export const getHealthAtHomeProject = (): ProjectType => {
     category: "Healthcare · Web app",
     tags: ["Healthcare", "Booking", "Product Design", "React", "Design System"],
     role: "UX/UI Designer & Developer",
-    duration: "2022",
+    duration: "8 months (2022)",
     teamSize: "Solo",
     year: "2022",
     challenge:

@@ -4,7 +4,7 @@ import type { CaseStudyUx } from "./types";
 // Team project (3 people): Reggie was one of the UX/UI designers who took it from 0 to 1.
 export const techNoirUx: CaseStudyUx = {
   evidence: "project-archive",
-  duration: "Mar 2016 – Sep 2016",
+  duration: "Nov 2016 – Dec 2016",
   goal: "Help style-minded shoppers understand how wearable technology fits into an outfit, so they can discover, learn and buy in one mobile flow without it feeling like a gadget store.",
   responsibilities: [
     "Research synthesis",

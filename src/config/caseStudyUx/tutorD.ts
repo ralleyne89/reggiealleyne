@@ -6,7 +6,7 @@ import type { CaseStudyUx } from "./types";
 // answer lessons by text; teachers plan, send and track from a web dashboard.
 export const tutorDUx: CaseStudyUx = {
   evidence: "project-archive",
-  duration: "Feb 2021 – Jul 2021",
+  duration: "Feb 2021 – Nov 2021",
   goal: "Let a teacher plan a lesson, send it to students by SMS and see who responded, so students on basic phones or unreliable internet can keep up without logging into a classroom tool.",
   responsibilities: [
     "MVP scoping with the product lead",

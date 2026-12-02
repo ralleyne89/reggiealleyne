@@ -13,8 +13,8 @@ export const getCllctveProject = (): ProjectType => {
     category: "Creator platform · In progress",
     tags: ["Platform", "Creative", "Portfolio", "Product Design", "React", "Supabase"],
     role: "UX/UI Designer & Developer",
-    duration: "2022",
-    year: "2022",
+    duration: "May 2020 – Feb 2022",
+    year: "2020–2022",
     challenge:
       "The existing app looked finished and was not. Login, signup, the waitlist, and connection requests were simulations, the creator records were mock data, and the mobile navigation disappeared. The work had to keep the brand people remembered and replace everything underneath it.",
     process: [

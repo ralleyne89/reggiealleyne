@@ -3,7 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: "CLLCTVE - Web App + Brand Design" Figma case file (pages 01, 02, 03, 07).
 export const cllctveUx: CaseStudyUx = {
   evidence: "figma-case-file",
-  duration: "Jan 2022 – Jun 2022",
+  duration: "May 2020 – Feb 2022",
   goal: "Help an emerging creative go from scattered files to a published portfolio, and help someone looking for a collaborator find that work and reach out, without hitting a dead end.",
   responsibilities: [
     "Review of existing CLLCTVE material",
