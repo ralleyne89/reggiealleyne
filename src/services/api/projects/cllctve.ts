@@ -10,7 +10,7 @@ export const getCllctveProject = (): ProjectType => {
     fullDescription:
       "CLLCTVE helps creators publish work, find other creators, and receive collaboration requests. I worked on it as UX/UI designer and frontend engineer: auditing the React app and turning it into a real product, with accounts, saved portfolios, and a customizable portfolio and work feed.",
     image: "/images/cllctve/v2/home.webp",
-    category: "Creator platform · In progress",
+    category: "Creator platform",
     tags: ["Platform", "Creative", "Portfolio", "Product Design", "React", "Supabase"],
     role: "UX/UI Designer & Developer",
     duration: "May 2020 – Feb 2022",
