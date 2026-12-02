@@ -3,7 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: project archive (portfolioCuration.ts, services/api/projects/bobsBigBreak.ts, src/projects/bobs-big-break).
 export const bobsBigBreakUx: CaseStudyUx = {
   evidence: "project-archive",
-  duration: "Oct 2020 – Dec 2020",
+  duration: "Oct 2020 · 2 weeks",
   goal: "Give someone a game they can open for a minute, make one good move in, and leave without losing progress.",
   responsibilities: [
     "Game design",

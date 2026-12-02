@@ -3,7 +3,7 @@ import type { CaseStudyUx } from "./types";
 // Source: project archive (portfolioCuration.ts, services/api/projects/prettyPawsGrooming.ts).
 export const prettyPawsGroomingUx: CaseStudyUx = {
   evidence: "project-archive",
-  duration: "May 2025 – Jul 2025",
+  duration: "Aug 2025 · 2 weeks",
   goal: "Help pet owners compare grooming services, check business details and send an appointment request they can trust, from a phone or a desktop.",
   responsibilities: [
     "Public routes",
