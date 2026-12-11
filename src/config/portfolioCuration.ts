@@ -482,17 +482,17 @@ export const caseStudyNarratives: Record<
     setup:
       "Danea is a licensed cosmetologist in Redondo Beach. She does silk presses, sew-ins, colour and custom wigs by appointment, and sells Raw Indian hair, custom wigs and accessories. I designed and built a custom Shopify theme that puts appointments, the store and memberships on one site she can run herself.",
     research:
-      "I did desk research and a product audit: 13 sources, from shopper studies and WCAG 2.2 to California's auto-renewal rules and Shopify and Acuity policy. Each of the 10 findings has a design response and a limit. Nobody was interviewed and no usability test has been run, so the returning client and the owner are working personas.",
+      "I did desk research and a product audit: 13 sources, from shopper surveys and WCAG 2.2 to California's auto-renewal rules and Shopify and Acuity policy. Each of the 10 findings has a design response and a limit. Nobody was interviewed and no usability test has been run, so the returning client and the owner are working personas.",
     constraint:
       "Three systems sit behind the site. Shopify owns checkout, Acuity owns the calendar, deposits and memberships, and Danea edits everything else herself. The theme could not hide those hand-offs, and nothing could live in code that she needs to change.",
     decision:
       "Put the rule next to the action. The deposit and 48 hour rule sit above the calendar, the renewal terms sit above the plan buttons, and the wig builder shows the exact price as she chooses. Every price, plan link and policy lives in an editable section.",
     build:
-      "I built the theme in Liquid, CSS and vanilla JS: home, collections, products, an eight-step custom wig builder, the bag, Book with Acuity embedded, Memberships and a member guide. Then I rebuilt every screen in Figma as a component library. After Danea's review on 2 Dec 2026, I shipped all five of her changes to the preview by 8 Dec.",
+      "I built the theme in Liquid, CSS and vanilla JS: home, collections, products, an eight-step custom wig builder, the bag, Book with Acuity embedded, Memberships and a member guide. Then I rebuilt every screen in Figma as a component library. After Danea's review on 2 Dec 2026, I built all five of her changes into the preview by 8 Dec. Two still wait on her confirmation.",
     proof:
-      "The theme is uploaded to her store as an unpublished preview, and her live site still runs the old theme. It passes Shopify theme-check. Nothing is measured yet: no usability test, no analytics, no accessibility audit and no cost comparison.",
+      "The theme is uploaded to her store as an unpublished preview, and her live site still runs the old theme. It passed Shopify theme-check on 29 Nov 2026, before the December update. Nothing is measured yet: no usability test, no analytics, no accessibility audit and no cost comparison.",
     reflection:
-      "Her five review points did more for the site than any source. I kept them marked as untested anyway, because one owner's view is a question to put to her clients, not an answer.",
+      "Her five review points did more for the site than any desk source. I kept them marked as untested anyway, because one owner's view is a question to put to her clients, not an answer.",
   },
   "cllctve-platform": {
     hook:
@@ -732,7 +732,7 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
     owned: ["Research", "Information architecture", "Theme build", "Design system"],
     metrics: [
       { value: "8", label: "Steps in the custom wig builder", kind: "delivery-fact" },
-      { value: "5", label: "Owner review points shipped", kind: "delivery-fact" },
+      { value: "5", label: "Owner review points built into the preview", kind: "delivery-fact" },
     ],
   },
   motorflow: motorflowTldr,

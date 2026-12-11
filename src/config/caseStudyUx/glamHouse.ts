@@ -16,7 +16,7 @@ export const glamHouseUx: CaseStudyUx = {
   ],
   research: {
     summary:
-      "I started with the product itself: the theme source and its running preview. Then I opened 12 more sources, including two shopper studies, two adjacent products, WCAG 2.2, California's auto-renewal rules, Shopify and Acuity policy, and Danea's own feedback. That gave me 10 findings, each with a design response and a limit. The big ones were about trust: show the full price early, never force sign-in, and put the deposit rule and the renewal terms right next to the action they govern.",
+      "I started with the product itself: the theme source and its running preview. Then I opened 12 more sources, including two shopper surveys, two adjacent products, WCAG 2.2, California's auto-renewal rules, Shopify and Acuity policy, and Danea's own feedback. That gave me 10 findings, each with a design response and a limit. The big ones were about trust: show the full price early, never force sign-in, and put the deposit rule and the renewal terms right next to the action they govern.",
     method:
       "Desk research and a product audit, captured 29 Nov 2026 and updated 8 Dec 2026. No interviews, surveys, usability sessions or analytics. The two personas are working personas built from Danea's brief and the product, not from participants.",
   },
@@ -31,7 +31,7 @@ export const glamHouseUx: CaseStudyUx = {
     },
     {
       title: "Renewal terms hidden from the join button",
-      body: "California requires clear disclosure, consent and online cancellation for auto-renewing sign-ups. The terms sit above the plan buttons, the buttons wait for the consent box, and the cancel form lives in the member guide.",
+      body: "California's auto-renewal rules, as summarised in a secondary source, call for clear disclosure, consent and online cancellation. That is not legal advice, and the wording still needs a lawyer's review. The terms sit above the plan buttons, the buttons wait for the consent box, and the cancel form lives in the member guide.",
     },
     {
       title: "Three systems behind one site",
@@ -112,7 +112,7 @@ export const glamHouseUx: CaseStudyUx = {
       {
         file: "03-12-w11-home-responsive-390",
         label: "W11 / Home, 390 px",
-        note: "The five-section home at phone width, where most clients arrive from Instagram.",
+        note: "The five-section home at phone width, where clients often arrive from Instagram.",
       },
     ],
   },
@@ -138,7 +138,7 @@ export const glamHouseUx: CaseStudyUx = {
     },
     {
       title: "Focus that comes back",
-      body: "Esc closes the dropdown, account panel, menu sheet and booking popup and returns focus to what opened it, and sticky bars must not cover focus. Keyboard order still needs testing on the live preview.",
+      body: "Overlays close on Esc and return focus to what opened them, and sticky bars must not cover focus. Keyboard order still needs testing on the live preview.",
     },
     {
       title: "Labels and motion",
@@ -146,7 +146,7 @@ export const glamHouseUx: CaseStudyUx = {
     },
   ],
   learned:
-    "The best changes came from the person who runs the business. Danea's five review points made the home page shorter, the header clearer and the prices exact, and none of them came from a source. I also learned to keep the evidence honest. Her preference is one owner's view, not proof that clients book more, so each change is marked untested until clients use it.",
+    "The best changes came from the person who runs the business. Danea's five review points made the home page shorter, the header clearer and the prices exact, and did more for the site than any desk source. I also learned to keep the evidence honest. Her preference is one owner's view, not proof that clients book more, so each change is marked untested until clients use it.",
   nextSteps: [
     {
       title: "Settle the open questions with Danea",

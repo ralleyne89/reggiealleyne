@@ -35,7 +35,7 @@ export const getGlamHouseProject = (): ProjectType => {
       "Mapped two working personas, the sitemap, a six-step core flow and four recovery paths.",
       "Built the theme in Liquid, CSS and vanilla JS, with Acuity embedded for booking and memberships and Shopify for checkout.",
       "Rebuilt every screen in Figma from the preview as editable layers on a component library, then made grey wireframes from them.",
-      "Took Danea's feedback on 2 Dec 2026 and shipped all five changes to the preview by 8 Dec 2026.",
+      "Took Danea's feedback on 2 Dec 2026 and built all five changes into the preview by 8 Dec 2026. Two of them, the colour prices and the \"More\" label, still wait on her confirmation.",
     ],
     deliverables: [
       "Custom Shopify Online Store 2.0 theme (unpublished preview)",
@@ -85,7 +85,7 @@ export const getGlamHouseProject = (): ProjectType => {
     prototypeUrl: null,
     keyAchievements: [
       "Designed and built one theme for booking, shopping and memberships",
-      "Shipped all five changes from the owner's 2 Dec 2026 review to the preview",
+      "Built all five changes from the owner's 2 Dec 2026 review into the preview",
       "Documented the theme as a Figma library of 48 component sets and 207 components",
     ],
     technicalHighlights: [
@@ -93,7 +93,7 @@ export const getGlamHouseProject = (): ProjectType => {
       "Acuity Scheduling embedded for booking and memberships, Shopify for checkout",
       "Copy, prices and plan links live in editable theme sections",
       "Reduced-motion rules, visible labels and focus return on every overlay",
-      "Passed Shopify theme-check: 91 rules, 2 file-size notices",
+      "Passed Shopify theme-check on 29 Nov 2026: 91 rules, 2 file-size notices",
     ],
   };
 };
