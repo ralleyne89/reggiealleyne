@@ -8,7 +8,6 @@ import { getChillVibesProject } from './projects/chillVibes';
 import { getBobsBigBreakProject } from './projects/bobsBigBreak';
 import { getSymptomCheckrProject } from './projects/symptomCheckr';
 import { getLitmusAIProject } from './projects/litmusAI';
-import { getVaultJSValidateProject } from './projects/vaultjsValidate';
 import { getScentStackProject } from './projects/scentStack';
 import { getStaybookedProject } from './projects/staybooked';
 import { getCoveloTimecardProject } from './projects/coveloTimecard';
@@ -27,7 +26,6 @@ const projectGetters: Record<number, () => ProjectType> = {
   8: getBobsBigBreakProject,
   9: getSymptomCheckrProject,
   10: getLitmusAIProject,
-  11: getVaultJSValidateProject,
   12: getScentStackProject,
   13: getStaybookedProject,
   14: getCoveloTimecardProject,
@@ -47,7 +45,6 @@ const slugToIdMap: Record<string, number> = {
   'bobs-big-break': 8,
   'symptom-checkr': 9,
   'litmus-ai': 10,
-  'vaultjs-validate': 11,
   'scent-stack': 12,
   'staybooked': 13,
   'covelo-timecard-system': 14,

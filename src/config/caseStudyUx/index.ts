@@ -13,7 +13,6 @@ import { staybookedUx } from "./staybooked";
 import { symptomCheckrUx } from "./symptomCheckr";
 import { techNoirUx } from "./techNoir";
 import { tutorDUx } from "./tutorD";
-import { vaultjsValidateUx } from "./vaultjsValidate";
 import { wristbandUx } from "./wristband";
 
 export type { CaseStudyUx } from "./types";
@@ -33,7 +32,6 @@ export const caseStudyUx: Record<string, CaseStudyUx> = {
   wristband: wristbandUx,
   "chill-vibes-music-player": chillVibesUx,
   "bobs-big-break": bobsBigBreakUx,
-  "vaultjs-validate": vaultjsValidateUx,
   "covelo-timecard-system": coveloTimecardUx,
   "pretty-paws-grooming": prettyPawsGroomingUx,
 };

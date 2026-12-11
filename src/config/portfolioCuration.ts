@@ -129,7 +129,6 @@ export type CaseStudyNarrativeSlug =
   | "wristband"
   | "symptom-checkr"
   | "litmus-ai"
-  | "vaultjs-validate"
   | "staybooked"
   | "covelo-timecard-system"
   | "pretty-paws-grooming"
@@ -169,7 +168,6 @@ export type ProjectPersonaJourneySlug =
   | "bobs-big-break"
   | "symptom-checkr"
   | "litmus-ai"
-  | "vaultjs-validate"
   | "scent-stack"
   | "staybooked"
   | "covelo-timecard-system"
@@ -621,24 +619,6 @@ export const caseStudyNarratives: Record<
     reflection:
       "The useful design move was keeping the product honest about time. A five-minute test cannot teach everything, but it can give people and teams a starting point they can act on.",
   },
-  "vaultjs-validate": {
-    hook:
-      "Vault.js Validate was a security dashboard sprint built around alert fatigue: teams get warnings all day, but still need to know what to fix first.",
-    setup:
-      "The product focused on third-party script risk. A scanner can surface exposure, but the analyst still has to understand vendor relationships, data leakage paths, severity, and the next remediation step.",
-    research:
-      "The research pass treated existing security tools as a signal for what to avoid. Dense alerts and status-heavy dashboards were not enough; the workflow needed clearer priority, explanation, and reviewable fixes.",
-    constraint:
-      "The two-week sprint forced a narrow product story. I needed to make the dashboard feel technical and credible while keeping risk explanations readable enough for quick triage.",
-    decision:
-      "I designed the product around the analyst's next action: scan the surface, see relationships, understand the risk in plain English, and review a generated remediation before applying it.",
-    build:
-      "I built the React and Tailwind prototype with risk visuals, Recharts data views, compliance-oriented sections, a dark technical visual system, and a remediation flow connected through Supabase and OpenAI-backed functions.",
-    proof:
-      "The shipped prototype shows a working security dashboard direction in a short sprint: attack-surface scanning, risk visualization, vulnerability explanation, and an Apply Fix path.",
-    reflection:
-      "The lesson was that technical interfaces still need editorial judgment. A dashboard can be dense, but it should not make the user assemble the story of the risk from scattered fragments.",
-  },
   staybooked: {
     hook:
       "Staybooked helps hosts improve the listing details guests judge first while keeping every suggestion tied to the property they can deliver.",
@@ -773,15 +753,6 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
       "Designed a calmer AI-assisted flow with confidence levels, citations, and saved reports for follow-up care.",
     tools: ["Figma", "AI guidance", "Journey mapping", "Health UX"],
     owned: ["Guidance model", "Assessment UI", "Citation patterns", "Saved report flow"],
-  },
-  "vaultjs-validate": {
-    role: "UX/UI Designer and Frontend Developer",
-    problem:
-      "Security teams needed to know which third-party scripts mattered and what to fix first.",
-    outcome:
-      "Created a dashboard concept that turns attack-surface scanning into plain-English risk and remediation steps.",
-    tools: ["React", "Tailwind CSS", "AI UX", "Security visualization"],
-    owned: ["Risk dashboard", "Remediation flow", "Visual identity", "Frontend prototype"],
   },
   "scent-stack": {
     role: "UX/UI Designer and Developer",
@@ -1388,41 +1359,6 @@ export const projectPersonaJourneys: Record<
       },
     ],
   },
-  "vaultjs-validate": {
-    persona: {
-      role: "Security analyst triaging third-party script risk.",
-      context:
-        "They already have enough alerts and need to know which scripts matter, why they matter, and what to fix first.",
-      goal:
-        "Move from scan output to prioritized remediation without translating every finding manually.",
-      friction:
-        "Security dashboards often show dense warnings but leave the analyst to assemble context, impact, and next steps.",
-      need:
-        "Risk visualization, plain-English issue context, and an AI-assisted remediation path that stays reviewable.",
-    },
-    journey: [
-      {
-        label: "Scan the surface",
-        description:
-          "Review third-party scripts, vendor relationships, and exposure patterns in one monitoring view.",
-      },
-      {
-        label: "Find priority risk",
-        description:
-          "Separate urgent findings from background noise using readable severity and relationship cues.",
-      },
-      {
-        label: "Understand the issue",
-        description:
-          "Translate technical vulnerability context into language that supports action and communication.",
-      },
-      {
-        label: "Review the fix",
-        description:
-          "Use generated remediation as a starting point while keeping the analyst in the approval loop.",
-      },
-    ],
-  },
   "scent-stack": {
     persona: {
       role: "Fragrance shopper translating taste into affordable or layerable options.",
@@ -1791,34 +1727,6 @@ export const projectPersonaProfiles: Partial<Record<
       { label: "Source visibility", score: 84 },
       { label: "Next-step clarity", score: 86 },
       { label: "Safety framing", score: 94 },
-    ],
-  },
-  "vaultjs-validate": {
-    name: "Owen",
-    title: "Security risk triager",
-    image: "/images/personas/vaultjs-validate.jpg",
-    imageAlt:
-      "Generated portrait of Owen, a security risk triager persona for the VaultJS Validate case study.",
-    theme: {
-      background: "linear-gradient(135deg, #151923 0%, #333b4b 50%, #d94d4d 100%)",
-      panel: "rgba(255, 255, 255, 0.12)",
-      line: "rgba(255, 255, 255, 0.34)",
-      ink: "#f9fbff",
-      muted: "rgba(249, 251, 255, 0.74)",
-      accent: "#7fe7ff",
-      shadow: "rgba(21, 25, 35, 0.36)",
-    },
-    about: [
-      { label: "Role", value: "Third-party script analyst" },
-      { label: "Review mode", value: "Prioritize before remediating" },
-      { label: "Decision mode", value: "See why the risk matters" },
-    ],
-    attributes: [
-      { label: "Risk priority", score: 94 },
-      { label: "Issue context", score: 88 },
-      { label: "Plain language", score: 82 },
-      { label: "Fix reviewability", score: 86 },
-      { label: "Alert reduction", score: 80 },
     ],
   },
   "scent-stack": {

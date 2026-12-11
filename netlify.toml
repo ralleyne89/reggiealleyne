@@ -75,7 +75,12 @@
 
 [[redirects]]
   from = "/project/11"
-  to = "/project/vaultjs-validate"
+  to = "/work"
+  status = 301
+
+[[redirects]]
+  from = "/project/vaultjs-validate"
+  to = "/work"
   status = 301
 
 [[redirects]]
