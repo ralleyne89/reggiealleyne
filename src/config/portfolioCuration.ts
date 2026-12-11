@@ -133,6 +133,7 @@ export type CaseStudyNarrativeSlug =
   | "covelo-timecard-system"
   | "pretty-paws-grooming"
   | "helm"
+  | "glam-house"
   | "scent-stack"
   | "health-at-home"
   | "chill-vibes-music-player"
@@ -475,6 +476,24 @@ export const caseStudyNarratives: Record<
     reflection:
       "Designing oversight first changed the order of everything else. Once the approval moment was fixed, levels, trust tiers, and the HQ view became ways to explain how much an agent can do without asking.",
   },
+  "glam-house": {
+    hook:
+      "Danea Forte's clients had to book in one place, shop in another and find her through Instagram. Glam House of Forte needed one front door.",
+    setup:
+      "Danea is a licensed cosmetologist in Redondo Beach. She does silk presses, sew-ins, colour and custom wigs by appointment, and sells Raw Indian hair, custom wigs and accessories. I designed and built a custom Shopify theme that puts appointments, the store and memberships on one site she can run herself.",
+    research:
+      "I did desk research and a product audit: 13 sources, from shopper studies and WCAG 2.2 to California's auto-renewal rules and Shopify and Acuity policy. Each of the 10 findings has a design response and a limit. Nobody was interviewed and no usability test has been run, so the returning client and the owner are working personas.",
+    constraint:
+      "Three systems sit behind the site. Shopify owns checkout, Acuity owns the calendar, deposits and memberships, and Danea edits everything else herself. The theme could not hide those hand-offs, and nothing could live in code that she needs to change.",
+    decision:
+      "Put the rule next to the action. The deposit and 48 hour rule sit above the calendar, the renewal terms sit above the plan buttons, and the wig builder shows the exact price as she chooses. Every price, plan link and policy lives in an editable section.",
+    build:
+      "I built the theme in Liquid, CSS and vanilla JS: home, collections, products, an eight-step custom wig builder, the bag, Book with Acuity embedded, Memberships and a member guide. Then I rebuilt every screen in Figma as a component library. After Danea's review on 2 Dec 2026, I shipped all five of her changes to the preview by 8 Dec.",
+    proof:
+      "The theme is uploaded to her store as an unpublished preview, and her live site still runs the old theme. It passes Shopify theme-check. Nothing is measured yet: no usability test, no analytics, no accessibility audit and no cost comparison.",
+    reflection:
+      "Her five review points did more for the site than any source. I kept them marked as untested anyway, because one owner's view is a question to put to her clients, not an answer.",
+  },
   "cllctve-platform": {
     hook:
       "CLLCTVE is a creator portfolio platform for publishing work and finding people to make things with. An audit of the existing app showed that most of what looked finished was a simulation.",
@@ -699,6 +718,21 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
     metrics: [
       { value: "3", label: "Plans on the pricing page", kind: "delivery-fact" },
       { value: "4", label: "Quest states on the Board", kind: "delivery-fact" },
+    ],
+  },
+  "glam-house": {
+    role: "UX/UI Designer and Developer",
+    problem:
+      "Clients moved between a booking site, a store and Instagram, and the owner needed a site she could update without a developer.",
+    decision:
+      "One Shopify theme with the rule beside every action: the deposit before the calendar, the exact price in the builder, the terms before the join button.",
+    outcome:
+      "An unpublished theme preview on her store, revised after her review, with a Figma case file from research to handoff.",
+    tools: ["Shopify", "Liquid", "JavaScript", "Acuity Scheduling", "Figma"],
+    owned: ["Research", "Information architecture", "Theme build", "Design system"],
+    metrics: [
+      { value: "8", label: "Steps in the custom wig builder", kind: "delivery-fact" },
+      { value: "5", label: "Owner review points shipped", kind: "delivery-fact" },
     ],
   },
   motorflow: motorflowTldr,

@@ -415,7 +415,7 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
           >
             {walkthrough}
             {appDemo ? <AppPhoneDemo demo={appDemo} title={project.title} /> : null}
-            {!appDemo && project.liveUrl ? (
+            {!appDemo && project.liveUrl && !project.liveUrlIsCurrentSite ? (
               <UxPrototypeLink href={project.liveUrl} label={getProjectLiveLabel(project.slug)} />
             ) : null}
             <UxAccessibility ux={ux} />

@@ -5,6 +5,7 @@ import { cllctveUx } from "./cllctve";
 import { coveloTimecardUx } from "./coveloTimecard";
 import { healthAtHomeUx } from "./healthAtHome";
 import { helmUx } from "./helm";
+import { glamHouseUx } from "./glamHouse";
 import { litmusAIUx } from "./litmusAI";
 import { motorflowUx } from "./motorflow";
 import { prettyPawsGroomingUx } from "./prettyPawsGrooming";
@@ -26,6 +27,7 @@ export const caseStudyUx: Record<string, CaseStudyUx> = {
   staybooked: staybookedUx,
   "scent-stack": scentStackUx,
   helm: helmUx,
+  "glam-house": glamHouseUx,
   "tutor-d": tutorDUx,
   "symptom-checkr": symptomCheckrUx,
   "tech-noir": techNoirUx,
