@@ -1,5 +1,20 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import {
+  Accessibility,
+  ArrowUpRight,
+  CircleAlert,
+  Compass,
+  Frame,
+  Layers,
+  Lightbulb,
+  PenTool,
+  Target,
+  TriangleAlert,
+  UserRound,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import MarkIcon from "@/components/ui/MarkIcon";
 import type { CaseStudyUx, UxImage, UxPersona, UxPoint } from "@/config/caseStudyUx/types";
 import SelectionFrame from "./SelectionFrame";
 import { uxImageSrc } from "@/config/caseStudyUx/imageSrc";
@@ -10,7 +25,8 @@ import { uxImageSrc } from "@/config/caseStudyUx/imageSrc";
  * design → Takeaways. Content lives in src/config/caseStudyUx.
  */
 
-const pad = (index: number) => String(index + 1).padStart(2, "0");
+/** Chapter icons, in the order of the Google UX case study structure. */
+const CHAPTER_ICONS: LucideIcon[] = [Compass, Users, PenTool, Layers, Lightbulb];
 
 
 type ChapterProps = {
@@ -22,7 +38,7 @@ type ChapterProps = {
   tone?: "light" | "dark";
 };
 
-/** Big chapter divider, numbered like the template's section slides. */
+/** Big chapter divider. An outlined icon marks each chapter (no numerals). */
 export const UxChapter = ({ index, label, title, id, children, tone = "light" }: ChapterProps) => (
   <section
     className={tone === "dark" ? "ux-chapter ux-chapter--dark" : "ux-chapter"}
@@ -31,9 +47,11 @@ export const UxChapter = ({ index, label, title, id, children, tone = "light" }:
     id={id}
   >
     <div className="cs-shell ux-chapter__head">
-      <p className="ux-chapter__num" aria-hidden="true" data-cs-reveal>
-        {pad(index)}
-      </p>
+      <MarkIcon
+        icon={CHAPTER_ICONS[index] ?? Frame}
+        size={96}
+        className="ux-chapter__num"
+      />
       <div>
         <p className={tone === "dark" ? "cs-eyebrow cs-eyebrow--on-dark" : "cs-eyebrow"}>{label}</p>
         <h2
@@ -56,16 +74,16 @@ const SubHead = ({ children }: { children: ReactNode }) => (
   </h3>
 );
 
-const PointGrid = ({ points, numbered = true }: { points: UxPoint[]; numbered?: boolean }) => (
-  <ol className="ux-points">
-    {points.map((point, index) => (
+const PointGrid = ({ points, icon = Frame }: { points: UxPoint[]; icon?: LucideIcon }) => (
+  <ul className="ux-points">
+    {points.map((point) => (
       <li key={point.title} className="ux-point" data-cs-reveal>
-        {numbered ? <p className="cs-index">{pad(index)}</p> : null}
+        <MarkIcon icon={icon} className="cs-index" />
         <h4 className="ux-point__title">{point.title}</h4>
         <p className="ux-point__body">{point.body}</p>
       </li>
     ))}
-  </ol>
+  </ul>
 );
 
 const Figure = ({
@@ -111,18 +129,18 @@ export const UxOverview = ({
     <div className="cs-shell ux-overview">
       {problem ? (
         <div className="cs-brief__item" data-cs-reveal>
-          <p className="cs-index">01</p>
+          <MarkIcon icon={CircleAlert} className="cs-index" />
           <h3 className="cs-brief__label">The problem</h3>
           <p className="cs-brief__body">{problem}</p>
         </div>
       ) : null}
       <div className="cs-brief__item" data-cs-reveal>
-        <p className="cs-index">02</p>
+        <MarkIcon icon={Target} className="cs-index" />
         <h3 className="cs-brief__label">The goal</h3>
         <p className="cs-brief__body">{ux.goal}</p>
       </div>
       <div className="cs-brief__item" data-cs-reveal>
-        <p className="cs-index">03</p>
+        <MarkIcon icon={UserRound} className="cs-index" />
         <h3 className="cs-brief__label">My role</h3>
         {role ? <p className="cs-brief__body">{role}</p> : null}
         <ul className="ux-tags" aria-label="Responsibilities">
@@ -210,7 +228,7 @@ export const UxUnderstanding = ({
 
     <div className="cs-shell ux-block">
       <SubHead>Pain points</SubHead>
-      <PointGrid points={ux.painPoints} />
+      <PointGrid points={ux.painPoints} icon={TriangleAlert} />
     </div>
 
     <div className="cs-shell ux-block">
@@ -232,7 +250,7 @@ export const UxUnderstanding = ({
         {ux.journey.steps.map((step, stepIndex) => (
           <li key={step.title} className="ux-journey__step" data-cs-reveal>
             <span className="ux-journey__dot" aria-hidden="true">
-              {pad(stepIndex)}
+              {stepIndex + 1}
             </span>
             <h4>{step.title}</h4>
             <p>{step.body}</p>
@@ -302,7 +320,7 @@ export const UxStarting = ({ slug, ux, index }: { slug: string; ux: CaseStudyUx;
 export const UxAccessibility = ({ ux }: { ux: CaseStudyUx }) => (
   <div className="cs-shell ux-block">
     <SubHead>Accessibility considerations</SubHead>
-    <PointGrid points={ux.accessibility} />
+    <PointGrid points={ux.accessibility} icon={Accessibility} />
   </div>
 );
 
@@ -326,14 +344,14 @@ export const UxPrototypeLink = ({ href, label }: { href: string; label: string }
 export const UxNextSteps = ({ ux }: { ux: CaseStudyUx }) => (
   <div className="ux-next" data-cs-reveal>
     <h3 className="ux-next__title">Next steps</h3>
-    <ol className="ux-next__list">
-      {ux.nextSteps.map((step, index) => (
+    <ul className="ux-next__list">
+      {ux.nextSteps.map((step) => (
         <li key={step.title}>
-          <span className="cs-index">{pad(index)}</span>
+          <MarkIcon icon={ArrowUpRight} className="cs-index" />
           <h4>{step.title}</h4>
           <p>{step.body}</p>
         </li>
       ))}
-    </ol>
+    </ul>
   </div>
 );

@@ -43,7 +43,6 @@ const ProjectDetails = ({
     >
       <div className="project-cinema-snapshot__grid">
         <aside className="project-cinema-snapshot__aside" aria-hidden="true">
-          <span>01</span>
           <p>Snapshot</p>
         </aside>
 

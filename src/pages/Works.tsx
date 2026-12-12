@@ -5,7 +5,8 @@ import {
   type MouseEvent,
   type SyntheticEvent,
 } from "react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, LayoutGrid } from "lucide-react";
+import MarkIcon from "@/components/ui/MarkIcon";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useReducedMotion } from "framer-motion";
@@ -32,7 +33,6 @@ import { DUR, EASE, STAGGER } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const pad = (value: number) => String(value).padStart(2, "0");
 
 const fallbackImage = (event: SyntheticEvent<HTMLImageElement>) => {
   event.currentTarget.src = "/placeholder.svg";
@@ -152,9 +152,9 @@ const Works = () => {
             behind the interface.
           </p>
           <p className="wk-count">
-            <span>{pad(leadProjects.length)} lead case studies</span>
+            <span>{leadProjects.length} lead case studies</span>
             <span aria-hidden="true">/</span>
-            <span>{pad(moreProjects.length)} more frames</span>
+            <span>{moreProjects.length} more frames</span>
           </p>
         </section>
 
@@ -175,7 +175,7 @@ const Works = () => {
         >
           <div className="wk-canvas__inner">
             <h2 id="wk-lead-title" className="wk-rule">
-              <span>01</span> Featured case studies
+              <MarkIcon icon={BriefcaseBusiness} /> Featured case studies
             </h2>
 
             <ol className="wk-leads">
@@ -188,7 +188,7 @@ const Works = () => {
                     onClick={handoff}
                   >
                     <SelectionFrame
-                      label={`${pad(index + 1)} / ${project.title}`}
+                      label={project.title}
                       className="wk-lead__frame"
                     >
                       <div className="wk-lead__media" data-wk-frame>
@@ -238,7 +238,7 @@ const Works = () => {
           aria-labelledby="wk-more-title"
         >
           <h2 id="wk-more-title" className="wk-rule">
-            <span>02</span> Additional selected work
+            <MarkIcon icon={LayoutGrid} /> Additional selected work
           </h2>
 
           <ul className="wk-grid">

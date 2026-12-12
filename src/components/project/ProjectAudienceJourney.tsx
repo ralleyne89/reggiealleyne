@@ -125,7 +125,7 @@ const ProjectAudienceJourney = ({ project }: ProjectAudienceJourneyProps) => {
                   className="rounded-lg border border-gray-200 bg-gray-50 p-4"
                 >
                   <span className="font-mono text-xs text-gray-400">
-                    {String(index + 1).padStart(2, "0")}
+                    {index + 1}
                   </span>
                   <h4 className="mt-2 text-sm font-semibold text-gray-950">
                     {step.label}

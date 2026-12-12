@@ -7,7 +7,9 @@ import {
   useState,
   type MouseEvent,
 } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Frame } from "lucide-react";
+import MarkIcon from "@/components/ui/MarkIcon";
+import StageDots from "@/components/ui/StageDots";
 import { useQuery } from "@tanstack/react-query";
 import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
@@ -32,7 +34,6 @@ const moreSelectedProjectSlugs = [
   "symptom-checkr",
 ] as const;
 
-const padIndex = (index: number) => String(index + 1).padStart(2, "0");
 
 /**
  * Home work section. The four lead case studies scroll past a screen that
@@ -138,7 +139,7 @@ const FeaturedProjectsSection = () => {
     >
       <div className="lw-shell">
         <div className="mb-4">
-          <SectionRule index="01" label="Selected work" />
+          <SectionRule icon={BriefcaseBusiness} label="Selected work" />
         </div>
         <div className="grid gap-5 lg:grid-cols-[1fr_0.8fr] lg:items-end">
           <h2 className="lw-heading">
@@ -178,7 +179,7 @@ const FeaturedProjectsSection = () => {
                 </Link>
 
                 <p className="lw-item__index">
-                  {padIndex(index)}
+                  <MarkIcon icon={Frame} />
                   <span>{project.curation.eyebrow}</span>
                 </p>
                 <h3 className="lw-item__title">
@@ -238,9 +239,7 @@ const FeaturedProjectsSection = () => {
                   </div>
                 </SelectionFrame>
               </Link>
-              <p className="lw-stage__count">
-                <span>{padIndex(active)}</span> / {padIndex(leadProjects.length - 1)}
-              </p>
+              <StageDots count={leadProjects.length} active={active} className="lw-stage__count" />
             </div>
           ) : null}
         </div>

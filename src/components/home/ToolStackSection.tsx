@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { Bot, GitBranch, PanelsTopLeft, PenTool } from "lucide-react";
+import { Bot, GitBranch, PanelsTopLeft, PenTool, Wrench } from "lucide-react";
 import SectionRule from "@/components/motion/SectionRule";
 
 type ToolTone =
@@ -196,7 +196,7 @@ const ToolIcon = ({ tone }: { tone: ToolTone }) => {
   return <GitBranch className="h-7 w-7" />;
 };
 
-const ToolStackSection = ({ index = "03" }: { index?: string }) => {
+const ToolStackSection = () => {
   const reduceMotion = useReducedMotion();
   const headerMotionProps = reduceMotion
     ? { initial: false, whileInView: undefined }
@@ -223,7 +223,7 @@ const ToolStackSection = ({ index = "03" }: { index?: string }) => {
             transition={{ duration: 0.45 }}
             viewport={{ once: true, amount: 0.3 }}
           >
-            <SectionRule index={index} label="Tools I use" className="mb-4" />
+            <SectionRule icon={Wrench} label="Tools I use" className="mb-4" />
             <h2 className="break-words font-display text-[2rem] font-semibold leading-tight text-gray-950 [text-wrap:balance] sm:text-heading-xl">
               The stack behind the prototypes, systems, and product screens.
             </h2>
@@ -252,13 +252,6 @@ const ToolStackSection = ({ index = "03" }: { index?: string }) => {
               }}
               viewport={{ once: true, amount: 0.5 }}
             >
-              <span
-                aria-hidden="true"
-                className="home-tools-row__number font-mono text-sm font-medium tracking-[0.18em] text-text-muted"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
               <span
                 className={[
                   "home-tools-row__icon flex h-9 w-9 shrink-0 items-center justify-center transition-transform duration-300 [&>svg]:h-6 [&>svg]:w-6 group-hover:scale-110",
