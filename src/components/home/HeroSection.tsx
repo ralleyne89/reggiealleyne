@@ -25,7 +25,6 @@ const assetBase = "/images/figma/hero-white";
 
 const heroAssets = {
   portrait: `${assetBase}/portrait.webp`,
-  portraitDepth: `${assetBase}/portrait-depth.png`,
   wordmark: `${assetBase}/reggie-alleyne-wordmark-chatgpt-flat.webp`,
   type: `${assetBase}/type-thin.svg`,
   list: `${assetBase}/list-vector.svg`,
@@ -672,7 +671,7 @@ const useDepthCapable = () => {
     return () => window.clearTimeout(timer);
   }, [shouldReduceMotion]);
 
-  return enabled;
+  return enabled && !shouldReduceMotion;
 };
 
 const HeroDepthLayer = ({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) => {
@@ -692,7 +691,7 @@ const HeroBustLayer = () => {
 
   return (
     <Suspense fallback={null}>
-      <HeroBust portrait={heroAssets.portrait} depth={heroAssets.portraitDepth} />
+      <HeroBust portrait={heroAssets.portrait} />
     </Suspense>
   );
 };
