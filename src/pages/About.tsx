@@ -1,5 +1,16 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  BriefcaseBusiness,
+  Coffee,
+  Heart,
+  Sparkle,
+  Sparkles,
+  Workflow,
+} from "lucide-react";
+import MarkIcon from "@/components/ui/MarkIcon";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
@@ -276,7 +287,7 @@ const About = () => {
         >
           <div className="pg-shell">
             <h2 id="ab-process-title" className="wk-rule">
-              <span>01</span> The process
+              <MarkIcon icon={Workflow} /> The process
             </h2>
 
             <div className="ab-flow">
@@ -330,7 +341,7 @@ const About = () => {
           aria-labelledby="experience-heading"
         >
           <h2 id="experience-heading" className="wk-rule">
-            <span>02</span> Selected experience
+            <MarkIcon icon={BriefcaseBusiness} /> Selected experience
           </h2>
 
           <ol className="ab-history" data-ab-history>
@@ -356,7 +367,7 @@ const About = () => {
         >
           <div className="pg-shell">
             <h2 id="ab-components-title" className="wk-rule">
-              <span>03</span> Core competencies
+              <MarkIcon icon={Sparkles} /> Core competencies
             </h2>
             <ul className="ab-components__grid">
               {coreCompetencies.map((competency) => (
@@ -376,7 +387,7 @@ const About = () => {
         <section className="pg-shell ab-section ab-split" data-layer="Background">
           <div>
             <h2 className="wk-rule">
-              <span>04</span> Background
+              <MarkIcon icon={BookOpen} /> Background
             </h2>
             <div className="ab-prose">
               <p data-ab-reveal>
@@ -401,21 +412,19 @@ const About = () => {
 
           <div>
             <h2 className="wk-rule">
-              <span>05</span> What I'm about
+              <MarkIcon icon={Heart} /> What I'm about
             </h2>
-            <ol className="ab-principles">
-              {principles.map((principle, index) => (
+            <ul className="ab-principles">
+              {principles.map((principle) => (
                 <li key={principle.title} data-ab-reveal>
-                  <span className="ab-principles__index" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                  <MarkIcon icon={Sparkle} className="ab-principles__index" />
                   <div>
                     <h3>{principle.title}</h3>
                     <p>{principle.body}</p>
                   </div>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
 
@@ -425,7 +434,7 @@ const About = () => {
           aria-labelledby="ab-interests-title"
         >
           <h2 id="ab-interests-title" className="wk-rule">
-            <span>06</span> When I'm not designing
+            <MarkIcon icon={Coffee} /> When I'm not designing
           </h2>
           <ul className="ab-interests">
             {interests.map((interest) => (
@@ -486,7 +495,7 @@ const About = () => {
         </section>
       </main>
 
-      <ToolStackSection index="//" />
+      <ToolStackSection />
       <Footer />
     </div>
   );

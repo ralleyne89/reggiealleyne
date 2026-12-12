@@ -103,7 +103,7 @@ const ProjectProcess = ({
                 className="grid min-w-0 gap-4 rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:grid-cols-[4rem_1fr] sm:p-6"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-md bg-gray-950 text-sm font-semibold text-white">
-                  {String(index + 1).padStart(2, "0")}
+                  {index + 1}
                 </div>
                 <div className="min-w-0">
                   <h3 className="break-words text-lg font-semibold text-gray-950">

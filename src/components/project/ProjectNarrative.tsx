@@ -235,7 +235,7 @@ const TimelineStep = ({
           style={glowStyle}
         />
         <span className="relative z-10">
-          {String(index + 1).padStart(2, "0")}
+          {index + 1}
         </span>
       </motion.span>
 
@@ -257,12 +257,6 @@ const TimelineStep = ({
             <p className="text-sm font-semibold leading-5 text-primary">
               {step.eyebrow}
             </p>
-            <span
-              className="font-display text-4xl leading-none text-gray-200"
-              aria-hidden="true"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
           </div>
           <h3 className="font-display text-2xl leading-tight text-gray-950">
             {step.label}

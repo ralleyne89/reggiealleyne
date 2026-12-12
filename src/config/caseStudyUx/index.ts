@@ -5,6 +5,7 @@ import { cllctveUx } from "./cllctve";
 import { coveloTimecardUx } from "./coveloTimecard";
 import { healthAtHomeUx } from "./healthAtHome";
 import { helmUx } from "./helm";
+import { glamHouseUx } from "./glamHouse";
 import { litmusAIUx } from "./litmusAI";
 import { motorflowUx } from "./motorflow";
 import { prettyPawsGroomingUx } from "./prettyPawsGrooming";
@@ -13,7 +14,6 @@ import { staybookedUx } from "./staybooked";
 import { symptomCheckrUx } from "./symptomCheckr";
 import { techNoirUx } from "./techNoir";
 import { tutorDUx } from "./tutorD";
-import { vaultjsValidateUx } from "./vaultjsValidate";
 import { wristbandUx } from "./wristband";
 
 export type { CaseStudyUx } from "./types";
@@ -27,13 +27,13 @@ export const caseStudyUx: Record<string, CaseStudyUx> = {
   staybooked: staybookedUx,
   "scent-stack": scentStackUx,
   helm: helmUx,
+  "glam-house": glamHouseUx,
   "tutor-d": tutorDUx,
   "symptom-checkr": symptomCheckrUx,
   "tech-noir": techNoirUx,
   wristband: wristbandUx,
   "chill-vibes-music-player": chillVibesUx,
   "bobs-big-break": bobsBigBreakUx,
-  "vaultjs-validate": vaultjsValidateUx,
   "covelo-timecard-system": coveloTimecardUx,
   "pretty-paws-grooming": prettyPawsGroomingUx,
 };

@@ -129,11 +129,11 @@ export type CaseStudyNarrativeSlug =
   | "wristband"
   | "symptom-checkr"
   | "litmus-ai"
-  | "vaultjs-validate"
   | "staybooked"
   | "covelo-timecard-system"
   | "pretty-paws-grooming"
   | "helm"
+  | "glam-house"
   | "scent-stack"
   | "health-at-home"
   | "chill-vibes-music-player"
@@ -169,7 +169,6 @@ export type ProjectPersonaJourneySlug =
   | "bobs-big-break"
   | "symptom-checkr"
   | "litmus-ai"
-  | "vaultjs-validate"
   | "scent-stack"
   | "staybooked"
   | "covelo-timecard-system"
@@ -477,6 +476,24 @@ export const caseStudyNarratives: Record<
     reflection:
       "Designing oversight first changed the order of everything else. Once the approval moment was fixed, levels, trust tiers, and the HQ view became ways to explain how much an agent can do without asking.",
   },
+  "glam-house": {
+    hook:
+      "Danea Forte's clients had to book in one place, shop in another and find her through Instagram. Glam House of Forte needed one front door.",
+    setup:
+      "Danea is a licensed cosmetologist in Redondo Beach. She does silk presses, sew-ins, colour and custom wigs by appointment, and sells Raw Indian hair, custom wigs and accessories. I designed and built a custom Shopify theme that puts appointments, the store and memberships on one site she can run herself.",
+    research:
+      "I did desk research and a product audit: 13 sources, from shopper surveys and WCAG 2.2 to California's auto-renewal rules and Shopify and Acuity policy. Each of the 10 findings has a design response and a limit. Nobody was interviewed and no usability test has been run, so the returning client and the owner are working personas.",
+    constraint:
+      "Three systems sit behind the site. Shopify owns checkout, Acuity owns the calendar, deposits and memberships, and Danea edits everything else herself. The theme could not hide those hand-offs, and nothing could live in code that she needs to change.",
+    decision:
+      "Put the rule next to the action. The deposit and 48 hour rule sit above the calendar, the renewal terms sit above the plan buttons, and the wig builder shows the exact price as she chooses. Every price, plan link and policy lives in an editable section.",
+    build:
+      "I built the theme in Liquid, CSS and vanilla JS: home, collections, products, an eight-step custom wig builder, the bag, Book with Acuity embedded, Memberships and a member guide. Then I rebuilt every screen in Figma as a component library. After Danea's review on 2 Dec 2026, I built all five of her changes into the preview by 8 Dec. Two still wait on her confirmation.",
+    proof:
+      "The theme is uploaded to her store as an unpublished preview, and her live site still runs the old theme. It passed Shopify theme-check on 29 Nov 2026, before the December update. Nothing is measured yet: no usability test, no analytics, no accessibility audit and no cost comparison.",
+    reflection:
+      "Her five review points did more for the site than any desk source. I kept them marked as untested anyway, because one owner's view is a question to put to her clients, not an answer.",
+  },
   "cllctve-platform": {
     hook:
       "CLLCTVE is a creator portfolio platform for publishing work and finding people to make things with. An audit of the existing app showed that most of what looked finished was a simulation.",
@@ -621,24 +638,6 @@ export const caseStudyNarratives: Record<
     reflection:
       "The useful design move was keeping the product honest about time. A five-minute test cannot teach everything, but it can give people and teams a starting point they can act on.",
   },
-  "vaultjs-validate": {
-    hook:
-      "Vault.js Validate was a security dashboard sprint built around alert fatigue: teams get warnings all day, but still need to know what to fix first.",
-    setup:
-      "The product focused on third-party script risk. A scanner can surface exposure, but the analyst still has to understand vendor relationships, data leakage paths, severity, and the next remediation step.",
-    research:
-      "The research pass treated existing security tools as a signal for what to avoid. Dense alerts and status-heavy dashboards were not enough; the workflow needed clearer priority, explanation, and reviewable fixes.",
-    constraint:
-      "The two-week sprint forced a narrow product story. I needed to make the dashboard feel technical and credible while keeping risk explanations readable enough for quick triage.",
-    decision:
-      "I designed the product around the analyst's next action: scan the surface, see relationships, understand the risk in plain English, and review a generated remediation before applying it.",
-    build:
-      "I built the React and Tailwind prototype with risk visuals, Recharts data views, compliance-oriented sections, a dark technical visual system, and a remediation flow connected through Supabase and OpenAI-backed functions.",
-    proof:
-      "The shipped prototype shows a working security dashboard direction in a short sprint: attack-surface scanning, risk visualization, vulnerability explanation, and an Apply Fix path.",
-    reflection:
-      "The lesson was that technical interfaces still need editorial judgment. A dashboard can be dense, but it should not make the user assemble the story of the risk from scattered fragments.",
-  },
   staybooked: {
     hook:
       "Staybooked helps hosts improve the listing details guests judge first while keeping every suggestion tied to the property they can deliver.",
@@ -721,6 +720,21 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
       { value: "4", label: "Quest states on the Board", kind: "delivery-fact" },
     ],
   },
+  "glam-house": {
+    role: "UX/UI Designer and Developer",
+    problem:
+      "Clients moved between a booking site, a store and Instagram, and the owner needed a site she could update without a developer.",
+    decision:
+      "One Shopify theme with the rule beside every action: the deposit before the calendar, the exact price in the builder, the terms before the join button.",
+    outcome:
+      "An unpublished theme preview on her store, revised after her review, with a Figma case file from research to handoff.",
+    tools: ["Shopify", "Liquid", "JavaScript", "Acuity Scheduling", "Figma"],
+    owned: ["Research", "Information architecture", "Theme build", "Design system"],
+    metrics: [
+      { value: "8", label: "Steps in the custom wig builder", kind: "delivery-fact" },
+      { value: "5", label: "Owner review points built into the preview", kind: "delivery-fact" },
+    ],
+  },
   motorflow: motorflowTldr,
   "staybooked": {
     role: "UX/UI Designer and Frontend Developer",
@@ -773,15 +787,6 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
       "Designed a calmer AI-assisted flow with confidence levels, citations, and saved reports for follow-up care.",
     tools: ["Figma", "AI guidance", "Journey mapping", "Health UX"],
     owned: ["Guidance model", "Assessment UI", "Citation patterns", "Saved report flow"],
-  },
-  "vaultjs-validate": {
-    role: "UX/UI Designer and Frontend Developer",
-    problem:
-      "Security teams needed to know which third-party scripts mattered and what to fix first.",
-    outcome:
-      "Created a dashboard concept that turns attack-surface scanning into plain-English risk and remediation steps.",
-    tools: ["React", "Tailwind CSS", "AI UX", "Security visualization"],
-    owned: ["Risk dashboard", "Remediation flow", "Visual identity", "Frontend prototype"],
   },
   "scent-stack": {
     role: "UX/UI Designer and Developer",
@@ -1388,41 +1393,6 @@ export const projectPersonaJourneys: Record<
       },
     ],
   },
-  "vaultjs-validate": {
-    persona: {
-      role: "Security analyst triaging third-party script risk.",
-      context:
-        "They already have enough alerts and need to know which scripts matter, why they matter, and what to fix first.",
-      goal:
-        "Move from scan output to prioritized remediation without translating every finding manually.",
-      friction:
-        "Security dashboards often show dense warnings but leave the analyst to assemble context, impact, and next steps.",
-      need:
-        "Risk visualization, plain-English issue context, and an AI-assisted remediation path that stays reviewable.",
-    },
-    journey: [
-      {
-        label: "Scan the surface",
-        description:
-          "Review third-party scripts, vendor relationships, and exposure patterns in one monitoring view.",
-      },
-      {
-        label: "Find priority risk",
-        description:
-          "Separate urgent findings from background noise using readable severity and relationship cues.",
-      },
-      {
-        label: "Understand the issue",
-        description:
-          "Translate technical vulnerability context into language that supports action and communication.",
-      },
-      {
-        label: "Review the fix",
-        description:
-          "Use generated remediation as a starting point while keeping the analyst in the approval loop.",
-      },
-    ],
-  },
   "scent-stack": {
     persona: {
       role: "Fragrance shopper translating taste into affordable or layerable options.",
@@ -1791,34 +1761,6 @@ export const projectPersonaProfiles: Partial<Record<
       { label: "Source visibility", score: 84 },
       { label: "Next-step clarity", score: 86 },
       { label: "Safety framing", score: 94 },
-    ],
-  },
-  "vaultjs-validate": {
-    name: "Owen",
-    title: "Security risk triager",
-    image: "/images/personas/vaultjs-validate.jpg",
-    imageAlt:
-      "Generated portrait of Owen, a security risk triager persona for the VaultJS Validate case study.",
-    theme: {
-      background: "linear-gradient(135deg, #151923 0%, #333b4b 50%, #d94d4d 100%)",
-      panel: "rgba(255, 255, 255, 0.12)",
-      line: "rgba(255, 255, 255, 0.34)",
-      ink: "#f9fbff",
-      muted: "rgba(249, 251, 255, 0.74)",
-      accent: "#7fe7ff",
-      shadow: "rgba(21, 25, 35, 0.36)",
-    },
-    about: [
-      { label: "Role", value: "Third-party script analyst" },
-      { label: "Review mode", value: "Prioritize before remediating" },
-      { label: "Decision mode", value: "See why the risk matters" },
-    ],
-    attributes: [
-      { label: "Risk priority", score: 94 },
-      { label: "Issue context", score: 88 },
-      { label: "Plain language", score: 82 },
-      { label: "Fix reviewability", score: 86 },
-      { label: "Alert reduction", score: 80 },
     ],
   },
   "scent-stack": {
