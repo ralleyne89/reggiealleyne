@@ -152,7 +152,7 @@ const FeaturedProjectsSection = () => {
         </div>
 
         <div className="lw-grid">
-          <ol className="lw-list">
+          <ul className="lw-list">
             {leadProjects.map((project, index) => (
               <li
                 key={project.id}
@@ -207,7 +207,7 @@ const FeaturedProjectsSection = () => {
                 </Link>
               </li>
             ))}
-          </ol>
+          </ul>
 
           {activeProject ? (
             <div className="lw-stage-wrap" aria-hidden="true">

@@ -78,7 +78,7 @@ const PointGrid = ({ points, icon = Frame }: { points: UxPoint[]; icon?: LucideI
   <ul className="ux-points">
     {points.map((point) => (
       <li key={point.title} className="ux-point" data-cs-reveal>
-        <MarkIcon icon={icon} className="cs-index" />
+        <MarkIcon icon={icon} size={18} className="cs-index" />
         <h4 className="ux-point__title">{point.title}</h4>
         <p className="ux-point__body">{point.body}</p>
       </li>
@@ -347,7 +347,7 @@ export const UxNextSteps = ({ ux }: { ux: CaseStudyUx }) => (
     <ul className="ux-next__list">
       {ux.nextSteps.map((step) => (
         <li key={step.title}>
-          <MarkIcon icon={ArrowUpRight} className="cs-index" />
+          <MarkIcon icon={ArrowUpRight} size={18} className="cs-index" />
           <h4>{step.title}</h4>
           <p>{step.body}</p>
         </li>

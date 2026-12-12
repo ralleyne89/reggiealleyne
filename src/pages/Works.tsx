@@ -178,7 +178,7 @@ const Works = () => {
               <MarkIcon icon={BriefcaseBusiness} /> Featured case studies
             </h2>
 
-            <ol className="wk-leads">
+            <ul className="wk-leads">
               {leadProjects.map((project, index) => (
                 <li key={project.id} className="wk-lead" data-wk-lead>
                   <Link
@@ -228,7 +228,7 @@ const Works = () => {
                   </Link>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
 

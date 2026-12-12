@@ -257,12 +257,6 @@ const TimelineStep = ({
             <p className="text-sm font-semibold leading-5 text-primary">
               {step.eyebrow}
             </p>
-            <span
-              className="font-display text-4xl leading-none text-gray-200"
-              aria-hidden="true"
-            >
-              {index + 1}
-            </span>
           </div>
           <h3 className="font-display text-2xl leading-tight text-gray-950">
             {step.label}

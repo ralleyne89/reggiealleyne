@@ -22,6 +22,7 @@ const rules = [
   { name: "hard-coded numeral span", re: /<span>\s*0[1-9]\s*<\/span>/ },
   { name: "numeral eyebrow", re: /["'`]0[1-9]\s*\/\s*[A-Za-z]/ },
   { name: "numeral section prop", re: /index=["']0[1-9]["']/ },
+  { name: "zero-prefixed JSX number", re: /(^|>)\s*0\{/ },
 ];
 
 const files = [];

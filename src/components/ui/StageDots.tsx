@@ -13,9 +13,16 @@ const StageDots = ({
   active: number;
   className?: string;
 }) => (
-  <div className={cn("stage-dots", className)} aria-hidden="true">
+  <div className={cn("stage-dots", className)}>
+    <span className="sr-only">
+      Screen {active + 1} of {count}
+    </span>
     {Array.from({ length: count }, (_, index) => (
-      <span key={index} className={index === active ? "is-active" : undefined} />
+      <span
+        key={index}
+        aria-hidden="true"
+        className={index === active ? "stage-dots__dot is-active" : "stage-dots__dot"}
+      />
     ))}
   </div>
 );

@@ -414,7 +414,7 @@ const About = () => {
             <h2 className="wk-rule">
               <MarkIcon icon={Heart} /> What I'm about
             </h2>
-            <ol className="ab-principles">
+            <ul className="ab-principles">
               {principles.map((principle) => (
                 <li key={principle.title} data-ab-reveal>
                   <MarkIcon icon={Sparkle} className="ab-principles__index" />
@@ -424,7 +424,7 @@ const About = () => {
                   </div>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
 
