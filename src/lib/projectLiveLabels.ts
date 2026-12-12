@@ -16,6 +16,9 @@ export const getProjectLiveLabel = (projectSlug?: string) => {
       return "Visit Pretty Paws";
     case "bobs-big-break":
       return "Play Game";
+    case "glam-house":
+      // The new theme is unpublished; this opens the business's current site.
+      return "Visit glamhouseofforte.com";
     default:
       return "View Live Demo";
   }

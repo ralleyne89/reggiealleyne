@@ -213,10 +213,6 @@
   padding: 1.25rem 0;
 }
 
-.home-tools-row__number {
-  display: none;
-}
-
 .home-tools-row__icon {
   grid-column: 1;
   grid-row: 1;
@@ -240,31 +236,25 @@
 
 @media (min-width: 640px) {
   .home-tools-row {
-    grid-template-columns: 3.5rem 2.75rem minmax(8rem, 14rem) minmax(0, 1fr);
+    grid-template-columns: 2.75rem minmax(8rem, 14rem) minmax(0, 1fr);
     column-gap: 1.5rem;
     row-gap: 0.25rem;
     padding: 1.5rem 0.5rem;
   }
 
-  .home-tools-row__number {
-    display: block;
+  .home-tools-row__icon {
     grid-column: 1;
     grid-row: 1;
   }
 
-  .home-tools-row__icon {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
   .home-tools-row__title {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 1;
     font-size: 1.5rem;
   }
 
   .home-tools-row__body {
-    grid-column: 4;
+    grid-column: 3;
     grid-row: 1;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -3315,7 +3305,7 @@ body.portfolio-command-open [data-hero-reggie-cursor] {
 
 .project-essentials__decision-path article::before {
   counter-increment: project-decision;
-  content: counter(project-decision, decimal-leading-zero);
+  content: counter(project-decision, decimal);
   display: inline-grid;
   grid-column: 1;
   grid-row: 1 / span 2;
@@ -3378,7 +3368,7 @@ body.portfolio-command-open [data-hero-reggie-cursor] {
 
 .project-essentials__process li::before {
   counter-increment: project-process;
-  content: counter(project-process, decimal-leading-zero);
+  content: counter(project-process, decimal);
   display: inline-grid;
   width: 1.85rem;
   height: 1.85rem;
@@ -3895,7 +3885,7 @@ body.portfolio-command-open [data-hero-reggie-cursor] {
 
 .project-persona-card__section--journey li::before {
   counter-increment: project-journey;
-  content: counter(project-journey, decimal-leading-zero);
+  content: counter(project-journey, decimal);
   color: var(--persona-accent);
   font-size: 0.7rem;
   font-weight: 800;
@@ -4392,7 +4382,40 @@ a:hover .duotone-media::after {
   font-family: "Geist Mono Variable", ui-monospace, monospace;
   font-size: 0.75rem;
   letter-spacing: 0.12em;
-  color: oklch(var(--color-ink-muted));
+  color: oklch(var(--color-accent-strong));
+}
+
+/* Icon markers that replace decorative "01 / 02" numerals (MarkIcon). */
+.mark-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+/* Position dots for pinned screen stages (StageDots). */
+.stage-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.stage-dots__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: oklch(var(--color-ink) / 0.2);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.stage-dots__dot.is-active {
+  width: 1.25rem;
+  background: oklch(var(--color-accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-dots__dot { transition: none; }
 }
 
 .cs-brief__label {
@@ -4638,15 +4661,7 @@ a:hover .duotone-media::after {
 
   .cs-stage__screen.is-active { opacity: 1; transform: scale(1); }
 
-  .cs-stage__count {
-    margin-top: 1rem;
-    font-family: "Geist Mono Variable", ui-monospace, monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    color: oklch(var(--color-ink-muted));
-  }
-
-  .cs-stage__count span { color: oklch(var(--color-ink)); }
+  .cs-stage__count { margin-top: 1rem; }
 
   .cs-steps { gap: 0; margin-top: 3rem; }
 
@@ -4718,7 +4733,7 @@ a:hover .duotone-media::after {
 
 .lw-item__index {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
   font-family: "Geist Mono Variable", ui-monospace, monospace;
   font-size: 0.8125rem;
@@ -4889,15 +4904,7 @@ a:hover .duotone-media::after {
 
   .lw-stage__screen.is-active { opacity: 1; transform: none; }
 
-  .lw-stage__count {
-    margin-top: 1rem;
-    font-family: "Geist Mono Variable", ui-monospace, monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    color: oklch(var(--color-ink-muted));
-  }
-
-  .lw-stage__count span { color: oklch(var(--color-ink)); }
+  .lw-stage__count { margin-top: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5374,7 +5381,7 @@ a:hover .duotone-media::after {
 
 .wk-rule {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.9rem;
   padding-bottom: 0.9rem;
   border-bottom: 1px solid oklch(var(--color-border-soft));
@@ -5807,9 +5814,9 @@ a:hover .duotone-media::after {
 }
 
 .ab-principles__index {
-  font-family: "Geist Mono Variable", ui-monospace, monospace;
-  font-size: 0.75rem;
-  line-height: 1.75rem;
+  display: flex;
+  height: 1.75rem;
+  align-items: center;
   color: oklch(var(--color-accent-strong));
 }
 
@@ -6129,14 +6136,13 @@ a:hover .duotone-media::after {
 }
 
 .ux-chapter__num {
-  font-family: "Bricolage Grotesque Variable", "Bricolage Grotesque Fallback", system-ui, sans-serif;
-  font-variation-settings: "opsz" 96;
-  font-size: clamp(3.5rem, 11vw, 9rem);
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px oklch(var(--color-accent));
+  color: oklch(var(--color-accent));
+}
+
+.ux-chapter__num svg {
+  width: clamp(3rem, 8vw, 6.5rem);
+  height: auto;
+  stroke-width: 1;
 }
 
 .ux-chapter__rule {
@@ -6316,7 +6322,7 @@ a:hover .duotone-media::after {
 .ux-validation ol { counter-reset: task; }
 .ux-validation ol li { counter-increment: task; padding-left: 1.75rem; }
 .ux-validation ol li::before {
-  content: counter(task, decimal-leading-zero);
+  content: counter(task, decimal);
   position: absolute;
   left: 0;
   top: 0.1em;

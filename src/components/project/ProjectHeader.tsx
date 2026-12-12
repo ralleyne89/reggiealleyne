@@ -98,12 +98,6 @@ const caseStudyHeroConfigs: Array<{
     },
   },
   {
-    matches: (title) => title.includes("Vault.js Validate"),
-    config: {
-      image: "/images/vaultjs-security-dashboard-clean.webp",
-    },
-  },
-  {
     matches: (title) => title.includes("ScentStack"),
     config: {
       image: "/images/scentstack/home.webp",

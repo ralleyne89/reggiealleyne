@@ -620,14 +620,13 @@ const CapabilitySwitchboard = ({ className }: { className?: string }) => {
         </div>
 
         <ul className="hero-capability-switchboard__list">
-          {capabilityItems.map((capability, index) => (
+          {capabilityItems.map((capability) => (
             <li
               key={capability.label}
               className="hero-capability-switchboard__module"
             >
               <span className="hero-capability-switchboard__node" />
               <span className="hero-capability-switchboard__meta">
-                <span>{String(index + 1).padStart(2, "0")}</span>
                 <span>{capability.chip}</span>
               </span>
               <span className="hero-capability-switchboard__label">

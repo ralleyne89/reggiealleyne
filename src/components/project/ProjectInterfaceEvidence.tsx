@@ -367,7 +367,7 @@ const ProjectInterfaceEvidence = ({
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <p className="text-sm font-semibold leading-5 text-primary">
-                      {String(index + 1).padStart(2, "0")} / {step.label}
+                      {step.label}
                     </p>
                   </div>
                   <p className="text-base leading-7 text-gray-700">

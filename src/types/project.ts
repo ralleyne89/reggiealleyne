@@ -119,6 +119,8 @@ export interface ProjectType {
   
   /** Link to live demo or deployed project */
   liveUrl?: string | null;
+  /** True when liveUrl opens the business's current site rather than this work (e.g. an unpublished theme). Hides the "try the prototype" block. */
+  liveUrlIsCurrentSite?: boolean;
   
   /** Link to Figma design */
   figmaUrl?: string | null;

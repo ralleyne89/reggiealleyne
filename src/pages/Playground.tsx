@@ -118,9 +118,7 @@ const Playground = () => {
               >
                 <div className="pg-board__tag" data-pg-handle>
                   <GripVertical size={12} aria-hidden="true" />
-                  <span>
-                    {String(index + 1).padStart(2, "0")} / {experiment.title}
-                  </span>
+                  <span>{experiment.title}</span>
                   <span className="pg-board__status">{experiment.status}</span>
                 </div>
 

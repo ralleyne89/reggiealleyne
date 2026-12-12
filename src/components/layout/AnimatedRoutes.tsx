@@ -93,7 +93,7 @@ const AnimatedRoutes = () => {
                   }
                 />
               ))}
-              {["/project/doggy-date", "/project/improv-learning"].map((retired) => (
+              {["/project/doggy-date", "/project/improv-learning", "/project/vaultjs-validate"].map((retired) => (
                 <Route key={retired} path={retired} element={<Navigate to="/work" replace />} />
               ))}
               <Route path="/project/:slug" element={<Project />} />

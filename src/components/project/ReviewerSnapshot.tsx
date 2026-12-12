@@ -81,7 +81,6 @@ const ReviewerSnapshot = ({ project }: ReviewerSnapshotProps) => {
     >
       <div className="project-cinema-snapshot__grid reviewer-cinema__grid">
         <aside className="project-cinema-snapshot__aside" aria-hidden="true">
-          <span>01</span>
           <p>Fast context</p>
         </aside>
 

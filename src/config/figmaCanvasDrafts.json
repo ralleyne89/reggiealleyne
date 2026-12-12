@@ -5422,5 +5422,733 @@
     ]
    }
   ]
+ },
+ "glam-house": {
+  "project": "Drafts",
+  "fileName": "Glam House of Forte",
+  "pages": [
+   {
+    "name": "Start Here",
+    "frames": [
+     {
+      "name": "Start Here / Cover",
+      "file": "00-01-cover",
+      "x": 80,
+      "y": 100,
+      "width": 1440,
+      "height": 1455
+     },
+     {
+      "name": "Start Here / Final delivery",
+      "file": "00-02-final-delivery",
+      "x": 1920,
+      "y": 100,
+      "width": 1440,
+      "height": 1337
+     }
+    ]
+   },
+   {
+    "name": "Research & Assumptions",
+    "frames": [
+     {
+      "name": "01A Research brief",
+      "file": "01-01-research-01a-brief",
+      "x": 80,
+      "y": 100,
+      "width": 1440,
+      "height": 1296
+     },
+     {
+      "name": "01B Scope, success and validation plan",
+      "file": "01-02-research-01b-scope-success-validation",
+      "x": 1620,
+      "y": 100,
+      "width": 1440,
+      "height": 1502
+     },
+     {
+      "name": "01C Assumptions register",
+      "file": "01-03-research-01c-assumptions-register",
+      "x": 80,
+      "y": 2022,
+      "width": 1440,
+      "height": 2721
+     },
+     {
+      "name": "01D Sources and validation rules",
+      "file": "01-04-research-01d-sources-validation-rules",
+      "x": 1620,
+      "y": 2022,
+      "width": 1120,
+      "height": 4531
+     },
+     {
+      "name": "01E Research findings and design responses",
+      "file": "01-05-research-01e-findings-design-responses",
+      "x": 848,
+      "y": 6973,
+      "width": 1440,
+      "height": 2305
+     },
+     {
+      "name": "01F Competitive review and transfer choices",
+      "file": "01-06-research-01f-competitive-review",
+      "x": 2388,
+      "y": 6973,
+      "width": 1440,
+      "height": 1339
+     }
+    ]
+   },
+   {
+    "name": "Personas & Flows",
+    "frames": [
+     {
+      "name": "02A Working persona / Returning client",
+      "file": "02-01-persona-returning-client",
+      "x": 80,
+      "y": 100,
+      "width": 740,
+      "height": 1372
+     },
+     {
+      "name": "02B Working persona / Owner",
+      "file": "02-02-persona-owner",
+      "x": 920,
+      "y": 100,
+      "width": 740,
+      "height": 1354
+     },
+     {
+      "name": "Public sitemap",
+      "file": "02-03-public-sitemap",
+      "x": 80,
+      "y": 1856,
+      "width": 1120,
+      "height": 1538
+     },
+     {
+      "name": "Visual sitemap",
+      "file": "02-04-visual-sitemap",
+      "x": 1300,
+      "y": 1856,
+      "width": 1440,
+      "height": 1502
+     },
+     {
+      "name": "Core user flow",
+      "file": "02-05-core-user-flow",
+      "x": 2840,
+      "y": 1856,
+      "width": 1440,
+      "height": 744
+     },
+     {
+      "name": "Recovery paths",
+      "file": "02-06-recovery-paths",
+      "x": 80,
+      "y": 3642,
+      "width": 1440,
+      "height": 925
+     },
+     {
+      "name": "Walkthrough checks",
+      "file": "02-07-walkthrough-checks",
+      "x": 1620,
+      "y": 3642,
+      "width": 1440,
+      "height": 844
+     },
+     {
+      "name": "Screen coverage",
+      "file": "02-08-screen-coverage",
+      "x": 80,
+      "y": 4987,
+      "width": 1440,
+      "height": 1089
+     },
+     {
+      "name": "Screen plan and scope",
+      "file": "02-09-screen-plan-and-scope",
+      "x": 1620,
+      "y": 4987,
+      "width": 1120,
+      "height": 1179
+     }
+    ]
+   },
+   {
+    "name": "Wireframes",
+    "frames": [
+     {
+      "name": "Wireframes / START — Wireframe walkthrough",
+      "file": "03-01-wireframe-walkthrough",
+      "x": 80,
+      "y": 100,
+      "width": 1120,
+      "height": 1342
+     },
+     {
+      "name": "W01 / Home — Desktop",
+      "file": "03-02-w01-home-desktop",
+      "x": 1600,
+      "y": 100,
+      "width": 1440,
+      "height": 4998
+     },
+     {
+      "name": "W02 / Collection — Desktop",
+      "file": "03-03-w02-collection-desktop",
+      "x": 3440,
+      "y": 100,
+      "width": 1440,
+      "height": 2568
+     },
+     {
+      "name": "W03 / Product — Desktop",
+      "file": "03-04-w03-product-desktop",
+      "x": 5280,
+      "y": 100,
+      "width": 1440,
+      "height": 1885
+     },
+     {
+      "name": "W04 / Custom wig builder — Desktop",
+      "file": "03-05-w04-custom-wig-builder-desktop",
+      "x": 80,
+      "y": 10499,
+      "width": 1440,
+      "height": 4857
+     },
+     {
+      "name": "W05 / Bag — Desktop",
+      "file": "03-06-w05-bag-desktop",
+      "x": 1920,
+      "y": 10499,
+      "width": 1440,
+      "height": 1930
+     },
+     {
+      "name": "W06 / Book — Desktop",
+      "file": "03-07-w06-book-desktop",
+      "x": 3760,
+      "y": 10499,
+      "width": 1440,
+      "height": 6034
+     },
+     {
+      "name": "W07 / Memberships — Desktop",
+      "file": "03-08-w07-memberships-desktop",
+      "x": 5600,
+      "y": 10499,
+      "width": 1440,
+      "height": 2421
+     },
+     {
+      "name": "W08 / Member guide — Desktop",
+      "file": "03-09-w08-member-guide-desktop",
+      "x": 80,
+      "y": 16953,
+      "width": 1440,
+      "height": 4145
+     },
+     {
+      "name": "W09 / Account hub — Desktop",
+      "file": "03-10-w09-account-hub-desktop",
+      "x": 1920,
+      "y": 16953,
+      "width": 1440,
+      "height": 1438
+     },
+     {
+      "name": "W10 / Contact — Desktop",
+      "file": "03-11-w10-contact-desktop",
+      "x": 3760,
+      "y": 16953,
+      "width": 1440,
+      "height": 1759
+     },
+     {
+      "name": "W11 / Home — Responsive / 390 px",
+      "file": "03-12-w11-home-responsive-390",
+      "x": 5600,
+      "y": 16953,
+      "width": 390,
+      "height": 6466
+     }
+    ]
+   },
+   {
+    "name": "Foundations",
+    "frames": [
+     {
+      "name": "Foundations / Typography",
+      "file": "04-01-foundations-typography",
+      "x": 80,
+      "y": 100,
+      "width": 1440,
+      "height": 2983
+     },
+     {
+      "name": "Foundations / Color and contrast",
+      "file": "04-02-foundations-color-and-contrast",
+      "x": 1920,
+      "y": 100,
+      "width": 1440,
+      "height": 2286
+     },
+     {
+      "name": "Foundations / Spacing and layout",
+      "file": "04-03-foundations-spacing-and-layout",
+      "x": 3760,
+      "y": 100,
+      "width": 1440,
+      "height": 1222
+     },
+     {
+      "name": "Foundations / Radius, elevation and motion",
+      "file": "04-04-foundations-radius-elevation-motion",
+      "x": 80,
+      "y": 3523,
+      "width": 1440,
+      "height": 1593
+     },
+     {
+      "name": "Foundations / Logo and imagery",
+      "file": "04-05-foundations-logo-and-imagery",
+      "x": 1920,
+      "y": 3128,
+      "width": 1440,
+      "height": 1656
+     }
+    ]
+   },
+   {
+    "name": "Components",
+    "frames": [
+     {
+      "name": "Components / 01 — Brand & navigation (section board)",
+      "file": "05-01-components-01-brand-navigation",
+      "x": 0,
+      "y": 0,
+      "width": 3440,
+      "height": 2658
+     },
+     {
+      "name": "Components / 02 — Actions (section board)",
+      "file": "05-02-components-02-actions",
+      "x": 3680,
+      "y": 0,
+      "width": 2820,
+      "height": 532
+     },
+     {
+      "name": "Components / 03 — Form controls (section board)",
+      "file": "05-03-components-03-form-controls",
+      "x": 0,
+      "y": 2898,
+      "width": 2920,
+      "height": 1182
+     },
+     {
+      "name": "Components / 04 — Cards & pricing (section board)",
+      "file": "05-04-components-04-cards-pricing",
+      "x": 3680,
+      "y": 772,
+      "width": 3320,
+      "height": 2421
+     },
+     {
+      "name": "Components / 05 — Lists & filters (section board)",
+      "file": "05-05-components-05-lists-filters",
+      "x": 0,
+      "y": 4320,
+      "width": 3040,
+      "height": 2113
+     },
+     {
+      "name": "Components / 06 — Workflows & setup (section board)",
+      "file": "05-06-components-06-workflows-setup",
+      "x": 3680,
+      "y": 3433,
+      "width": 3154,
+      "height": 3195
+     },
+     {
+      "name": "Components / 07 — Sections & footers (section board)",
+      "file": "05-07-components-07-sections-footers",
+      "x": 0,
+      "y": 6673,
+      "width": 2120,
+      "height": 2388
+     },
+     {
+      "name": "Components / 08 — Dialogs & feedback (section board)",
+      "file": "05-08-components-08-dialogs-feedback",
+      "x": 3680,
+      "y": 6868,
+      "width": 3026,
+      "height": 2386
+     }
+    ]
+   },
+   {
+    "name": "Core Screens",
+    "frames": [
+     {
+      "name": "Start / Workflow and presenter scenarios / Desktop · 1440",
+      "file": "06-01-core-00-start-workflow-presenter-scenarios",
+      "x": 80,
+      "y": 100,
+      "width": 1440,
+      "height": 1015
+     },
+     {
+      "name": "Home / Desktop · 1440 px",
+      "file": "06-02-core-home-desktop",
+      "x": 1920,
+      "y": 100,
+      "width": 1440,
+      "height": 4998
+     },
+     {
+      "name": "Home / Desktop · Bundles menu open",
+      "file": "06-03-core-home-bundles-menu-open",
+      "x": 3480,
+      "y": 100,
+      "width": 1440,
+      "height": 900
+     },
+     {
+      "name": "Collection / Desktop · 1440 px",
+      "file": "06-04-core-collection-desktop",
+      "x": 3760,
+      "y": 100,
+      "width": 1440,
+      "height": 2568
+     },
+     {
+      "name": "Product / Desktop · 1440 px",
+      "file": "06-05-core-product-desktop",
+      "x": 5600,
+      "y": 100,
+      "width": 1440,
+      "height": 1885
+     },
+     {
+      "name": "Custom wig builder / Desktop · 1440 px",
+      "file": "06-06-core-custom-wig-builder-desktop",
+      "x": 7440,
+      "y": 100,
+      "width": 1440,
+      "height": 4857
+     },
+     {
+      "name": "Custom wig builder / Desktop · Color price list open",
+      "file": "06-07-core-custom-wig-builder-color-price-list-open",
+      "x": 8980,
+      "y": 100,
+      "width": 1440,
+      "height": 5155
+     },
+     {
+      "name": "Bag / Desktop · 1440 px",
+      "file": "06-08-core-bag-desktop",
+      "x": 9280,
+      "y": 100,
+      "width": 1440,
+      "height": 1930
+     },
+     {
+      "name": "Book / Desktop · 1440 px",
+      "file": "06-09-core-book-desktop",
+      "x": 80,
+      "y": 14100,
+      "width": 1440,
+      "height": 6012
+     },
+     {
+      "name": "Memberships / Desktop · 1440 px",
+      "file": "06-10-core-memberships-desktop",
+      "x": 1920,
+      "y": 14100,
+      "width": 1440,
+      "height": 2421
+     },
+     {
+      "name": "Memberships / Desktop · Sew-in selected",
+      "file": "06-11-core-memberships-sew-in-selected",
+      "x": 3460,
+      "y": 14100,
+      "width": 1440,
+      "height": 2385
+     },
+     {
+      "name": "Member guide / Desktop · 1440 px",
+      "file": "06-12-core-member-guide-desktop",
+      "x": 5300,
+      "y": 14100,
+      "width": 1440,
+      "height": 4145
+     },
+     {
+      "name": "Account hub / Desktop · 1440 px",
+      "file": "06-13-core-account-hub-desktop",
+      "x": 7140,
+      "y": 14250,
+      "width": 1440,
+      "height": 1438
+     },
+     {
+      "name": "Contact / Desktop · 1440 px",
+      "file": "06-14-core-contact-desktop",
+      "x": 8980,
+      "y": 14250,
+      "width": 1440,
+      "height": 1759
+     },
+     {
+      "name": "Booking popup / Desktop · 1440 px",
+      "file": "06-15-core-booking-popup-desktop",
+      "x": 10820,
+      "y": 14100,
+      "width": 1440,
+      "height": 980
+     },
+     {
+      "name": "Booking popup / Desktop · Good to know expanded",
+      "file": "06-16-core-booking-popup-good-to-know-expanded",
+      "x": 12360,
+      "y": 14100,
+      "width": 1440,
+      "height": 980
+     },
+     {
+      "name": "Home / Mobile · 390 px",
+      "file": "06-17-core-home-mobile-390",
+      "x": 80,
+      "y": 21100,
+      "width": 390,
+      "height": 6603
+     },
+     {
+      "name": "Product / Mobile · 390 px",
+      "file": "06-18-core-product-mobile-390",
+      "x": 570,
+      "y": 21100,
+      "width": 390,
+      "height": 2897
+     },
+     {
+      "name": "Custom wig builder / Mobile · 390 px",
+      "file": "06-19-core-custom-wig-builder-mobile-390",
+      "x": 1060,
+      "y": 21100,
+      "width": 390,
+      "height": 6212
+     },
+     {
+      "name": "Mobile menu / Mobile · 390 px · Bundles open",
+      "file": "06-20-core-mobile-menu-bundles-open-390",
+      "x": 1530,
+      "y": 21100,
+      "width": 390,
+      "height": 844
+     }
+    ]
+   },
+   {
+    "name": "States & Handoff",
+    "frames": [
+     {
+      "name": "Handoff / State specimens",
+      "file": "07-01-handoff-state-specimens",
+      "x": 80,
+      "y": 100,
+      "width": 1440,
+      "height": 6394
+     },
+     {
+      "name": "States & Handoff / Interaction rules and coverage",
+      "file": "07-02-handoff-interaction-rules-coverage",
+      "x": 1920,
+      "y": 100,
+      "width": 1440,
+      "height": 2861
+     },
+     {
+      "name": "States & Handoff / Design and build acceptance",
+      "file": "07-03-handoff-design-build-acceptance",
+      "x": 3760,
+      "y": 100,
+      "width": 1440,
+      "height": 1576
+     },
+     {
+      "name": "States & Handoff / Review notes and open checks",
+      "file": "07-04-handoff-review-notes-open-checks",
+      "x": 5600,
+      "y": 100,
+      "width": 1440,
+      "height": 1643
+     }
+    ]
+   },
+   {
+    "name": "Prototype",
+    "frames": [
+     {
+      "name": "08A Start here",
+      "file": "08-01-prototype-08a-start-here",
+      "x": 80,
+      "y": 100,
+      "width": 1440,
+      "height": 1506
+     },
+     {
+      "name": "08B Review checklist",
+      "file": "08-02-prototype-08b-review-checklist",
+      "x": 1920,
+      "y": 100,
+      "width": 1440,
+      "height": 1833
+     },
+     {
+      "name": "08C Wireframe walkthrough",
+      "file": "08-03-prototype-08c-wireframe-walkthrough",
+      "x": 3760,
+      "y": 100,
+      "width": 1440,
+      "height": 1247
+     }
+    ]
+   },
+   {
+    "name": "Presentation",
+    "frames": [
+     {
+      "name": "Slide 01 / We care for good hair",
+      "file": "09-01-slide-01-we-care-for-good-hair",
+      "x": 80,
+      "y": 300,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 02 / One site to book, shop and join",
+      "file": "09-02-slide-02-one-site-to-book-shop-and-join",
+      "x": 2080,
+      "y": 300,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 03 / Two people, one site",
+      "file": "09-03-slide-03-two-people-one-site",
+      "x": 80,
+      "y": 1490,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 04 / Three systems, one front door",
+      "file": "09-04-slide-04-three-systems-one-front-door",
+      "x": 2080,
+      "y": 1490,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 05 / Three routes from one header",
+      "file": "09-05-slide-05-three-routes-from-one-header",
+      "x": 80,
+      "y": 2680,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 06 / Open with the promise and two ways in",
+      "file": "09-06-slide-06-open-with-the-promise-and-two-ways-in",
+      "x": 2080,
+      "y": 2680,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 07 / Show the price while she chooses",
+      "file": "09-07-slide-07-show-the-price-while-she-chooses",
+      "x": 80,
+      "y": 3870,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 08 / Show the rules before the calendar",
+      "file": "09-08-slide-08-show-the-rules-before-the-calendar",
+      "x": 2080,
+      "y": 3870,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 09 / Put the terms next to the consent",
+      "file": "09-09-slide-09-put-the-terms-next-to-the-consent",
+      "x": 80,
+      "y": 5060,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 10 / Name each hand-off, on any screen",
+      "file": "09-10-slide-10-name-each-hand-off-on-any-screen",
+      "x": 2080,
+      "y": 5060,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 11 / Evaluate with people, not claims",
+      "file": "09-11-slide-11-evaluate-with-people-not-claims",
+      "x": 80,
+      "y": 6250,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 12 / Ready to review, not yet live",
+      "file": "09-12-slide-12-ready-to-review-not-yet-live",
+      "x": 2080,
+      "y": 6250,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Slide 13 / Client feedback round — Dec 2",
+      "file": "09-13-slide-13-client-feedback-round-dec-2",
+      "x": 80,
+      "y": 7440,
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "name": "Presentation / Rationale 1 of 2 — Platform goal and design",
+      "file": "09-14-rationale-1-platform-goal-design",
+      "x": 80,
+      "y": 9050,
+      "width": 1120,
+      "height": 2156
+     },
+     {
+      "name": "Presentation / Rationale 2 of 2 — Evidence, measures and next steps",
+      "file": "09-15-rationale-2-evidence-measures",
+      "x": 1300,
+      "y": 9050,
+      "width": 1120,
+      "height": 2129
+     }
+    ]
+   }
+  ]
  }
 }

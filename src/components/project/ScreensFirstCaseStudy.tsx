@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Frame } from "lucide-react";
+import MarkIcon from "@/components/ui/MarkIcon";
+import StageDots from "@/components/ui/StageDots";
 import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -42,7 +44,6 @@ type ScreensFirstCaseStudyProps = {
 
 const isGenericLabel = (label: string) => label.startsWith("Interface view");
 
-const padIndex = (index: number) => String(index + 1).padStart(2, "0");
 
 /**
  * Screens-first case study: one large screen up top, a three-part brief, a
@@ -255,7 +256,7 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
               <SelectionFrame
                 label={
                   isGenericLabel(steps[activeStep]?.label || "")
-                    ? `Screen ${padIndex(activeStep)}`
+                    ? `Screen ${activeStep + 1}`
                     : steps[activeStep]?.label
                 }
               >
@@ -276,9 +277,7 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
                   ))}
                 </div>
               </SelectionFrame>
-              <p className="cs-stage__count">
-                <span>{padIndex(activeStep)}</span> / {padIndex(steps.length - 1)}
-              </p>
+              <StageDots count={steps.length} active={activeStep} className="cs-stage__count" />
             </div>
 
             <div className="cs-walk__copy">
@@ -304,7 +303,7 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
                         decoding="async"
                         className={cn("cs-step__image", step.orientation === "tall" && "cs-step__image--tall")}
                       />
-                      <p className="cs-index">{padIndex(index)}</p>
+                      <MarkIcon icon={Frame} className="cs-index" />
                       <h3 className="cs-step__title">
                         {generic ? `Screen ${index + 1}` : step.label}
                       </h3>
@@ -384,9 +383,9 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
         <UxOverview ux={ux} problem={tldr?.problem || narrative?.setup} role={role} index={0} />
       ) : brief.length > 0 ? (
         <section className="cs-shell cs-brief" aria-label="Project brief" data-layer="Brief">
-          {brief.map((item, index) => (
+          {brief.map((item) => (
             <div key={item.label} className="cs-brief__item" data-cs-reveal>
-              <p className="cs-index">{padIndex(index)}</p>
+              <MarkIcon icon={Frame} className="cs-index" />
               <h2 className="cs-brief__label">{item.label}</h2>
               <p className="cs-brief__body">{item.body}</p>
             </div>
@@ -415,7 +414,7 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
           >
             {walkthrough}
             {appDemo ? <AppPhoneDemo demo={appDemo} title={project.title} /> : null}
-            {!appDemo && project.liveUrl ? (
+            {!appDemo && project.liveUrl && !project.liveUrlIsCurrentSite ? (
               <UxPrototypeLink href={project.liveUrl} label={getProjectLiveLabel(project.slug)} />
             ) : null}
             <UxAccessibility ux={ux} />
@@ -435,7 +434,7 @@ const ScreensFirstCaseStudy = ({ project }: ScreensFirstCaseStudyProps) => {
           {project.title}
         </p>
         <div className="cs-shell cs-proof__inner">
-          <p className="cs-eyebrow cs-eyebrow--on-dark">{ux ? "05 / Takeaways · Impact" : "Proof"}</p>
+          <p className="cs-eyebrow cs-eyebrow--on-dark">{ux ? "Takeaways · Impact" : "Proof"}</p>
           <h2 id="cs-proof-title" className="cs-h2 cs-h2--on-dark" data-cs-reveal>
             {impact?.title || "What it proved"}
           </h2>
