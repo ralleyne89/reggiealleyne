@@ -158,7 +158,8 @@ export type ProjectPersonaJourneySlug =
   | "scent-stack"
   | "staybooked"
   | "covelo-timecard-system"
-  | "pretty-paws-grooming";
+  | "pretty-paws-grooming"
+  | "voc-copilot";
 
 export interface ProjectPersonaProfileDetail {
   label: string;
@@ -699,6 +700,17 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
       "Created a dashboard concept that turns attack-surface scanning into plain-English risk and remediation steps.",
     tools: ["React", "Tailwind CSS", "AI UX", "Security visualization"],
     owned: ["Risk dashboard", "Remediation flow", "Visual identity", "Frontend prototype"],
+  },
+  "voc-copilot": {
+    role: "AI Product Designer and Builder",
+    problem:
+      "PMs read scattered app reviews by hand or trust sentiment dashboards that give no evidence for a prioritization call.",
+    decision:
+      "Let the model tag and name, but have code do every count and string-match every quote to its source.",
+    outcome:
+      "Shipped the case-study landing, sign-in and source connectors; 98.1% citation accuracy on 500 real reviews, demo held until theme quality passes.",
+    tools: ["TanStack Start", "Cloudflare Workers AI", "D1 + Drizzle", "three.js"],
+    owned: ["Product brief and PRD", "Eval design", "Guardrails", "UI and landing"],
   },
   "scent-stack": {
     role: "UX/UI Designer and AI Product Strategist",
@@ -1504,6 +1516,41 @@ export const projectPersonaJourneys: Record<
       },
     ],
   },
+  "voc-copilot": {
+    persona: {
+      role: "PM on a consumer app team who has to defend a prioritization call.",
+      context:
+        "Feedback is spread across the App Store, Reddit and support tickets, and reading it by hand takes hours.",
+      goal:
+        "Turn a pile of reviews into ranked themes with counts and quotes they can show the team.",
+      friction:
+        "Sentiment dashboards say users are unhappy but give no counts, no date window and no source to check.",
+      need:
+        "Themes counted in code, quotes verified against their source, and a way to correct the AI's grouping.",
+    },
+    journey: [
+      {
+        label: "Connect a source",
+        description:
+          "Paste an App Store link or a CSV; repeats are dropped before anything is counted.",
+      },
+      {
+        label: "Run the analysis",
+        description:
+          "The model tags each review and matching tags become named themes with N of M counts.",
+      },
+      {
+        label: "Check the evidence",
+        description:
+          "Open a theme to read quotes that are exact matches to the stored review, each linked to its source.",
+      },
+      {
+        label: "Make the call",
+        description:
+          "Merge or split themes, accept or reject a recommendation with a reason, and ask follow-up questions.",
+      },
+    ],
+  },
 };
 
 export const projectPersonaProfiles: Partial<Record<
@@ -1848,7 +1895,7 @@ export const projectPersonaProfiles: Partial<Record<
   },
 };
 
-const hiddenFromPrimaryWorksIds = new Set([4, 5, 7, 8, 12]);
+const hiddenFromPrimaryWorksIds = new Set([4, 5, 7, 8, 12, 16]);
 
 export const getFeaturedConfig = (slug?: string) =>
   featuredProjectConfig.find((project) => project.slug === slug);

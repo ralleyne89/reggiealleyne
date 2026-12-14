@@ -1,5 +1,6 @@
 import {
   Code,
+  MessageSquareQuote,
   Gamepad2,
   Music,
   type LucideIcon,
@@ -18,6 +19,19 @@ export type Experiment = {
 };
 
 export const experiments: Experiment[] = [
+  {
+    title: "VoC Copilot",
+    description:
+      "Turns messy app reviews or a CSV into counted pain-point themes, verified quotes, churn flags and roadmap calls. Demo dataset: DoorDash App Store reviews.",
+    proofSignal:
+      "98.1% citation accuracy on 500 real reviews: every quote is string-matched to its source and every count comes from SQL.",
+    tags: ["AI", "Evals", "Cloudflare"],
+    icon: MessageSquareQuote,
+    previewImage: "/images/voc-copilot-hero.jpg",
+    detailPath: "/project/voc-copilot",
+    liveUrl: "https://voc-copilot.apps.alleynelabs.com/case-study",
+    status: "In progress",
+  },
   {
     title: "ScentStack",
     description:

@@ -14,6 +14,8 @@ export const getProjectLiveLabel = (projectSlug?: string) => {
       return "Visit Pretty Paws";
     case "bobs-big-break":
       return "Play Game";
+    case "voc-copilot":
+      return "View Case Study Site";
     default:
       return "View Live Demo";
   }
