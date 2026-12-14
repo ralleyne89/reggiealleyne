@@ -119,7 +119,7 @@ export const glamHouseUx: CaseStudyUx = {
   validation: {
     status: "planned",
     intro:
-      "No usability sessions have been run, and the theme is not published yet. The file proposes five to eight returning clients on their own phones, plus one editing session with Danea.",
+      "No usability sessions have been run. The file proposes five to eight returning clients on their own phones, plus one editing session with Danea.",
     tasks: [
       "Client: \"You want a silk press and a closure. Show me what you do first.\"",
       "Owner: \"Change the price of Signature Silk Press and add the Monthly Glam link.\"",
@@ -138,7 +138,7 @@ export const glamHouseUx: CaseStudyUx = {
     },
     {
       title: "Focus that comes back",
-      body: "Overlays close on Esc and return focus to what opened them, and sticky bars must not cover focus. Keyboard order still needs testing on the live preview.",
+      body: "Overlays close on Esc and return focus to what opened them, and sticky bars must not cover focus. Keyboard order still needs testing on the live store.",
     },
     {
       title: "Labels and motion",
@@ -150,15 +150,15 @@ export const glamHouseUx: CaseStudyUx = {
   nextSteps: [
     {
       title: "Settle the open questions with Danea",
-      body: "Confirm the colour prices, the label for the More tab, credit rollover, the no-show rule and her Acuity payment processor before launch.",
+      body: "Confirm the colour prices, the label for the More tab, credit rollover, the no-show rule and her Acuity payment processor.",
     },
     {
       title: "Run the phone study",
       body: "Watch five to eight returning clients book, build and join on their own phones, including from Instagram, and replace the working persona with what I see.",
     },
     {
-      title: "Fix contrast and measure after launch",
-      body: "Raise the two failing text pairs, then compare monthly app costs and booking starts before and after the theme goes live.",
+      title: "Fix contrast and track bookings",
+      body: "Raise the two failing text pairs, then compare monthly app costs and booking starts before and after launch.",
     },
   ],
 };

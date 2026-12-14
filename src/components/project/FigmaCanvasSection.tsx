@@ -102,7 +102,9 @@ const FigmaCanvasSection = ({ slug, title }: FigmaCanvasSectionProps) => {
           Inside the Figma file
         </h2>
         <p className="fc-lede">
-          The working file for {title}, laid out the way it sits in Figma.
+          {slug === "glam-house"
+            ? "These frames document the design before launch. The theme is now live on Danea's Shopify store."
+            : <>The working file for {title}, laid out the way it sits in Figma.</>}
           {capable
             ? " Switch pages, drag to pan, and click a frame to zoom in."
             : " Switch pages and swipe through the frames."}

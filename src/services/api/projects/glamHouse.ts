@@ -1,8 +1,6 @@
 import { ProjectType } from "../../../types/project";
 
 // Source: "Glam House of Forte" Figma case file (29 Nov 2026, updated 8 Dec 2026).
-// The new theme is an unpublished preview. liveUrl opens her current site,
-// which still runs the old theme, so no copy here says the new theme is live.
 export const getGlamHouseProject = (): ProjectType => {
   return {
     id: 19,
@@ -10,7 +8,7 @@ export const getGlamHouseProject = (): ProjectType => {
     title: "Glam House of Forte – Salon Shopify Theme",
     description:
       "A custom Shopify theme for a Redondo Beach hair business, so a returning client can book a service, build a custom wig and join a membership on one site.",
-    category: "Shopify theme · Unpublished preview",
+    category: "Shopify theme · Live",
     role: "UX/UI Designer & Developer",
     year: "2026",
     duration: "Nov 2026 – Dec 2026",
@@ -18,7 +16,7 @@ export const getGlamHouseProject = (): ProjectType => {
     tags: ["Shopify", "Liquid", "E-commerce", "Booking", "Design System", "Small Business"],
     image: "/images/glam-house/home.webp",
     summary:
-      "Glam House of Forte is run by Danea Forte, a licensed cosmetologist. I designed and built a custom Shopify theme that puts her appointments, her hair and wig store and her memberships in one place, with booking and memberships embedded from Acuity Scheduling. It is uploaded to her store as an unpublished theme for review.",
+      "Glam House of Forte is run by Danea Forte, a licensed cosmetologist. I designed and built a custom Shopify theme that puts her appointments, her hair and wig store and her memberships in one place, with booking and memberships embedded from Acuity Scheduling. The theme is live on Danea's Shopify store.",
     problem:
       "Clients had to move between a booking site, a product store and an Instagram link. Danea also runs the site herself, so every price, plan link and policy had to be something she can change without a developer.",
     solution:
@@ -35,10 +33,10 @@ export const getGlamHouseProject = (): ProjectType => {
       "Mapped two working personas, the sitemap, a six-step core flow and four recovery paths.",
       "Built the theme in Liquid, CSS and vanilla JS, with Acuity embedded for booking and memberships and Shopify for checkout.",
       "Rebuilt every screen in Figma from the preview as editable layers on a component library, then made grey wireframes from them.",
-      "Took Danea's feedback on 2 Dec 2026 and built all five changes into the preview by 8 Dec 2026. Two of them, the colour prices and the \"More\" label, still wait on her confirmation.",
+      "Took Danea's feedback on 2 Dec 2026 and built all five changes into the theme by 8 Dec 2026.",
     ],
     deliverables: [
-      "Custom Shopify Online Store 2.0 theme (unpublished preview)",
+      "Published Shopify Online Store 2.0 theme",
       "Eight-step custom wig builder with live pricing",
       "Book page with policy strip and embedded Acuity scheduler",
       "Memberships page and member guide",
@@ -85,7 +83,7 @@ export const getGlamHouseProject = (): ProjectType => {
     prototypeUrl: null,
     keyAchievements: [
       "Designed and built one theme for booking, shopping and memberships",
-      "Built all five changes from the owner's 2 Dec 2026 review into the preview",
+      "Built all five changes from the owner's 2 Dec 2026 review into the theme",
       "Documented the theme as a Figma library of 48 component sets and 207 components",
     ],
     technicalHighlights: [

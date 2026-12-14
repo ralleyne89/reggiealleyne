@@ -17,8 +17,7 @@ export const getProjectLiveLabel = (projectSlug?: string) => {
     case "bobs-big-break":
       return "Play Game";
     case "glam-house":
-      // The new theme is unpublished; this opens the business's current site.
-      return "Visit glamhouseofforte.com";
+      return "Visit the live Shopify store";
     default:
       return "View Live Demo";
   }

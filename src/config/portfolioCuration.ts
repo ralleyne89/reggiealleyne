@@ -488,9 +488,9 @@ export const caseStudyNarratives: Record<
     decision:
       "Put the rule next to the action. The deposit and 48 hour rule sit above the calendar, the renewal terms sit above the plan buttons, and the wig builder shows the exact price as she chooses. Every price, plan link and policy lives in an editable section.",
     build:
-      "I built the theme in Liquid, CSS and vanilla JS: home, collections, products, an eight-step custom wig builder, the bag, Book with Acuity embedded, Memberships and a member guide. Then I rebuilt every screen in Figma as a component library. After Danea's review on 2 Dec 2026, I built all five of her changes into the preview by 8 Dec. Two still wait on her confirmation.",
+      "I built the theme in Liquid, CSS and vanilla JS: home, collections, products, an eight-step custom wig builder, the bag, Book with Acuity embedded, Memberships and a member guide. Then I rebuilt every screen in Figma as a component library. After Danea's review on 2 Dec 2026, I built all five of her changes into the theme by 8 Dec.",
     proof:
-      "The theme is uploaded to her store as an unpublished preview, and her live site still runs the old theme. It passed Shopify theme-check on 29 Nov 2026, before the December update. Nothing is measured yet: no usability test, no analytics, no accessibility audit and no cost comparison.",
+      "The theme is live on Danea's Shopify store at glamhouseofforte.com. It passed Shopify theme-check on 29 Nov 2026, before the December update. Nothing is measured yet: no usability test, no analytics, no accessibility audit and no cost comparison.",
     reflection:
       "Her five review points did more for the site than any desk source. I kept them marked as untested anyway, because one owner's view is a question to put to her clients, not an answer.",
   },
@@ -727,12 +727,12 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
     decision:
       "One Shopify theme with the rule beside every action: the deposit before the calendar, the exact price in the builder, the terms before the join button.",
     outcome:
-      "An unpublished theme preview on her store, revised after her review, with a Figma case file from research to handoff.",
+      "The custom theme is live on Danea's Shopify store. Clients can shop, book appointments and join a membership in one place.",
     tools: ["Shopify", "Liquid", "JavaScript", "Acuity Scheduling", "Figma"],
     owned: ["Research", "Information architecture", "Theme build", "Design system"],
     metrics: [
       { value: "8", label: "Steps in the custom wig builder", kind: "delivery-fact" },
-      { value: "5", label: "Owner review points built into the preview", kind: "delivery-fact" },
+      { value: "5", label: "Changes made after owner feedback", kind: "delivery-fact" },
     ],
   },
   motorflow: motorflowTldr,
