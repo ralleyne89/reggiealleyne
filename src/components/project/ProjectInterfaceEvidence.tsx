@@ -119,6 +119,24 @@ const screenCopyBySlug: Record<string, Record<string, ScreenCopy>> = {
       note: "Account entry makes the saved-workspace promise clear before a host uploads private property media or returns to recent work.",
     },
   },
+  "voc-copilot": {
+    "/images/voc-copilot-hero.jpg": {
+      label: "Case-study landing",
+      note: "The landing opens on the promise in plain words: real reviews in, counted themes out, each one linked to the exact words. The robot guide changes pose as each chapter scrolls in.",
+    },
+    "/images/voc-copilot-ingest.jpg": {
+      label: "Ingest chapter",
+      note: "Reviews from the App Store, a CSV or the support inbox land in one pile, and repeats are dropped before anything is counted: 22 in, 2 duplicates, 20 counted.",
+    },
+    "/images/voc-copilot-themes.jpg": {
+      label: "Themes chapter",
+      note: "The model tags each review and matching tags become one named theme. Every theme shows its count as N of 20 and the tagged quotes behind it.",
+    },
+    "/images/voc-copilot-counts.jpg": {
+      label: "Counted and cited chapter",
+      note: "The guardrail in one line: code computes every number and the model never writes one. Quotes only render when they match their stored review word for word.",
+    },
+  },
 };
 
 const excludedScreenSourcesBySlug: Record<string, string[]> = {
@@ -245,6 +263,28 @@ const interfaceEvidenceCopyBySlug: Record<string, InterfaceEvidenceCopy> = {
         label: "Show the product proof",
         body:
           "The screenshots below make the product easier to judge: the room optimizer, the host workspace, and account entry.",
+      },
+    ],
+  },
+  "voc-copilot": {
+    title: "How the evidence rule shows up on screen.",
+    description:
+      "These captures come from the live case-study landing. Each chapter walks one step of the pipeline, so reviewers can see where the model works and where code takes over.",
+    steps: [
+      {
+        icon: Workflow,
+        label: "Collect before counting",
+        body: "Reviews from every source go into one pile, and duplicates are dropped first, so a repeated complaint can't inflate a theme.",
+      },
+      {
+        icon: PanelsTopLeft,
+        label: "Let the model name, not count",
+        body: "The model tags each review and names the themes. SQL computes every N of M, so the numbers on screen are never written by the model.",
+      },
+      {
+        icon: Eye,
+        label: "Show the words behind each claim",
+        body: "Every quote is an exact match to its stored review, or it is dropped. A PM can open any theme and read the evidence before making a call.",
       },
     ],
   },
