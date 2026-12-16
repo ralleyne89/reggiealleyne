@@ -4,9 +4,9 @@ export const getLitmusAIProject = (): ProjectType => {
   return {
     id: 10,
     slug: "litmus-ai",
-    title: "Litmus AI — Literacy Assessment",
+    title: "Litmus AI: AI Literacy Testing & Certification Platform",
     description:
-      "An adaptive AI literacy test and certificate flow designed around a five-minute target, followed by role-aware lessons and recommendations.",
+      "A level-based AI literacy test and certificate flow designed around a five-minute target, followed by role-aware lessons and recommendations.",
     role: "UX/UI Designer & Frontend Developer",
     year: "2025",
     duration: "2025-2026",
@@ -14,14 +14,14 @@ export const getLitmusAIProject = (): ProjectType => {
     tags: [
       "AI Education",
       "EdTech",
-      "Adaptive Learning",
+      "Assessment Design",
       "AI Assessment",
       "Supabase",
       "Stripe Integration",
       "UX Design",
       "Training Platform",
     ],
-    image: "/images/litmus-ai-literacy-card.jpg",
+    image: "/images/litmus-ai-literacy-card.webp",
     summary:
       "Litmus AI measures practical AI literacy across concepts, communication, ethics, and everyday use cases. The MVP uses a short readiness assessment, results page, role-aware training recommendations, and a certificate flow so users can see what they know and what to study next.",
     problem:
@@ -45,18 +45,18 @@ export const getLitmusAIProject = (): ProjectType => {
     ],
     deliverables: [
       "Functional MVP Web Platform",
-      "Adaptive AI Literacy Test Engine",
+      "Level-based AI Literacy Test Engine",
       "Personalized Course Recommendations",
       "Stripe Subscription Plans",
       "Admin Dashboard for User Progress",
       "User-Facing Digital Certificate Flow",
     ],
     images: [
-      "/images/litmus-live-home.png",
-      "/images/litmus-live-assessment.png",
-      "/images/litmus-live-training.png",
-      "/images/litmus-live-certification.png",
-      "/images/litmus-live-pricing.png",
+      "/images/litmus-live-home.webp",
+      "/images/litmus-live-assessment.webp",
+      "/images/litmus-live-training.webp",
+      "/images/litmus-live-certification.webp",
+      "/images/litmus-live-pricing.webp",
     ],
     videoUrl: null,
     githubUrl: null,

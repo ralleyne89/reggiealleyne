@@ -6,7 +6,7 @@ import { ProjectType } from "../../../types/project";
 // live link goes to the case-study landing.
 export const getVocCopilotProject = (): ProjectType => {
   return {
-    id: 16,
+    id: 20,
     slug: "voc-copilot",
     title: "VoC Copilot – Counted, Cited Themes from Customer Feedback",
     description:

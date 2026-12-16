@@ -1,25 +1,25 @@
 import { motion, useReducedMotion } from "framer-motion";
+import type { LucideIcon } from "lucide-react";
+import MarkIcon from "@/components/ui/MarkIcon";
 import { cn } from "@/lib/utils";
 import { DUR, EASE } from "@/lib/motion";
 
 type SectionRuleProps = {
-  /** Section numeral, e.g. "01". */
-  index: string;
+  /** Icon that marks the section (numerals are reserved for real sequences). */
+  icon: LucideIcon;
   label: string;
   className?: string;
 };
 
 /**
- * Editorial section divider: mono numeral + eyebrow label + expanding rule.
+ * Editorial section divider: icon + eyebrow label + expanding rule.
  */
-const SectionRule = ({ index, label, className }: SectionRuleProps) => {
+const SectionRule = ({ icon, label, className }: SectionRuleProps) => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <div className={cn("flex items-baseline gap-4", className)}>
-      <span className="font-mono text-sm font-medium tracking-[0.18em] text-primary">
-        {index}
-      </span>
+      <MarkIcon icon={icon} size={15} className="self-center text-primary" />
       <span className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-text-muted">
         {label}
       </span>

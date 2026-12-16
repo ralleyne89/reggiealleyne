@@ -1,9 +1,18 @@
 import type { ProjectType } from "@/types/project";
+import {
+  motorflowBrief,
+  motorflowImpact,
+  motorflowJourney,
+  motorflowNarrative,
+  motorflowPresentation,
+  motorflowTldr,
+} from "./motorflowCaseStudy";
 
 export type FeaturedProjectSlug =
+  | "motorflow"
+  | "health-at-home"
   | "litmus-ai"
-  | "cllctve-platform"
-  | "staybooked";
+  | "cllctve-platform";
 
 export interface FeaturedProjectConfig {
   slug: FeaturedProjectSlug;
@@ -47,7 +56,6 @@ export interface CaseStudyProcessArtifact {
 }
 
 export type CaseStudyMetricKind =
-  | "reported-outcome"
   | "measured-outcome"
   | "delivery-fact"
   | "design-target"
@@ -62,7 +70,6 @@ export interface CaseStudyMetric {
 }
 
 export type CaseStudyImpactFraming =
-  | "reported-outcomes"
   | "measured-outcomes"
   | "mvp-proof"
   | "measurement-plan";
@@ -87,6 +94,7 @@ export type CaseStudyChapterKey =
 export type CaseStudyPresentationVariant =
   | "outcome-led"
   | "assessment-led"
+  | "service-led"
   | "trust-led";
 
 export interface CaseStudyPresentation {
@@ -114,16 +122,22 @@ export interface CaseStudyNarrative {
 }
 
 export type CaseStudyNarrativeSlug =
-  | "tech-noir"
+  | "motorflow"
   | "cllctve-platform"
   | "tutor-d"
+  | "tech-noir"
   | "wristband"
   | "symptom-checkr"
   | "litmus-ai"
-  | "vaultjs-validate"
   | "staybooked"
   | "covelo-timecard-system"
-  | "pretty-paws-grooming";
+  | "pretty-paws-grooming"
+  | "helm"
+  | "glam-house"
+  | "scent-stack"
+  | "health-at-home"
+  | "chill-vibes-music-player"
+  | "bobs-big-break";
 
 export interface ProjectPersonaSnapshot {
   role: string;
@@ -144,6 +158,7 @@ export interface ProjectPersonaJourney {
 }
 
 export type ProjectPersonaJourneySlug =
+  | "motorflow"
   | "cllctve-platform"
   | "tutor-d"
   | "tech-noir"
@@ -154,7 +169,6 @@ export type ProjectPersonaJourneySlug =
   | "bobs-big-break"
   | "symptom-checkr"
   | "litmus-ai"
-  | "vaultjs-validate"
   | "scent-stack"
   | "staybooked"
   | "covelo-timecard-system"
@@ -200,31 +214,40 @@ export interface HomepageProofMetric {
 
 export const featuredProjectConfig: FeaturedProjectConfig[] = [
   {
-    slug: "cllctve-platform",
-    featuredTitle: "CLLCTVE — Creator Platform",
-    eyebrow: "Creator economy / platform design",
+    slug: "motorflow",
+    featuredTitle: "Motorflow",
+    eyebrow: "AI services / live website",
     impactSummary:
-      "A mobile-first creator platform with resume-reported traction: 500+ creators and 15 brand partnerships.",
+      "A website and AI service experience that connects calls, bookings, and customer follow-up for independent auto repair shops.",
     reviewerSignal:
-      "Shows the tradeoffs behind mobile behavior, design systems, and brand constraints.",
+      "Shows one connected service path with clear AI roles, visible costs, and an explicit step before activation.",
+  },
+  {
+    slug: "health-at-home",
+    featuredTitle: "Health@Home",
+    eyebrow: "Healthcare / care booking",
+    impactSummary:
+      "A care booking web app that leads with the next open visit times, so finding a doctor and booking happen in one move.",
+    reviewerSignal:
+      "Shows how one signature idea, availability first, can reorder search, booking, and a family's care hub.",
   },
   {
     slug: "litmus-ai",
-    featuredTitle: "Litmus AI — Literacy Assessment",
+    featuredTitle: "Litmus AI",
     eyebrow: "AI education / assessment",
     impactSummary:
-      "A shipped assessment, recommendation, training, and certificate path designed around a five-minute target.",
+      "An AI literacy product that starts with a short assessment, then routes people to the training, certification, or team view that fits the result.",
     reviewerSignal:
-      "Shows AI product strategy, learning design, payments, and end-to-end MVP delivery.",
+      "Shows how a short assessment can stay honest about what it measures while still leading to a clear next step.",
   },
   {
-    slug: "staybooked",
-    featuredTitle: "Staybooked — Host Workspace",
-    eyebrow: "Hospitality AI / host workflow",
+    slug: "cllctve-platform",
+    featuredTitle: "CLLCTVE",
+    eyebrow: "Creator platform / web app",
     impactSummary:
-      "A room-focused MVP connecting property setup, photo uploads, a host dashboard, and account entry.",
+      "A creator portfolio platform with accounts, saved portfolios, and a portfolio creators can customize.",
     reviewerSignal:
-      "Shows how product constraints keep AI suggestions tied to the property a host can deliver.",
+      "Shows an audit turned into requirements, a brand kept intact, and a product that only says what is true about its state.",
   },
 ];
 
@@ -233,43 +256,9 @@ export const featuredProjectSlugs = featuredProjectConfig.map(
 );
 
 export const caseStudyPresentations: Partial<
-  Record<FeaturedProjectSlug, CaseStudyPresentation>
+  Record<string, CaseStudyPresentation>
 > = {
-  "cllctve-platform": {
-    variant: "outcome-led",
-    audienceEyebrow: "Evidence base",
-    audienceTitle: "Creator behavior and team context",
-    audienceDescription:
-      "The source repo confirms a mobile-first React build and multi-contributor delivery. The resume supplies the launch outcomes.",
-    evidenceBasis:
-      "The resume reports 500+ creators, 15 brand partnerships, and 85% retention. The source repository confirms the mobile-first React product, but it does not preserve the research sample behind the strategy.",
-    teamContext:
-      "Git history confirms a multi-contributor build, and the resume records my Frontend Engineer role with UX/UI ownership. The available sources do not document collaborator roles or team size.",
-    limitation:
-      "The available project archive does not document participant counts, interview transcripts, collaborator roles, or team size, so the case study does not claim them.",
-    validationQuestions: [
-      "Which profile steps caused creators to pause or abandon setup?",
-      "Which feedback loops brought creators back after publishing?",
-    ],
-    chapterOrder: [
-      "glance",
-      "overview",
-      "evidence",
-      "impact",
-      "audience",
-      "process",
-      "artifacts",
-    ],
-    chapterLabels: {
-      glance: "Details",
-      impact: "Results",
-      overview: "Product bet",
-      audience: "Evidence",
-      process: "Decisions",
-      artifacts: "Artifacts",
-      evidence: "Interface",
-    },
-  },
+  motorflow: motorflowPresentation,
   "litmus-ai": {
     variant: "assessment-led",
     audienceEyebrow: "Validation plan",
@@ -289,10 +278,10 @@ export const caseStudyPresentations: Partial<
     chapterOrder: [
       "glance",
       "overview",
-      "evidence",
       "audience",
       "process",
       "artifacts",
+      "evidence",
       "impact",
     ],
     chapterLabels: {
@@ -324,8 +313,8 @@ export const caseStudyPresentations: Partial<
     chapterOrder: [
       "glance",
       "overview",
-      "evidence",
       "audience",
+      "evidence",
       "process",
       "artifacts",
       "impact",
@@ -351,10 +340,10 @@ export const homepageProofMetrics: HomepageProofMetric[] = [
     href: "/project/litmus-ai",
   },
   {
-    value: "85%",
-    label: "Creator retention",
+    value: "3 layouts",
+    label: "Customizable portfolio",
     description:
-      "CLLCTVE reached 500+ creators and 15 brand partnerships by betting on mobile behavior.",
+      "CLLCTVE gives creators guided control over layout, canvas, accent, and type instead of a freeform page builder.",
     href: "/project/cllctve-platform",
   },
   {
@@ -369,34 +358,20 @@ export const homepageProofMetrics: HomepageProofMetric[] = [
 export const caseStudyBriefs: Partial<
   Record<FeaturedProjectSlug | string, CaseStudyBrief>
 > = {
+  motorflow: motorflowBrief,
   "litmus-ai": {
     audience:
       "Students, professionals, and teams who need a credible AI literacy baseline before choosing training.",
     constraint:
       "The test had to stay short enough for busy users while still producing learning signals a team could trust.",
     coreDecision:
-      "Start with adaptive assessment, then route people into the training, certification, or team view that matched what they missed.",
+      "Start with a level-based assessment, then route people into the training, certification, or team view that matched what they missed.",
     evidence:
       "Shipped an MVP with assessment, role-aware recommendations, progress tracking, certification, billing, and admin visibility.",
     artifacts: [
-      "Adaptive assessment flow",
+      "Level-based assessment flow",
       "Results and recommendations",
       "Training, certificate, and billing paths",
-    ],
-  },
-  "cllctve-platform": {
-    audience:
-      "Gen Z creators building portfolios from the same phones they used to share their work.",
-    constraint:
-      "Behance already owned the professional portfolio lane, so the product had to win on mobile behavior and community feedback.",
-    coreDecision:
-      "Prioritize mobile creation and creator feedback over desktop feature parity and deep analytics.",
-    evidence:
-      "Resume-reported traction before closure: 500+ creators, 15 brand partnerships, and 85% retention. The retention period and cohort are not documented.",
-    artifacts: [
-      "Mobile-first portfolio builder",
-      "Creator feed and engagement loops",
-      "Design-token system for brand challenges",
     ],
   },
   "staybooked": {
@@ -407,7 +382,7 @@ export const caseStudyBriefs: Partial<
     coreDecision:
       "Build around first impressions: room photos, titles, opening copy, amenities, and audit cues.",
     evidence:
-      "The captured MVP connects account entry, a saved host dashboard, and a room setup and photo-upload screen.",
+      "The MVP connects account entry, a saved host dashboard, and a room optimizer that keeps suggestions attached to real property evidence.",
     artifacts: [
       "Marketing homepage",
       "Room optimizer upload flow",
@@ -465,33 +440,132 @@ export const caseStudyNarratives: Record<
   CaseStudyNarrativeSlug,
   CaseStudyNarrative
 > = {
-  "tech-noir": {
-    hook: "Make wearable technology feel like something you would choose to wear.",
-    setup: "Tech Noir shipped as a mobile application for luxury fashion and wearable technology. The brief joined shopping, styling advice, and editorial discovery in one place.",
-    research: "Shopper interviews and surveys pointed to a gap between knowing wearable tech exists and knowing how to wear it. The archived competitive study compared designer browsing, filtering, product details, and content across fashion retailers.",
-    constraint: "Technical specifications alone could not explain how a connected accessory fits into an outfit. Education had to help the purchase decision without interrupting shopping.",
-    decision: "Use a monochrome editorial system with designer collections, product-led imagery, and How to Wear guides. Keep the path clear: discover, learn, visualize, buy.",
-    build: "Designed the mobile shopping flow, designer directory, product filters, styling content, and checkout. AR try-on was explored as a concept. A new native SwiftUI demonstration recreates those flows with local sample inventory and a simulated visual try-on.",
-    proof: "The original mobile application shipped. Archived interface boards preserve the designer, filter, editorial, product, and checkout screens. The current native demonstration is a separate reconstruction for client presentations.",
-    reflection: "Product education works best next to the choice it helps someone make. I would measure whether styling guidance improves product understanding before adding more personalization or live AR.",
+  motorflow: motorflowNarrative,
+  "scent-stack": {
+    hook:
+      "ScentStack answers the question a perfume shopper actually types: what smells like this, for less?",
+    setup:
+      "It is a dupe finder with 1,691 original-to-dupe pairs covering 922 perfumes. The first version worked, but it looked like a template and buried the one thing people came for. I redesigned and rebuilt it as a showpiece that is still quick to use.",
+    research:
+      "The Figma file holds the research brief, an assumptions register, the sources, and a competitive review. The two personas, the dupe hunter and the curious hobbyist, are assumptions, and there is no analytics baseline yet.",
+    constraint:
+      "The data set the limits. Only about one pair in eight comes with scent notes, most pairs share the same similarity line, and I own no bottle photography. The interface could not lean on rich descriptions, so it had to lean on what every pair does have: two prices.",
+    decision:
+      "I made the price gap the loudest thing on the page and built everything else from one idea, the stack. A perfume is three layers, the product is called a stack, and what you save is your stack. Each scent family gets its own colour, and the badge with the saving sits on every comparison.",
+    build:
+      "I rebuilt the app in React with a search palette, A–Z browse, brand and fragrance pages, the pair comparison, the stack, a finder quiz, Dream Lab, and Layering Lab, in light and dark. The home page carries a three.js bottle made of three layers, and the two labs call open language and vision models.",
+    proof:
+      "The redesign is live. Across the 1,661 pairs with both prices, the median dupe costs 82% less than its original. There is no analytics yet, so how often visitors open a comparison is unmeasured.",
+    reflection:
+      "Thin data pushed the design toward honesty. When most rows cannot describe a scent, the page should say what it knows for certain, which is the price, and let the labs do the describing.",
+  },
+  helm: {
+    hook:
+      "Helm began with one discomfort: an AI agent that can send, spend, and publish needs a moment where a person says yes.",
+    setup:
+      "Helm is an AI workforce for solo operators. You describe an outcome, a Lead agent turns it into a plan and staffs specialists, and each specialist works on its own cloud computer. The interface had to make that much parallel activity readable and stoppable.",
+    research:
+      "The Figma file holds the research brief, an assumptions register, a source list, and a competitive review. There is no participant study yet, so the two personas are working assumptions, and the presentation ends with a slide on what is not proven.",
+    constraint:
+      "I wanted the product to feel like a 16-bit game, and it still had to be a tool someone trusts with their inbox and their budget. The game layer could not make the work harder to read, and it needed one switch to turn it off.",
+    decision:
+      "I built the product around the decision box. In a role-playing game the action stops and a dialog asks you to choose; Helm's approvals are that dialog. The shell stays quiet and dark, pixel treatment goes only to what is alive, and amber is reserved for things waiting on you.",
+    build:
+      "I designed and built the landing page and the cockpit in Next.js: the Board with its four quest states, HQ, Party, Loot, Patrols, billing, and settings. The public preview plays a scripted crew in the browser so the flow can be judged without live agents.",
+    proof:
+      "What exists today is a public preview, a pricing page with three plans, and a Figma file that runs from research through components to core screens. Helm has no paying customers yet, so activation and retention are unmeasured.",
+    reflection:
+      "Designing oversight first changed the order of everything else. Once the approval moment was fixed, levels, trust tiers, and the HQ view became ways to explain how much an agent can do without asking.",
+  },
+  "glam-house": {
+    hook:
+      "Danea Forte's clients had to book in one place, shop in another and find her through Instagram. Glam House of Forte needed one front door.",
+    setup:
+      "Danea is a licensed cosmetologist in Redondo Beach. She does silk presses, sew-ins, colour and custom wigs by appointment, and sells Raw Indian hair, custom wigs and accessories. I designed and built a custom Shopify theme that puts appointments, the store and memberships on one site she can run herself.",
+    research:
+      "I did desk research and a product audit: 13 sources, from shopper surveys and WCAG 2.2 to California's auto-renewal rules and Shopify and Acuity policy. Each of the 10 findings has a design response and a limit. Nobody was interviewed and no usability test has been run, so the returning client and the owner are working personas.",
+    constraint:
+      "Three systems sit behind the site. Shopify owns checkout, Acuity owns the calendar, deposits and memberships, and Danea edits everything else herself. The theme could not hide those hand-offs, and nothing could live in code that she needs to change.",
+    decision:
+      "Put the rule next to the action. The deposit and 48 hour rule sit above the calendar, the renewal terms sit above the plan buttons, and the wig builder shows the exact price as she chooses. Every price, plan link and policy lives in an editable section.",
+    build:
+      "I built the theme in Liquid, CSS and vanilla JS: home, collections, products, an eight-step custom wig builder, the bag, Book with Acuity embedded, Memberships and a member guide. Then I rebuilt every screen in Figma as a component library. After Danea's review on 2 Dec 2026, I built all five of her changes into the theme by 8 Dec.",
+    proof:
+      "The theme is live on Danea's Shopify store at glamhouseofforte.com. It passed Shopify theme-check on 29 Nov 2026, before the December update. Nothing is measured yet: no usability test, no analytics, no accessibility audit and no cost comparison.",
+    reflection:
+      "Her five review points did more for the site than any desk source. I kept them marked as untested anyway, because one owner's view is a question to put to her clients, not an answer.",
   },
   "cllctve-platform": {
     hook:
-      "CLLCTVE gave Gen Z creators a mobile-first portfolio shaped around how they already shared work, found feedback, and discovered brand opportunities.",
+      "CLLCTVE is a creator portfolio platform for publishing work and finding people to make things with. An audit of the existing app showed that most of what looked finished was a simulation.",
     setup:
-      "Behance already owned the professional portfolio category. Creator work lived across phones, social posts, screenshots, challenge submissions, and community feedback, so the team focused on faster mobile publishing instead of desktop feature parity.",
+      "CLLCTVE helps creators publish work, find other creators, and receive collaboration requests. I worked on it as UX/UI designer and frontend engineer, and treated it as a real product: verified accounts, saved portfolios, and requests that actually arrive.",
     research:
-      "The product strategy focused on a profile creators could update from a phone and a reason to return after publishing. The available archive does not preserve participant counts or interview transcripts, so this case study presents those ideas as product hypotheses.",
+      "I started with an audit of the existing app, 15 findings in all, then desk research: portfolio creation in Contra and Vimeo, project pages in Behance, Adobe Portfolio's documentation, and two Awwwards portfolio case studies. These are observations from published products, not interviews. The two personas in the Figma file are working assumptions.",
     constraint:
-      "The hardest constraint was choosing where not to compete. A smaller platform could not match Behance's network effects or every professional feature, and too much customization would make branded challenge pages inconsistent.",
+      "Two limits shaped the work. The brand had to stay recognisably CLLCTVE, so the pink, orange, and charcoal come from the original site's stylesheet. And nothing could claim more than it does: no old traction numbers as proof, no sample creators presented as real users, and no success message before something is saved.",
     decision:
-      "I focused the product on mobile creation, creator feedback, and a controlled design-token system. That meant prioritizing swipe-friendly portfolio browsing and community loops over desktop analytics and feature parity.",
+      "I put the work first and kept the workspace quiet. The homepage leads with one statement and a stack of work. Inside, a creator gets guided control over their portfolio (three layouts, canvas, accent, type, image corners) instead of a freeform page builder that breaks on a phone.",
     build:
-      "In my Product Designer and Frontend Developer role, I worked across the mobile portfolio builder, modular portfolio organization, branded challenge pages, notifications, and the design system that kept partner pages consistent.",
+      "I built the foundation in React with Supabase behind it: the homepage, sign up, log in, email confirmation and recovery, then the private portfolio workspace with projects, images, ordering, and a draft preview. The customizable portfolio, work feed, and project detail with likes and comments run as an interactive demo with sample content.",
     proof:
-      "The resume reports 500+ creators, 15 brand partnerships, and 85% retention before closure. The retention period and cohort are not documented, and the available records do not establish that the mobile-first decision caused those results.",
+      "The homepage and account screens are on a public preview. The portfolio workspace passes 233 database checks against staging, and the demo passes automated accessibility checks at 320 px with sorting by mouse, keyboard, and touch. It has not launched, so there are no usage numbers to report.",
     reflection:
-      "The project still guides how I think about category strategy. When an incumbent owns the obvious feature set, the design opportunity is often in the behavior they are too large or too slow to serve well.",
+      "This project showed me how much of a screen's honesty lives in its states. The most useful design decisions here were about what the interface says when something is empty, private, unsaved, or not built yet.",
+  },
+  "health-at-home": {
+    hook:
+      "Most care booking starts with a list of names and a phone call to find out who is free. Health@Home starts with the times.",
+    setup:
+      "Health@Home is a care booking web app: find a doctor, book an in-person or video visit, order an at-home test kit, and keep a family's care in one hub. I designed and built it in React.",
+    research:
+      "The design began with a screen-by-screen critique of an early build, not with interviews. It found no booking action above the fold, availability hidden inside each search result, and a homepage built from stock healthcare parts. Zocdoc's booking patterns (slots as chips, a sticky booking action, coverage beside the decision) were the main reference.",
+    constraint:
+      "This is a portfolio demo, so every doctor, price, rating, and family record is sample data, and nothing books real care. The design could not lean on real outcomes, so it had to make the flow itself convincing and say clearly what is simulated.",
+    decision:
+      "I made availability the signature. The homepage shows the next open video and in-person visits like a departures board, and tapping a time starts booking with that doctor and slot already chosen. The direction, House Call, keeps the page calm: warm paper, one blue used only for actions and bookable times, Bricolage Grotesque for display and Figtree for the rest.",
+    build:
+      "I designed every route: home, find care, booking with review and a calendar download, appointments, the My health hub with family members, virtual care, test kits, insurance, the health survey, and the Well Guide, plus a Care Concierge panel that gives guided answers. The Figma file holds 26 desktop and 6 mobile core screens with their states.",
+    proof:
+      "The app is live as a demo. Booking runs end to end with validation and a calendar event, keyboard and reduced-motion checks pass, and there is no horizontal overflow at 360 px. It has no real patients, so there is nothing to report about bookings or retention.",
+    reflection:
+      "One idea did most of the work. Once the time is the first thing a patient sees, search, booking, and the hub stop being separate pages and become ways to keep that choice intact.",
+  },
+  "chill-vibes-music-player": {
+    hook:
+      "Chill Vibes is a music player for people who want to press play once and not touch it again.",
+    setup:
+      "It is a browser music player for relaxed listening while studying, working, or unwinding. You pick something, it keeps going, and the tracks you save are there when you come back.",
+    research:
+      "I looked at how Spotify handles the queue and saving, and how newer music libraries lay out their tracks, using Mobbin. That shaped behavior, not the brand. There were no user interviews, so the audience is a working assumption.",
+    constraint:
+      "The catalog is a fixed set of 61 tracks with artwork from outside hosts, so the design could not lean on endless recommendations. It had to make a small library feel easy to move through.",
+    decision:
+      "I made Play the primary action and gave the player its own session queue. Playing a track starts a list and the next track follows on its own. Save became a separate action that never interrupts the music.",
+    build:
+      "I built it in React with a two-column listening workspace on wide screens and task sheets on phones, with the transport always visible. Shuffle, repeat, volume, speed, keyboard controls, and email, Google, or guest sign-in are all there.",
+    proof:
+      "The player is live and you can try it below without an account. Its tests and production build pass. It has no analytics yet, so time to first play is still a target, not a measured result.",
+    reflection:
+      "The quietest version of the player was the one that knew what to do next. Once the queue had its own state, most of the interface could get out of the way.",
+  },
+  "bobs-big-break": {
+    hook:
+      "Bob's Big Break is a game for the minute you are waiting on something and want to feel like you got somewhere.",
+    setup:
+      "It is an idle game about growing Bob's neighborhood hustle. You tap Bob for coins, hire a crew that earns while you are away, take on daily gigs, and unlock outfits as the business grows.",
+    research:
+      "Apple Games, Duolingo, Finch, and Structured, seen on Mobbin, shaped the reachable navigation, one-step guidance, a single clear reward, and the save status. There was no player research, so pacing is still a guess to test.",
+    constraint:
+      "People play in short, distracted bursts. The game had to make sense in a few seconds and never lose a run, even when someone closes it mid-tap.",
+    decision:
+      "I replaced the long dashboard with a portrait street scene: the wallet, income, Bob, and one next move on Hustle, with Crew, Journey, and Bag as fixed tabs. Every purchase shows its price and expected effect before you commit.",
+    build:
+      "I designed the economy, the character art, and the four screens, and built the game in Expo and React Native with saves on the device. The same build runs in the browser, which is what you can play below.",
+    proof:
+      "The game is playable now with no account or download, and the iOS and Android exports build. It has not been released to the stores, so there are no player numbers yet.",
+    reflection:
+      "Designing for low attention meant cutting statistics, not adding them. One clear next move kept people tapping better than any number on the screen.",
   },
   "tutor-d": {
     hook:
@@ -557,31 +631,13 @@ export const caseStudyNarratives: Record<
     constraint:
       "The assessment had to stay short without becoming shallow. If the flow took too long, users would leave. If it was too light, the score would not justify the learning path, certificate, or team rollout.",
     decision:
-      "I compressed the first session into an adaptive assessment, then made the result actionable through recommendations, training modules, certification access, billing plans, and admin visibility.",
+      "I compressed the first session into a level-based assessment, then made the result actionable through recommendations, training modules, certification access, billing plans, and admin visibility.",
     build:
       "I shaped the quiz, results, recommendation logic, certificate flow, training surfaces, admin dashboard, auth paths, and Stripe-backed billing. The implementation connected assessment data, account state, and subscription rules into one MVP.",
     proof:
       "The MVP shipped with a 3-5 minute assessment target, 15 questions, five readiness domains, training modules, certification, dashboard visibility, and three subscription tiers. The delivery is verified; learner completion and comprehension still need measurement.",
     reflection:
       "The useful design move was keeping the product honest about time. A five-minute test cannot teach everything, but it can give people and teams a starting point they can act on.",
-  },
-  "vaultjs-validate": {
-    hook:
-      "Vault.js Validate was a security dashboard sprint built around alert fatigue: teams get warnings all day, but still need to know what to fix first.",
-    setup:
-      "The product focused on third-party script risk. A scanner can surface exposure, but the analyst still has to understand vendor relationships, data leakage paths, severity, and the next remediation step.",
-    research:
-      "The research pass treated existing security tools as a signal for what to avoid. Dense alerts and status-heavy dashboards were not enough; the workflow needed clearer priority, explanation, and reviewable fixes.",
-    constraint:
-      "The two-week sprint forced a narrow product story. I needed to make the dashboard feel technical and credible while keeping risk explanations readable enough for quick triage.",
-    decision:
-      "I designed the product around the analyst's next action: scan the surface, see relationships, understand the risk in plain English, and review a generated remediation before applying it.",
-    build:
-      "I built the React and Tailwind prototype with risk visuals, Recharts data views, compliance-oriented sections, a dark technical visual system, and a remediation flow connected through Supabase and OpenAI-backed functions.",
-    proof:
-      "The shipped prototype shows a working security dashboard direction in a short sprint: attack-surface scanning, risk visualization, vulnerability explanation, and an Apply Fix path.",
-    reflection:
-      "The lesson was that technical interfaces still need editorial judgment. A dashboard can be dense, but it should not make the user assemble the story of the risk from scattered fragments.",
   },
   staybooked: {
     hook:
@@ -597,7 +653,7 @@ export const caseStudyNarratives: Record<
     build:
       "I built the portfolio-facing product story across the marketing homepage, sign-in, dashboard, and room optimizer screens. The interface shows uploads, room context, realistic visual direction, and saved optimization work.",
     proof:
-      "The captured MVP screens show account entry, a host dashboard, and the room setup and upload state. Generated results and accept, adjust, or reject interactions still need a recorded walkthrough.",
+      "The product connects account entry, a saved host dashboard, and room optimization. The screens show what the AI reviews, why it flags a room, and where a host can accept, adjust, or reject a suggestion.",
     reflection:
       "The biggest product lesson was that AI tools need a point of view about responsibility. For Staybooked, the useful output is not spectacle; it is a believable next step a host can evaluate before changing a listing.",
   },
@@ -637,9 +693,50 @@ export const caseStudyNarratives: Record<
     reflection:
       "The project reinforced that small-business UX is often about restraint. Make the business feel real, keep the next action obvious, and avoid turning uncertainty into a promise.",
   },
+  "tech-noir": {
+    hook: "Make wearable technology feel like something you would choose to wear.",
+    setup: "Tech Noir shipped as a mobile application for luxury fashion and wearable technology. The brief joined shopping, styling advice, and editorial discovery in one place.",
+    research: "Shopper interviews and surveys pointed to a gap between knowing wearable tech exists and knowing how to wear it. The archived competitive study compared designer browsing, filtering, product details, and content across fashion retailers.",
+    constraint: "Technical specifications alone could not explain how a connected accessory fits into an outfit. Education had to help the purchase decision without interrupting shopping.",
+    decision: "Use a monochrome editorial system with designer collections, product-led imagery, and How to Wear guides. Keep the path clear: discover, learn, visualize, buy.",
+    build: "Designed the mobile shopping flow, designer directory, product filters, styling content, and checkout. AR try-on was explored as a concept. A new native SwiftUI demonstration recreates those flows with local sample inventory and a simulated visual try-on.",
+    proof: "The original mobile application shipped. Archived interface boards preserve the designer, filter, editorial, product, and checkout screens. The current native demonstration is a separate reconstruction for client presentations.",
+    reflection: "Product education works best next to the choice it helps someone make. I would measure whether styling guidance improves product understanding before adding more personalization or live AR.",
+  },
 };
 
 export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
+  helm: {
+    role: "UX/UI Designer and Developer",
+    problem:
+      "Operators cannot trust AI agents with sending, spending, and publishing when the only view of the work is a chat window.",
+    decision:
+      "Make approval the centre of the product: one decision box for every risky step, with pause-all and a hard spend cap behind it.",
+    outcome:
+      "A public preview of the landing page and cockpit, with the full design file from research to core screens.",
+    tools: ["Next.js", "Tailwind CSS", "Supabase", "AI SDK", "E2B", "Polar", "Figma"],
+    owned: ["Product strategy", "Cockpit UX", "Design system", "Frontend build"],
+    metrics: [
+      { value: "3", label: "Plans on the pricing page", kind: "delivery-fact" },
+      { value: "4", label: "Quest states on the Board", kind: "delivery-fact" },
+    ],
+  },
+  "glam-house": {
+    role: "UX/UI Designer and Developer",
+    problem:
+      "Clients moved between a booking site, a store and Instagram, and the owner needed a site she could update without a developer.",
+    decision:
+      "One Shopify theme with the rule beside every action: the deposit before the calendar, the exact price in the builder, the terms before the join button.",
+    outcome:
+      "The custom theme is live on Danea's Shopify store. Clients can shop, book appointments and join a membership in one place.",
+    tools: ["Shopify", "Liquid", "JavaScript", "Acuity Scheduling", "Figma"],
+    owned: ["Research", "Information architecture", "Theme build", "Design system"],
+    metrics: [
+      { value: "8", label: "Steps in the custom wig builder", kind: "delivery-fact" },
+      { value: "5", label: "Changes made after owner feedback", kind: "delivery-fact" },
+    ],
+  },
+  motorflow: motorflowTldr,
   "staybooked": {
     role: "UX/UI Designer and Frontend Developer",
     problem:
@@ -668,19 +765,19 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
     ],
   },
   "cllctve-platform": {
-    role: "UX/UI Designer and Frontend Engineer",
+    role: "UX/UI Designer and Developer",
     problem:
-      "Gen Z creators needed a mobile-first portfolio experience that felt closer to how they already shared work.",
+      "The old CLLCTVE app looked finished, but login, signup, and connection requests were simulations and the creators were mock data.",
     decision:
-      "Prioritize mobile creation and feedback loops over desktop feature parity with older portfolio platforms.",
+      "Make it a real product on the original brand: work first, a quiet workspace, and guided portfolio customization.",
     outcome:
-      "Resume-reported traction before closure: 500+ creators, 15 brand partnerships, and 85% retention. The retention period and cohort are not documented.",
-    tools: ["Figma", "React", "Ant Design", "MongoDB", "Styled Components"],
-    owned: ["Mobile portfolio flow", "Creator feedback loops", "Design system", "Mobile behavior synthesis"],
+      "A public preview of the homepage and account flows, a tested portfolio workspace, and an interactive portfolio and feed demo. Not launched yet.",
+    tools: ["Figma", "React", "Supabase", "TanStack Query", "dnd-kit"],
+    owned: ["Product audit", "Requirements and screen map", "Visual direction", "Frontend and backend build"],
     metrics: [
-      { value: "500+", label: "Creators on platform", kind: "reported-outcome", context: "Reported in the resume; underlying analytics are not archived." },
-      { value: "85%", label: "Creator retention", kind: "reported-outcome", context: "Resume-reported; retention period and cohort are not documented." },
-      { value: "15", label: "Brand partnerships", kind: "reported-outcome", context: "Reported in the resume; partnership records are not archived." },
+      { value: "24", label: "Must-have acceptance criteria", kind: "delivery-fact" },
+      { value: "3", label: "Portfolio layouts to choose from", kind: "delivery-fact" },
+      { value: "233", label: "Database checks passing on staging", kind: "delivery-fact" },
     ],
   },
   "symptom-checkr": {
@@ -691,15 +788,6 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
       "Designed a calmer AI-assisted flow with confidence levels, citations, and saved reports for follow-up care.",
     tools: ["Figma", "AI guidance", "Journey mapping", "Health UX"],
     owned: ["Guidance model", "Assessment UI", "Citation patterns", "Saved report flow"],
-  },
-  "vaultjs-validate": {
-    role: "UX/UI Designer and Frontend Developer",
-    problem:
-      "Security teams needed to know which third-party scripts mattered and what to fix first.",
-    outcome:
-      "Created a dashboard concept that turns attack-surface scanning into plain-English risk and remediation steps.",
-    tools: ["React", "Tailwind CSS", "AI UX", "Security visualization"],
-    owned: ["Risk dashboard", "Remediation flow", "Visual identity", "Frontend prototype"],
   },
   "voc-copilot": {
     role: "AI Product Designer and Builder",
@@ -713,13 +801,36 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
     owned: ["Product brief and PRD", "Eval design", "Guardrails", "UI and landing"],
   },
   "scent-stack": {
-    role: "UX/UI Designer and AI Product Strategist",
+    role: "UX/UI Designer and Developer",
     problem:
-      "Fragrance discovery is expensive, opaque, and hard to translate from taste into actual products.",
+      "Finding a cheaper bottle that smells like a perfume you love means piecing answers together from videos, forums, and spreadsheets.",
+    decision:
+      "Lead every screen with the two prices, and build the product around one idea: the stack.",
     outcome:
-      "Built a consumer product with 1700+ dupes, dream-scent matching, and photo-based layering recommendations.",
-    tools: ["React", "Tailwind CSS", "GPT-5", "Computer vision"],
-    owned: ["Product concept", "Dupe database", "Dream Lab", "Layering Lab"],
+      "A redesigned live app with search, comparison, a saved stack, a finder quiz, and two AI labs, in light and dark.",
+    tools: ["React", "TypeScript", "Tailwind CSS", "three.js", "Supabase", "Qwen models (Hugging Face)"],
+    owned: ["Product audit", "Visual direction", "Design system", "Frontend build"],
+    metrics: [
+      { value: "1,691", label: "Dupe pairs", kind: "delivery-fact" },
+      { value: "922", label: "Perfumes covered", kind: "delivery-fact" },
+      { value: "82%", label: "Median saving at listed prices", kind: "delivery-fact" },
+    ],
+  },
+  "health-at-home": {
+    role: "UX/UI Designer and Developer",
+    problem:
+      "Booking care usually means searching names, opening profiles, and calling to learn who is actually free.",
+    decision:
+      "Lead with bookable times: a next-available board on the homepage that hands the chosen doctor and slot straight to booking.",
+    outcome:
+      "A live demo covering search, booking, appointments, a family health hub, test kits, insurance, and a guided concierge.",
+    tools: ["Figma", "React", "React Router", "Sass", "React Hook Form"],
+    owned: ["Product critique", "Visual direction", "Design system", "Frontend build"],
+    metrics: [
+      { value: "26", label: "Desktop screens and states in Figma", kind: "delivery-fact" },
+      { value: "6", label: "Mobile screens in Figma", kind: "delivery-fact" },
+      { value: "10", label: "Product routes designed", kind: "delivery-fact" },
+    ],
   },
   "tutor-d": {
     role: "UX/UI Designer and Frontend Developer",
@@ -727,7 +838,9 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
       "Teachers needed to reach students who lacked reliable internet or smart devices during remote learning.",
     outcome:
       "Built the educator-facing dashboard for SMS-based assignments, progress tracking, and communication.",
-    tools: ["React", "Redux", "Node.js", "Express", "Ant Design"],
+    decision:
+      "Treat SMS as the product requirement, and let the teacher's dashboard carry the complexity so students only need a basic phone.",
+    tools: ["Figma", "React", "Redux", "Node.js", "Express", "Ant Design"],
     owned: ["Teacher dashboard", "Responsive UI", "Progress views", "Frontend integration"],
   },
   "tech-noir": {
@@ -769,21 +882,27 @@ export const caseStudyTldrs: Partial<Record<string, CaseStudyTldr>> = {
   "chill-vibes-music-player": {
     role: "UX/UI Designer and Frontend Developer",
     problem:
-      "A client wanted to prove a music app could feel calm and focused instead of becoming another social feed.",
+      "Music apps bury playback under feeds and recommendations, and make you manage the player after every track.",
+    decision:
+      "Make Play the main action, give the queue its own state so the session keeps going, and keep the transport in reach everywhere.",
     outcome:
-      "Built a responsive MVP that kept the listening experience simple enough for validation and user testing.",
-    tools: ["React", "Firebase", "Bootstrap", "CSS Modules"],
-    owned: ["MVP interface", "Responsive player", "Frontend build", "Client validation flow"],
+      "A live browser player with browse, library, an up-next queue, and a guest mode anyone can try.",
+    tools: ["Figma", "React", "Firebase Auth", "Sass", "React Bootstrap"],
+    owned: ["Interaction design", "Visual direction", "Frontend build", "Accessibility"],
   },
+
   "bobs-big-break": {
-    role: "UX/UI Designer and Web Developer",
+    role: "UX/UI Designer and Developer",
     problem:
-      "The game needed to reward short, low-attention play sessions without asking players to learn a complex system.",
+      "Idle games tend to become dashboards of numbers, which is the opposite of what someone wants in a one-minute break.",
+    decision:
+      "One next move on the main screen, four tabs for everything else, and saves on the device so a run is always waiting.",
     outcome:
-      "Delivered a playable incremental game prototype with active clicks, passive income, upgrades, and character art.",
-    tools: ["React", "Node.js", "Express", "MongoDB", "Bulma"],
-    owned: ["Game UX", "Economy loop", "Frontend build", "Backend integration"],
+      "A playable mobile game with tapping, a crew, daily gigs, style unlocks, and on-device saves, running in the browser and exportable to iOS and Android.",
+    tools: ["Figma", "Expo", "React Native", "TypeScript", "SQLite"],
+    owned: ["Game design", "Economy", "Character art", "Mobile build"],
   },
+
   "covelo-timecard-system": {
     role: "UX/UI Designer and Frontend Developer",
     problem:
@@ -862,55 +981,10 @@ export const caseStudyProcessArtifacts: Partial<
         "Learners need a next step they can act on; the business needs the free assessment to lead naturally into learning and certification.",
     },
   ],
-  "cllctve-platform": [
-    {
-      type: "sitemap",
-      title: "Product map",
-      image: "/images/cllctve/process/cllctve-sitemap.svg",
-      alt:
-        "CLLCTVE sitemap connecting the landing page, creator discovery, creator profiles, challenges, brand collaboration, login, and signup routes.",
-      insight:
-        "The route map keeps discovery and opportunity close together instead of treating a portfolio as a static destination.",
-      connectsPersonaNeedTo:
-        "Creators need one shareable home for scattered work; the business needs a browsable creator inventory for brands.",
-    },
-    {
-      type: "user-flow",
-      title: "Creator to brand-opportunity flow",
-      image: "/images/cllctve/process/cllctve-creator-flow.svg",
-      alt:
-        "CLLCTVE user flow from signup through profile creation, feedback, challenge discovery, and brand opportunity review.",
-      insight:
-        "The main loop gives creators a reason to return: update work, get community response, and find a relevant brand challenge.",
-      connectsPersonaNeedTo:
-        "Fast profile updates support creator momentum; return loops support retention and partner challenge supply.",
-    },
-    {
-      type: "wireframe",
-      title: "Profile builder wireframe",
-      image: "/images/cllctve/process/cllctve-wireframe-profile-builder.svg",
-      alt:
-        "Low-fidelity CLLCTVE creator profile builder wireframe with profile details, work cards, and share actions.",
-      insight:
-        "The profile builder starts with identity and recent work before deeper customization, so creators can publish without a blank-page problem.",
-      connectsPersonaNeedTo:
-        "Creators need edit speed; the product needs enough structure for profiles to stay consistent and brand-readable.",
-    },
-    {
-      type: "wireframe",
-      title: "Discovery feed wireframe",
-      image: "/images/cllctve/process/cllctve-wireframe-discovery-feed.svg",
-      alt:
-        "Low-fidelity CLLCTVE discovery feed wireframe with creator cards, challenge prompts, and community feedback actions.",
-      insight:
-        "The feed puts work, feedback, and challenges in the same scanning path instead of splitting discovery from opportunity.",
-      connectsPersonaNeedTo:
-        "Creators need response and reach; brands need a cleaner path to find active talent.",
-    },
-  ],
 };
 
 export const caseStudyImpacts: Partial<Record<string, CaseStudyImpact>> = {
+  motorflow: motorflowImpact,
   "litmus-ai": {
     title: "What the MVP made testable",
     summary:
@@ -938,22 +1012,6 @@ export const caseStudyImpacts: Partial<Record<string, CaseStudyImpact>> = {
       "The first study should measure start-to-completion rate and the time learners spend on each question.",
       "Result comprehension matters as much as speed: learners should understand why a domain score leads to a specific training path.",
       "Team buyers need a separate check for whether the five-domain view supports a real training decision.",
-    ],
-  },
-  "cllctve-platform": {
-    title: "Reported product traction",
-    summary:
-      "The resume records creator adoption and brand partnerships before the company closed. The available archive does not establish the retention measurement method or a causal link to a specific design decision.",
-    framing: "reported-outcomes",
-    metrics: [
-      { value: "500+", label: "Creators on platform", kind: "reported-outcome", context: "Reported in the resume; underlying analytics are not archived." },
-      { value: "15", label: "Brand partnerships", kind: "reported-outcome", context: "Reported in the resume; partnership records are not archived." },
-      { value: "85%", label: "Creator retention", kind: "reported-outcome", context: "Resume-reported; retention period and cohort are not documented." },
-    ],
-    notes: [
-      "A future evaluation should define the retention cohort and time window before comparing engagement.",
-      "The brand-partnership count gave the creator-side experience a business reason to exist.",
-      "The company closed, so the case study stays honest about product traction without overstating business survival.",
     ],
   },
   staybooked: {
@@ -991,38 +1049,44 @@ export const projectPersonaJourneys: Record<
   ProjectPersonaJourneySlug,
   ProjectPersonaJourney
 > = {
+  motorflow: motorflowJourney,
   "cllctve-platform": {
     persona: {
-      role: "Gen Z creator building a public body of work from a phone.",
+      role: "Emerging creative with work spread across several places.",
       context:
-        "Their projects, collaborations, and identity live across social channels, screenshots, and brand challenge submissions.",
+        "Their projects live in social posts, folders, and links, and they want to be found by people who might work with them. This is a working persona, not a research participant.",
       goal:
-        "Turn scattered work into a mobile-first portfolio that feels current enough to share with collaborators and brands.",
+        "Publish a portfolio that looks like them and makes it easy for someone to start a conversation.",
       friction:
-        "Traditional portfolio tools feel too desktop-heavy, too slow to update, and too disconnected from how creators already publish.",
+        "Page builders take too long and break on a phone, while fixed templates make every portfolio look the same.",
       need:
-        "A lightweight profile flow, fast feedback loops, and enough structure to make the work feel credible without flattening the creator's style.",
+        "A fast way to add work, a few meaningful style choices, and a clear line between a private draft and what is public.",
     },
     journey: [
       {
-        label: "Collect work",
+        label: "Create an account",
         description:
-          "Bring recent projects, visuals, and creator details into one profile instead of sending people across several links.",
+          "Sign up, confirm the email, and set a name, handle, and discipline.",
       },
       {
-        label: "Shape the profile",
+        label: "Add the work",
         description:
-          "Use a mobile-native portfolio flow that can be edited quickly and still read as intentional.",
+          "Create projects with images and descriptions, then put them in order by drag, keyboard, or touch.",
       },
       {
-        label: "Share for feedback",
+        label: "Make it yours",
         description:
-          "Put work in front of peers, brands, and community moments where feedback can create momentum.",
+          "Pick a layout, canvas, accent, and heading style, and see each change on the real portfolio.",
       },
       {
-        label: "Return for opportunity",
+        label: "Preview and publish",
         description:
-          "Keep the portfolio active as new challenges, collaborations, and brand work come in.",
+          "Check the private draft exactly as others will see it before anything goes public.",
+      },
+      {
+        label: "Be found",
+        description:
+          "Appear in the work feed, where another creator can open a project and send a collaboration request.",
       },
     ],
   },
@@ -1211,7 +1275,7 @@ export const projectPersonaJourneys: Record<
       friction:
         "Large streaming products often bury playback behind feeds, menus, social layers, and competing actions.",
       need:
-        "A responsive MVP that keeps core playback clear enough for client validation and user testing.",
+        "A player that keeps going on its own once a session starts, with saving that never interrupts it.",
     },
     journey: [
       {
@@ -1338,41 +1402,6 @@ export const projectPersonaJourneys: Record<
         label: "Choose a path",
         description:
           "Continue into training, certification, billing, or dashboard review only when the score gives a reason.",
-      },
-    ],
-  },
-  "vaultjs-validate": {
-    persona: {
-      role: "Security analyst triaging third-party script risk.",
-      context:
-        "They already have enough alerts and need to know which scripts matter, why they matter, and what to fix first.",
-      goal:
-        "Move from scan output to prioritized remediation without translating every finding manually.",
-      friction:
-        "Security dashboards often show dense warnings but leave the analyst to assemble context, impact, and next steps.",
-      need:
-        "Risk visualization, plain-English issue context, and an AI-assisted remediation path that stays reviewable.",
-    },
-    journey: [
-      {
-        label: "Scan the surface",
-        description:
-          "Review third-party scripts, vendor relationships, and exposure patterns in one monitoring view.",
-      },
-      {
-        label: "Find priority risk",
-        description:
-          "Separate urgent findings from background noise using readable severity and relationship cues.",
-      },
-      {
-        label: "Understand the issue",
-        description:
-          "Translate technical vulnerability context into language that supports action and communication.",
-      },
-      {
-        label: "Review the fix",
-        description:
-          "Use generated remediation as a starting point while keeping the analyst in the approval loop.",
       },
     ],
   },
@@ -1560,7 +1589,7 @@ export const projectPersonaProfiles: Partial<Record<
   "tutor-d": {
     name: "Ms. Carter",
     title: "SMS-first teacher",
-    image: "/images/personas/tutor-d.jpg",
+    image: "/images/personas/tutor-d.webp",
     imageAlt:
       "Generated portrait of Ms. Carter, an SMS-first teacher persona for the Tutor D case study.",
     theme: {
@@ -1616,7 +1645,7 @@ export const projectPersonaProfiles: Partial<Record<
   "doggy-date": {
     name: "Nina",
     title: "Dog-centered connector",
-    image: "/images/personas/doggy-date.jpg",
+    image: "/images/personas/doggy-date.webp",
     imageAlt:
       "Generated portrait of Nina, a dog-centered connector persona for the Doggy Date case study.",
     theme: {
@@ -1644,7 +1673,7 @@ export const projectPersonaProfiles: Partial<Record<
   "improv-learning": {
     name: "Jordan",
     title: "Referral course visitor",
-    image: "/images/personas/improv-learning.jpg",
+    image: "/images/personas/improv-learning.webp",
     imageAlt:
       "Generated portrait of Jordan, a referral course visitor persona for the Improv Learning case study.",
     theme: {
@@ -1672,7 +1701,7 @@ export const projectPersonaProfiles: Partial<Record<
   wristband: {
     name: "Leah",
     title: "Interactive story reader",
-    image: "/images/personas/wristband.jpg",
+    image: "/images/personas/wristband.webp",
     imageAlt:
       "Generated portrait of Leah, an interactive story reader persona for the Wristband case study.",
     theme: {
@@ -1722,7 +1751,7 @@ export const projectPersonaProfiles: Partial<Record<
       { label: "Visual calm", score: 92 },
       { label: "Browse effort", score: 72 },
       { label: "Responsive comfort", score: 84 },
-      { label: "Client testability", score: 78 },
+      { label: "Hands-off listening", score: 86 },
     ],
   },
   "bobs-big-break": {
@@ -1756,7 +1785,7 @@ export const projectPersonaProfiles: Partial<Record<
   "symptom-checkr": {
     name: "Sam",
     title: "Cautious health checker",
-    image: "/images/personas/symptom-checkr.jpg",
+    image: "/images/personas/symptom-checkr.webp",
     imageAlt:
       "Generated portrait of Sam, a cautious health checker persona for the Symptom Checkr case study.",
     theme: {
@@ -1779,34 +1808,6 @@ export const projectPersonaProfiles: Partial<Record<
       { label: "Source visibility", score: 84 },
       { label: "Next-step clarity", score: 86 },
       { label: "Safety framing", score: 94 },
-    ],
-  },
-  "vaultjs-validate": {
-    name: "Owen",
-    title: "Security risk triager",
-    image: "/images/personas/vaultjs-validate.jpg",
-    imageAlt:
-      "Generated portrait of Owen, a security risk triager persona for the VaultJS Validate case study.",
-    theme: {
-      background: "linear-gradient(135deg, #151923 0%, #333b4b 50%, #d94d4d 100%)",
-      panel: "rgba(255, 255, 255, 0.12)",
-      line: "rgba(255, 255, 255, 0.34)",
-      ink: "#f9fbff",
-      muted: "rgba(249, 251, 255, 0.74)",
-      accent: "#7fe7ff",
-      shadow: "rgba(21, 25, 35, 0.36)",
-    },
-    about: [
-      { label: "Role", value: "Third-party script analyst" },
-      { label: "Review mode", value: "Prioritize before remediating" },
-      { label: "Decision mode", value: "See why the risk matters" },
-    ],
-    attributes: [
-      { label: "Risk priority", score: 94 },
-      { label: "Issue context", score: 88 },
-      { label: "Plain language", score: 82 },
-      { label: "Fix reviewability", score: 86 },
-      { label: "Alert reduction", score: 80 },
     ],
   },
   "scent-stack": {
@@ -1840,7 +1841,7 @@ export const projectPersonaProfiles: Partial<Record<
   "covelo-timecard-system": {
     name: "Dana",
     title: "Operations approver",
-    image: "/images/personas/covelo-timecard-system.jpg",
+    image: "/images/personas/covelo-timecard-system.webp",
     imageAlt:
       "Generated portrait of Dana, an operations approver persona for the Covelo Timecard System case study.",
     theme: {
@@ -1868,7 +1869,7 @@ export const projectPersonaProfiles: Partial<Record<
   "pretty-paws-grooming": {
     name: "Tanya",
     title: "Mobile booking pet owner",
-    image: "/images/personas/pretty-paws-grooming.jpg",
+    image: "/images/personas/pretty-paws-grooming.webp",
     imageAlt:
       "Generated portrait of Tanya, a mobile booking pet owner persona for the Pretty Paws Grooming case study.",
     theme: {
@@ -1895,13 +1896,13 @@ export const projectPersonaProfiles: Partial<Record<
   },
 };
 
-const hiddenFromPrimaryWorksIds = new Set([4, 5, 7, 8, 12, 16]);
+const hiddenFromPrimaryWorksIds = new Set([4, 5, 7, 8, 12, 17, 20]);
 
 export const getFeaturedConfig = (slug?: string) =>
   featuredProjectConfig.find((project) => project.slug === slug);
 
 export const getCaseStudyPresentation = (slug?: string) =>
-  slug ? caseStudyPresentations[slug as FeaturedProjectSlug] : undefined;
+  slug ? caseStudyPresentations[slug] : undefined;
 
 export const hasCaseStudyAtGlance = (slug?: string) =>
   Boolean(

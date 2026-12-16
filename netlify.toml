@@ -27,14 +27,25 @@
   to = "/project/tech-noir"
   status = 301
 
+# Doggy Date and IMPROV Learning were retired in Nov 2026.
 [[redirects]]
   from = "/project/4"
-  to = "/project/doggy-date"
+  to = "/work"
   status = 301
 
 [[redirects]]
   from = "/project/5"
-  to = "/project/improv-learning"
+  to = "/work"
+  status = 301
+
+[[redirects]]
+  from = "/project/doggy-date"
+  to = "/work"
+  status = 301
+
+[[redirects]]
+  from = "/project/improv-learning"
+  to = "/work"
   status = 301
 
 [[redirects]]
@@ -64,7 +75,12 @@
 
 [[redirects]]
   from = "/project/11"
-  to = "/project/vaultjs-validate"
+  to = "/work"
+  status = 301
+
+[[redirects]]
+  from = "/project/vaultjs-validate"
+  to = "/work"
   status = 301
 
 [[redirects]]
@@ -73,7 +89,7 @@
   status = 301
 
 [[redirects]]
-  from = "/project/16"
+  from = "/project/20"
   to = "/project/voc-copilot"
   status = 301
 

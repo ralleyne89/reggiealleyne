@@ -44,21 +44,21 @@ interface InterfaceEvidenceCopy {
 
 const cllctveScreenOrder = [
   "/images/cllctve-profile-rebuilt.jpg",
-  "/images/009d9393-dfb9-453e-8811-1f52d78bf7f1.png",
-  "/images/fbb376a0-30ad-4530-8445-159e6767e748.png",
+  "/images/009d9393-dfb9-453e-8811-1f52d78bf7f1.webp",
+  "/images/fbb376a0-30ad-4530-8445-159e6767e748.webp",
 ];
 
 const litmusScreenOrder = [
-  "/images/litmus-live-home.png",
-  "/images/litmus-live-assessment.png",
-  "/images/litmus-live-training.png",
-  "/images/litmus-live-certification.png",
-  "/images/litmus-live-pricing.png",
+  "/images/litmus-live-home.webp",
+  "/images/litmus-live-assessment.webp",
+  "/images/litmus-live-training.webp",
+  "/images/litmus-live-certification.webp",
+  "/images/litmus-live-pricing.webp",
 ];
 
 const staybookedScreenOrder = [
   "/images/staybooked/room-optimizer-upload-desktop.png",
-  "/images/staybooked/dashboard-overview-desktop.png",
+  "/images/staybooked/dashboard-overview-desktop.webp",
   "/images/staybooked/auth-sign-in-desktop.png",
 ];
 
@@ -68,38 +68,38 @@ const screenCopyBySlug: Record<string, Record<string, ScreenCopy>> = {
       label: "Rebuilt creator profile study",
       note: "This source-project rebuild shows how identity, skills, and recent work could scan for brands. It is an interface study, not a historical production capture.",
     },
-    "/images/009d9393-dfb9-453e-8811-1f52d78bf7f1.png": {
+    "/images/009d9393-dfb9-453e-8811-1f52d78bf7f1.webp": {
       label: "Creator dashboard",
       note: "The dashboard turns views, connections, activity, and brand opportunities into a reason to return after publishing.",
     },
-    "/images/fbb376a0-30ad-4530-8445-159e6767e748.png": {
+    "/images/fbb376a0-30ad-4530-8445-159e6767e748.webp": {
       label: "Platform landing page",
       note: "The public page frames CLLCTVE as a creator-to-brand bridge, not just another place to park a portfolio.",
       orientation: "tall",
     },
   },
   "litmus-ai": {
-    "/images/litmus-live-home.png": {
+    "/images/litmus-live-home.webp": {
       label: "Homepage",
       note:
         "The homepage positions the assessment as the first step and previews the readiness dashboard users unlock after answering.",
     },
-    "/images/litmus-live-assessment.png": {
+    "/images/litmus-live-assessment.webp": {
       label: "Assessment calibration",
       note:
         "The start screen asks users to choose a level before the test, matching the calibration console and three-option setup.",
     },
-    "/images/litmus-live-training.png": {
+    "/images/litmus-live-training.webp": {
       label: "Training hub",
       note:
         "The training hub organizes modules by role, access state, duration, and learning outcomes so recommendations lead somewhere concrete.",
     },
-    "/images/litmus-live-certification.png": {
+    "/images/litmus-live-certification.webp": {
       label: "Certification catalog",
       note:
         "The catalog shows requirements, skills validated, readiness warnings, and apply states before payment or sign-in.",
     },
-    "/images/litmus-live-pricing.png": {
+    "/images/litmus-live-pricing.webp": {
       label: "Pricing",
       note:
         "The pricing page explains the free, premium, and team paths around training, practice, and certification value.",
@@ -107,10 +107,10 @@ const screenCopyBySlug: Record<string, Record<string, ScreenCopy>> = {
   },
   staybooked: {
     "/images/staybooked/room-optimizer-upload-desktop.png": {
-      label: "Room setup and upload state",
-      note: "Hosts add property details and a room photo before requesting optimization. This capture shows the empty upload state, not generated recommendations.",
+      label: "Room optimizer flow",
+      note: "Suggestions stay attached to the actual room photos and details, with audit cues that show why something was flagged: the anti-misrepresentation decision in practice.",
     },
-    "/images/staybooked/dashboard-overview-desktop.png": {
+    "/images/staybooked/dashboard-overview-desktop.webp": {
       label: "Host workspace",
       note: "The dashboard leads with property readiness and the next highest-leverage fix, so hosts act on one room at a time instead of facing a wall of AI suggestions.",
     },
@@ -122,11 +122,10 @@ const screenCopyBySlug: Record<string, Record<string, ScreenCopy>> = {
 };
 
 const excludedScreenSourcesBySlug: Record<string, string[]> = {
-  "cllctve-platform": ["/images/cllctve-gen-z-card.jpg"],
-  "litmus-ai": ["/images/litmus-ai-literacy-card.jpg"],
+  "cllctve-platform": ["/images/cllctve-gen-z-card.webp"],
+  "litmus-ai": ["/images/litmus-ai-literacy-card.webp"],
   staybooked: [
-    "/images/staybooked/staybooked-ai-optimizer-light-featured-card.png",
-    "/images/staybooked/featured-1280.webp",
+    "/images/staybooked/staybooked-ai-optimizer-light-featured-card.webp",
   ],
 };
 
@@ -152,6 +151,28 @@ const processSteps = [
 ];
 
 const interfaceEvidenceCopyBySlug: Record<string, InterfaceEvidenceCopy> = {
+  motorflow: {
+    title: "The service path, on screen.",
+    description:
+      "Live captures show how Motorflow introduces its offer, guides the AI experience, explains service scope, and carries the owner’s choice into setup.",
+    steps: [
+      {
+        icon: Workflow,
+        label: "Start with the shop’s work",
+        body: "The homepage connects the offer to calls, inquiries, and follow-up. Owners can explore the service before choosing a plan.",
+      },
+      {
+        icon: PanelsTopLeft,
+        label: "Make the AI roles clear",
+        body: "Mary introduces a fictional repair-shop intake; Jamie explains Motorflow. The guide makes the conversation change and native call controls visible.",
+      },
+      {
+        icon: Eye,
+        label: "Carry the next step forward",
+        body: "Plan selection opens the chosen service with its inclusions, costs, and setup steps. Payment and activation are explained separately.",
+      },
+    ],
+  },
   "tech-noir": {
     title: "From discovery to a considered purchase.",
     description:
@@ -160,17 +181,20 @@ const interfaceEvidenceCopyBySlug: Record<string, InterfaceEvidenceCopy> = {
       {
         icon: Workflow,
         label: "Discover through style",
-        body: "Designer collections, filters, and editorial stories help shoppers find wearable technology in a fashion context.",
+        body:
+          "Designer collections, filters, and editorial stories help shoppers find wearable technology in a fashion context.",
       },
       {
         icon: PanelsTopLeft,
         label: "Learn and visualize",
-        body: "Product details and How to Wear guides explain the piece before purchase. The new native demonstration includes a labeled visual try-on simulation.",
+        body:
+          "Product details and How to Wear guides explain the piece before purchase. The new native demonstration includes a labeled visual try-on simulation.",
       },
       {
         icon: Eye,
         label: "Complete the journey",
-        body: "The archived flow connects product selection to the bag and checkout. The reconstruction completes that path with sample inventory and a locally saved demo order.",
+        body:
+          "The archived flow connects product selection to the bag and checkout. The reconstruction completes that path with sample inventory and a locally saved demo order.",
       },
     ],
   },
@@ -202,7 +226,7 @@ const interfaceEvidenceCopyBySlug: Record<string, InterfaceEvidenceCopy> = {
   staybooked: {
     title: "How trust stays visible in the host workflow.",
     description:
-      "These captures document the room-focused MVP: setup, the host dashboard, and account entry. The linked live product has since shifted its homepage toward listing copy review; these screens preserve the earlier version.",
+      "These screens show the product decisions reviewers should inspect: what the AI flags first, how suggestions stay tied to the real room, and where hosts stay in control.",
     steps: [
       {
         icon: Workflow,
@@ -268,7 +292,7 @@ const getScreenCopy = (
   };
 };
 
-const getPlatformScreens = (project: ProjectType): PlatformScreen[] => {
+export const getPlatformScreens = (project: ProjectType): PlatformScreen[] => {
   const visualImages =
     project.visuals?.map((visual) => visual.src).filter(Boolean) || [];
   const excludedScreens = project.slug
@@ -296,7 +320,7 @@ const getPlatformScreens = (project: ProjectType): PlatformScreen[] => {
         src,
         label: copy.label,
         note: copy.note,
-        orientation: copy.orientation || "wide",
+        orientation: visual?.orientation || copy.orientation || "wide",
       };
     });
 };
@@ -329,12 +353,10 @@ const ProjectInterfaceEvidence = ({
           </h2>
           <p className="mt-5 text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
             {copy?.description ||
-              "Inspect the key screens and their annotations. Open any image for a larger view."}
+              "These screens show the product decisions reviewers should inspect: profile credibility, return loops, and opportunity discovery."}
           </p>
 
-          <details className="mt-6 border-y border-gray-200">
-          <summary className="cursor-pointer py-4 text-sm font-semibold text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Design notes</summary>
-          <ol className="divide-y divide-gray-200">
+          <ol className="mt-8 divide-y divide-gray-200 border-y border-gray-200">
             {steps.map((step, index) => {
               const Icon = step.icon;
 
@@ -345,7 +367,7 @@ const ProjectInterfaceEvidence = ({
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <p className="text-sm font-semibold leading-5 text-primary">
-                      {String(index + 1).padStart(2, "0")} / {step.label}
+                      {step.label}
                     </p>
                   </div>
                   <p className="text-base leading-7 text-gray-700">
@@ -355,7 +377,6 @@ const ProjectInterfaceEvidence = ({
               );
             })}
           </ol>
-          </details>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">

@@ -6,9 +6,9 @@ export const getTutorDProject = (): ProjectType => {
     id: 2,
     slug: "tutor-d",
     title: "Tutor D",
-    description: "An educator dashboard for sending assignments by SMS and tracking progress when students lack reliable internet.",
+    description: "A distance learning platform that lets teachers plan, send, and track lessons by SMS, so students without reliable internet can still keep up.",
     fullDescription: "A distance learning platform designed to close the homework and accessibility gap in education. By leveraging SMS technology, it enables students without reliable internet or smart devices to receive assignments, engage with lessons, and stay on track—remotely.",
-    image: "/images/tutord-sms-learning-card.jpg",
+    image: "/images/tutor-d/v2/landing.webp",
     category: "Education",
     tags: ["Education", "Distance Learning", "Accessibility"],
     role: "UX/UI Designer & Frontend Developer",
@@ -23,19 +23,48 @@ export const getTutorDProject = (): ProjectType => {
       "Implemented responsive views for mobile and tablet usage."
     ],
     deliverables: [
+      "Teacher and student dashboards with progress by subject",
       "Lesson Planner for creating assignments automatically sent via SMS",
       "Progress Dashboard showing student engagement and response rates",
       "Real-Time Updates system via Redis integration",
       "Weekly Summaries with performance overview cards",
       "Messaging Tools for lesson reminders and feedback"
     ],
+    visuals: [
+      {
+        src: "/images/tutor-d/v2/teacher.webp",
+        label: "Teacher dashboard",
+        note: "Students, active courses, lesson plans, and upcoming sessions at a glance, then progress by subject and the tasks due next.",
+      },
+      {
+        src: "/images/tutor-d/v2/planner.webp",
+        label: "Lesson planner",
+        note: "One form for title, subject, grade, duration, date, and objectives. Saved lessons sit one tab away.",
+      },
+      {
+        src: "/images/tutor-d/v2/student.webp",
+        label: "Student dashboard",
+        note: "Courses, pending work, grade average, and upcoming classes, with progress by subject and what is due next.",
+      },
+      {
+        src: "/images/tutor-d/v2/selector.webp",
+        label: "Choose a dashboard",
+        note: "Teachers and students start from the same place and pick the view that matches their role.",
+      },
+      {
+        src: "/images/tutor-d/v2/mobile-teacher.webp",
+        label: "Teacher dashboard on a phone",
+        note: "The same numbers stack into one column, so a teacher can check in between classes.",
+        orientation: "tall",
+      },
+    ],
     images: [
-      "/images/TutorD-Landing-Page-Final.jpg",
-      "/images/TutorD-Dashboard-Final.jpg",
-      "/images/TutorD-Lesson-Planner-Final.jpg",
-      "/images/TutorD-Landing-Page.jpg",
-      "/images/TutorD-Dashboard.jpg",
-      "/images/TutorD-Lesson-Planner.jpg"
+      "/images/tutor-d/v2/landing.webp",
+      "/images/tutor-d/v2/teacher.webp",
+      "/images/tutor-d/v2/planner.webp",
+      "/images/tutor-d/v2/student.webp",
+      "/images/tutor-d/v2/selector.webp",
+      "/images/tutor-d/v2/mobile-teacher.webp"
     ],
     conclusion: {
       impact: "Helped teachers support their students during a time when traditional systems weren't enough, improving accessibility in underserved communities.",
@@ -61,6 +90,6 @@ export const getTutorDProject = (): ProjectType => {
     methodologies: ["Agile", "User Testing", "Iterative Design"],
     summary: "A distance learning platform supporting student learning in underserved communities through SMS-based technology. The educator-facing web dashboard helps teachers manage student progress, engagement, and communication.",
     date: "2021-06-01",
-    liveUrl: "https://tutord-demo.web.app/"
+    liveUrl: "https://tutord-demo.netlify.app/"
   };
 };

@@ -158,12 +158,6 @@ const ProjectEssentials = ({ project }: ProjectEssentialsProps) => {
                   <p className="text-sm font-semibold leading-5 text-primary">
                     {item.label}
                   </p>
-                  <span
-                    className="font-display text-4xl leading-none text-gray-200"
-                    aria-hidden="true"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </div>
 
                 <h3 className="text-lg font-normal leading-8 text-gray-700 [text-wrap:pretty]">

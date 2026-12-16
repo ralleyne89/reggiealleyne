@@ -1,37 +1,55 @@
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import Footer from "@/components/layout/Footer";
+import SelectionFrame from "@/components/project/SelectionFrame";
+import { usePageMeta } from "@/lib/pageMeta";
 
 const NotFound = () => {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = "Page not found | Reggie Alleyne";
-    const existing = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    const robots = existing || document.createElement("meta");
-    const previousRobots = robots.content;
-    robots.name = "robots";
-    robots.content = "noindex, follow";
-    if (!existing) document.head.appendChild(robots);
-    return () => {
-      document.title = previousTitle;
-      if (existing && previousRobots !== "noindex, follow") robots.content = previousRobots;
-      else robots.remove();
-    };
-  }, []);
+  const { pathname } = useLocation();
+
+  usePageMeta({
+    title: "Page not found | Reggie Alleyne",
+    description: "This page doesn't exist. Head to the work or the home page.",
+    path: pathname,
+    noindex: true,
+  });
 
   return (
-    <>
-      <main id="main-content" tabIndex={-1} className="mx-auto min-h-[70vh] max-w-4xl px-6 pb-24 pt-40">
-        <p className="mb-4 font-mono text-sm text-primary">404 / Page not found</p>
-        <h1 className="font-display text-4xl leading-tight text-gray-950 sm:text-6xl">This page has moved or doesn’t exist.</h1>
-        <p className="mt-6 max-w-xl text-lg leading-8 text-gray-600">You can find my current case studies on the Work page, or send me a note if you were looking for something specific.</p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Link to="/work" className="rounded-lg bg-gray-950 px-6 py-3 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Explore my work</Link>
-          <Link to="/#contact" className="rounded-lg border border-gray-300 px-6 py-3 font-semibold text-gray-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Contact me</Link>
+    <div className="min-h-screen bg-white text-text-primary">
+      <main className="container mx-auto flex min-h-[70vh] flex-col justify-center px-4 pb-32 pt-28">
+        <div className="nf-frame" aria-hidden="true">
+          <SelectionFrame label={`Frame 404 / ${pathname}`}>
+            <div className="nf-frame__empty">Empty frame</div>
+          </SelectionFrame>
+        </div>
+        <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-primary">
+          404
+        </p>
+        <h1 className="mt-4 max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-6xl">
+          This page doesn't exist.
+        </h1>
+        <p className="mt-5 max-w-xl text-lg text-text-secondary">
+          The link may be old or mistyped. The case studies are on the Work page.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            to="/work"
+            className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-gray-950 px-6 font-medium text-white transition-colors hover:bg-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            View work
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link
+            to="/"
+            className="inline-flex min-h-12 items-center rounded-lg border border-gray-300 px-6 font-medium transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Go home
+          </Link>
         </div>
       </main>
       <Footer />
-    </>
+    </div>
   );
 };
+
 export default NotFound;

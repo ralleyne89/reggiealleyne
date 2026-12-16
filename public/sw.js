@@ -1,4 +1,4 @@
-const CACHE_VERSION = "reggiealleyne-pwa-v4-20260915";
+const CACHE_VERSION = "reggiealleyne-pwa-v5";
 const APP_SHELL_CACHE = `${CACHE_VERSION}-app-shell`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const IMAGE_CACHE = `${CACHE_VERSION}-images`;

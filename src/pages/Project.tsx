@@ -1,11 +1,11 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { projectPageTitle } from "@/config/routeMeta";
 import { scrollToTop } from "@/components/layout/SmoothScroll";
-import NotFound from "@/pages/NotFound";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import Footer from "@/components/layout/Footer";
-import { getProject, ProjectNotFoundError } from "@/services/api";
+import { getProject } from "@/services/api";
 import {
   getPredefinedProjectById,
   getPredefinedProjectBySlug,
@@ -25,6 +25,7 @@ import CaseStudyChapterNav, {
 } from "@/components/project/CaseStudyChapterNav";
 import PullQuote from "@/components/project/PullQuote";
 import NextProjectTakeover from "@/components/project/NextProjectTakeover";
+import ScreensFirstCaseStudy from "@/components/project/ScreensFirstCaseStudy";
 import { ProjectType } from "@/types/project";
 import {
   getCaseStudyNarrative,
@@ -115,7 +116,7 @@ const createMetaByProperty = (property: string) => {
 const DEFAULT_SHARE_IMAGE =
   "https://reggiealleyne.com/images/reggie-alleyne-portfolio-og-20260915.jpg";
 const DEFAULT_SHARE_IMAGE_ALT =
-  "Reggie Alleyne, UX/UI Designer and Frontend Developer";
+  "Reggie Alleyne portfolio with a Figma-inspired canvas and selected product design work.";
 
 const defaultChapterOrder: CaseStudyChapterKey[] = [
   "glance",
@@ -193,7 +194,8 @@ const Project = () => {
         const isNumeric = !isNaN(Number(lookupSlug));
         const project = await getProject(isNumeric ? Number(lookupSlug) : lookupSlug);
         if (!project) {
-          throw new ProjectNotFoundError(`Project not found: ${lookupSlug}`);
+          toast.error(`Project not found: ${lookupSlug}`);
+          throw new Error(`Project not found: ${lookupSlug}`);
         }
         return project;
       } catch (err) {
@@ -203,7 +205,7 @@ const Project = () => {
     },
     enabled: Boolean(slug),
     placeholderData: getLocalProjectPlaceholder,
-    retry: (failureCount, error) => !(error instanceof ProjectNotFoundError) && failureCount < 1
+    retry: 1
   });
   useEffect(() => {
     // Special handling for projects that might need to hide the header image
@@ -228,7 +230,7 @@ const Project = () => {
   useEffect(() => {
     if (!project) return;
 
-    const title = `${project.title} | Reggie Alleyne`;
+    const title = projectPageTitle(project.title);
     const description =
       project.fullDescription || project.description || project.summary;
     const canonicalUrl = getProjectCanonicalUrl(project);
@@ -297,7 +299,7 @@ const Project = () => {
 
   // Handle loading state
   if (isLoading) {
-    return <main id="main-content" tabIndex={-1} className="min-h-screen bg-white px-4 pt-24 text-text-primary">
+    return <div className="min-h-screen bg-white px-4 pt-24 text-text-primary">
         <div className="mx-auto w-full max-w-7xl">
           <div className="animate-pulse rounded-2xl border border-gray-200 bg-slate-50 p-5 sm:p-8">
             <div className="mb-5 h-4 w-28 rounded-full bg-slate-200"></div>
@@ -313,15 +315,13 @@ const Project = () => {
             </div>
           </div>
         </div>
-      </main>;
+      </div>;
   }
-
-  if (error instanceof ProjectNotFoundError) return <NotFound />;
 
   // Handle error state
   if (error || !project) {
     console.error("Project error:", error);
-    return <main id="main-content" tabIndex={-1} className="min-h-screen bg-white px-4 pt-24 text-text-primary">
+    return <div className="min-h-screen bg-white px-4 pt-24 text-text-primary">
         <div className="mx-auto w-full max-w-7xl">
           <p className="text-red-500 mb-4">
             Error loading project:{" "}
@@ -331,7 +331,7 @@ const Project = () => {
             Return to Work
           </button>
         </div>
-      </main>;
+      </div>;
   }
 
   // Destructure project properties
@@ -409,6 +409,19 @@ const Project = () => {
     ),
   };
 
+  // Projects with a curated narrative use the screens-first layout.
+  if (narrative) {
+    return (
+      <div className="min-h-screen pb-24 md:pb-0">
+        <main>
+          <ScreensFirstCaseStudy project={project as ProjectType} />
+          <NextProjectTakeover project={project as ProjectType} />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   return <motion.div initial={{
     opacity: 0
   }} animate={{
@@ -418,7 +431,6 @@ const Project = () => {
   }} transition={{
     duration: 0.3
   }} className="min-h-screen bg-white pb-24 text-text-primary md:pb-0">
-      <main id="main-content" tabIndex={-1}>
       <CaseStudyChapterNav chapters={chapters} />
 
       {showHeaderImage && (
@@ -439,13 +451,7 @@ const Project = () => {
         ))}
       </div>
 
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6" aria-labelledby="case-contact-heading">
-        <h2 id="case-contact-heading" className="font-display text-3xl text-gray-950">Working on a similar problem?</h2>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-gray-600">Tell me about your team or project and where you need design help.</p>
-        <Link to="/#contact" className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-gray-950 px-6 py-3 font-semibold text-white hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Discuss a role or project</Link>
-      </section>
       <NextProjectTakeover project={project as ProjectType} />
-      </main>
       <Footer />
     </motion.div>;
 };

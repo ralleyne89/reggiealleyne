@@ -45,7 +45,7 @@ const narrativeSteps: Array<{
     eyebrow: "Synthesis",
     icon: SearchCheck,
     key: "constraint",
-    objectImage: "/images/narrative-objects/01-research-synthesis.png",
+    objectImage: "/images/narrative-objects/01-research-synthesis.webp",
     objectAlt: "Faceted magnifying glass and prism for research synthesis.",
   },
   {
@@ -53,7 +53,7 @@ const narrativeSteps: Array<{
     eyebrow: "Information architecture",
     icon: GitBranch,
     key: "structure",
-    objectImage: "/images/narrative-objects/02-information-architecture.png",
+    objectImage: "/images/narrative-objects/02-information-architecture.webp",
     objectAlt: "Glossy branching route nodes for information architecture.",
   },
   {
@@ -61,7 +61,7 @@ const narrativeSteps: Array<{
     eyebrow: "UI system",
     icon: PanelsTopLeft,
     key: "decision",
-    objectImage: "/images/narrative-objects/03-interface-system.png",
+    objectImage: "/images/narrative-objects/03-interface-system.webp",
     objectAlt: "Stacked modular interface blocks for a UI system.",
   },
   {
@@ -69,7 +69,7 @@ const narrativeSteps: Array<{
     eyebrow: "Implementation",
     icon: Code2,
     key: "build",
-    objectImage: "/images/narrative-objects/04-prototype-build.png",
+    objectImage: "/images/narrative-objects/04-prototype-build.webp",
     objectAlt: "Glossy code cube for prototype and build work.",
   },
   {
@@ -77,7 +77,7 @@ const narrativeSteps: Array<{
     eyebrow: "Evidence",
     icon: BadgeCheck,
     key: "proof",
-    objectImage: "/images/narrative-objects/05-proof-validation.png",
+    objectImage: "/images/narrative-objects/05-proof-validation.webp",
     objectAlt: "Proof badge with chart facets for validation.",
   },
   {
@@ -85,7 +85,7 @@ const narrativeSteps: Array<{
     eyebrow: "Learning",
     icon: Lightbulb,
     key: "reflection",
-    objectImage: "/images/narrative-objects/06-reflection-learning.png",
+    objectImage: "/images/narrative-objects/06-reflection-learning.webp",
     objectAlt: "Luminous prism lamp for reflection and learning.",
   },
 ];
@@ -235,7 +235,7 @@ const TimelineStep = ({
           style={glowStyle}
         />
         <span className="relative z-10">
-          {String(index + 1).padStart(2, "0")}
+          {index + 1}
         </span>
       </motion.span>
 
@@ -257,12 +257,6 @@ const TimelineStep = ({
             <p className="text-sm font-semibold leading-5 text-primary">
               {step.eyebrow}
             </p>
-            <span
-              className="font-display text-4xl leading-none text-gray-200"
-              aria-hidden="true"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
           </div>
           <h3 className="font-display text-2xl leading-tight text-gray-950">
             {step.label}
@@ -328,6 +322,10 @@ const presentationHeadings: Record<
   "trust-led": {
     eyebrow: "Trust decisions",
     title: "How trust shaped the host workflow",
+  },
+  "service-led": {
+    eyebrow: "Design decisions",
+    title: "From the first inquiry to a clear handoff.",
   },
 };
 
@@ -397,6 +395,7 @@ const getProjectFlow = (
   narrativeSteps
     .map((step) => ({
       ...step,
+      label: project.slug === "motorflow" && step.key === "structure" ? "Map the service path" : step.label,
       body: getFlowCopy(step.key, narrative, project),
     }))
     .filter((step) => step.body);

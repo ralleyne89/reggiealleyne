@@ -1,21 +1,25 @@
 import Footer from "@/components/layout/Footer";
+import HomeLoader from "@/components/home/HomeLoader";
 import HeroSection from "@/components/home/HeroSection";
 import FeaturedProjectsSection from "@/components/home/FeaturedProjectsSection";
 import PlaygroundPreviewSection from "@/components/home/PlaygroundPreviewSection";
-import ToolStackSection from "@/components/home/ToolStackSection";
+import StatementSection from "@/components/home/StatementSection";
 import ContactSection from "@/components/home/ContactSection";
-import { usePageMetadata } from "@/hooks/usePageMetadata";
+import { HOME_ROUTE_META } from "@/config/routeMeta";
+import { usePageMeta } from "@/lib/pageMeta";
 
 const Index = () => {
-  usePageMetadata("/");
+  usePageMeta(HOME_ROUTE_META);
+
   return (
     <>
-      <main id="main-content" tabIndex={-1}>
-      <HeroSection />
-      <FeaturedProjectsSection />
-      <PlaygroundPreviewSection />
-      <ToolStackSection />
-      <ContactSection />
+      <HomeLoader />
+      <main>
+        <HeroSection />
+        <FeaturedProjectsSection />
+        <StatementSection />
+        <PlaygroundPreviewSection />
+        <ContactSection />
       </main>
       <Footer />
     </>

@@ -18,6 +18,7 @@ interface ProjectHeaderProps {
 
 interface CaseStudyHeroConfig {
   image: string;
+  layout?: "wide";
   imageFit?: CSSProperties["objectFit"];
   imageFrameRatio?: CSSProperties["aspectRatio"];
   imagePosition?: string;
@@ -29,78 +30,84 @@ const caseStudyHeroConfigs: Array<{
   config: CaseStudyHeroConfig;
 }> = [
   {
+    matches: (title) => title === "Motorflow",
+    config: {
+      image: "/images/motorflow/home-desktop.png",
+      layout: "wide",
+      imageFit: "contain",
+      imageFrameRatio: "16 / 10",
+      imagePosition: "center",
+      useProjectImage: true,
+    },
+  },
+  {
     matches: (title) => title.includes("SymptomCheckr"),
     config: {
-      image: "/images/symptomcheckr-trust-ai-card.jpg",
+      image: "/images/symptomcheckr-trust-ai-card.webp",
       useProjectImage: true,
     },
   },
   {
     matches: (title) => title === "TECH NOIR",
     config: {
-      image: "/images/a473ef7d-6076-4386-af99-13262b6e684f.png",
+      image: "/images/a473ef7d-6076-4386-af99-13262b6e684f.webp",
+      layout: "wide",
       imageFit: "contain",
-      imageFrameRatio: "16 / 10",
+      imageFrameRatio: "2 / 1",
+      imagePosition: "center",
       useProjectImage: true,
     },
   },
   {
     matches: (title) => title === "WRISTBAND",
     config: {
-      image: "/images/58637294-5300-47d9-918b-91da32843369.png",
+      image: "/images/58637294-5300-47d9-918b-91da32843369.webp",
     },
   },
   {
     matches: (title) => title.includes("Improv Learning"),
     config: {
-      image: "/images/973f2c83-3ea0-443a-b54c-7f2a59dfbee0.png",
+      image: "/images/973f2c83-3ea0-443a-b54c-7f2a59dfbee0.webp",
     },
   },
   {
     matches: (title) => title === "Doggy Date",
     config: {
-      image: "/images/0b86301b-18ba-4c43-bd8a-ee1e0b41e1cd.png",
+      image: "/images/0b86301b-18ba-4c43-bd8a-ee1e0b41e1cd.webp",
     },
   },
   {
     matches: (title) => title === "Chill Vibes Music Player",
     config: {
-      image: "/images/85ce6121-b2ba-435d-b8cd-2606e0e3cc63.png",
+      image: "/images/chill-vibes/v2/desktop.webp",
+      useProjectImage: true,
     },
   },
   {
     matches: (title) => title === "CLLCTVE Platform",
     config: {
-      image: "/images/009d9393-dfb9-453e-8811-1f52d78bf7f1.png",
-      imageFit: "contain",
-      imageFrameRatio: "16 / 10",
+      image: "/images/cllctve/v2/home.webp",
+      useProjectImage: true,
     },
   },
   {
     matches: (title) => title.includes("Litmus AI"),
     config: {
-      image: "/images/litmus-live-assessment.png",
-      imageFit: "contain",
-      imageFrameRatio: "16 / 10",
-    },
-  },
-  {
-    matches: (title) => title.includes("Vault.js Validate"),
-    config: {
-      image: "/images/vaultjs-security-dashboard-clean.png",
+      image: "/images/litmus-ai-literacy-card.webp",
+      useProjectImage: true,
     },
   },
   {
     matches: (title) => title.includes("ScentStack"),
     config: {
-      image: "/images/scentstack-project-detail-hero.png",
+      image: "/images/scentstack/home.webp",
       imagePosition: "center center",
     },
   },
   {
     matches: (title) => title.includes("Staybooked"),
     config: {
-      image: "/images/staybooked/marketing-homepage-hero-desktop.png",
+      image: "/images/staybooked/marketing-homepage-hero-desktop.webp",
       imageFit: "contain",
       imageFrameRatio: "16 / 10",
       imagePosition: "center center",
@@ -109,14 +116,14 @@ const caseStudyHeroConfigs: Array<{
   {
     matches: (title) => title.includes("Pretty Paws"),
     config: {
-      image: "/images/pretty-paws/project-detail-hero-v2.jpg",
+      image: "/images/pretty-paws/project-detail-hero-v2.webp",
     },
   },
   {
     matches: (title) => title === "Bob's Big Break",
     config: {
-      image: "/images/BBB-banner2.png",
-      imagePosition: "right center",
+      image: "/images/bobs-big-break/v2/desktop.webp",
+      useProjectImage: true,
     },
   },
 ];
@@ -146,16 +153,10 @@ const ProjectHeader = ({
   const headerRef = useRef<HTMLElement>(null);
   const [imageError, setImageError] = useState(false);
   const heroConfig = getCaseStudyHeroConfig(title);
+  const isWideHero = heroConfig?.layout === "wide";
   const heroImage =
     heroConfig && !heroConfig.useProjectImage ? heroConfig.image : image;
   const heroImageFit = heroConfig?.imageFit;
-  const heroCaption = title === "CLLCTVE Platform"
-    ? "Creator dashboard from the project archive."
-    : title.includes("Litmus AI")
-      ? "Assessment start: choose a level before answering."
-      : title.includes("Staybooked")
-        ? "Marketing page from the room-focused MVP. The current live product has since evolved."
-        : undefined;
   const heroImageFrameRatio = heroConfig?.imageFrameRatio;
   const heroImagePosition = heroConfig?.imagePosition;
   const heroFrameStyle: CSSProperties | undefined = heroImageFrameRatio
@@ -246,24 +247,26 @@ const ProjectHeader = ({
           },
         );
 
-        gsap.to(media, {
-          ease: "none",
-          y: -70,
-          scrollTrigger: {
-            trigger: header,
-            start: "top top",
-            end: "bottom top",
-            scrub: 1.2,
-          },
-        });
+        if (!isWideHero) {
+          gsap.to(media, {
+            ease: "none",
+            y: -70,
+            scrollTrigger: {
+              trigger: header,
+              start: "top top",
+              end: "bottom top",
+              scrub: 1.2,
+            },
+          });
+        }
       }
     }, header);
 
     return () => context.revert();
-  }, []);
+  }, [isWideHero]);
 
   return (
-    <header ref={headerRef} className={`project-cinema-hero${heroCaption ? " project-cinema-hero--interface" : ""}`}>
+    <header ref={headerRef} className="project-cinema-hero" data-hero-layout={heroConfig?.layout}>
       <div className="project-cinema-hero__grid">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -317,7 +320,7 @@ const ProjectHeader = ({
           </div>
 
           <div className="project-cinema-hero__media-wrap">
-            <div data-project-hero-media className={`project-cinema-hero__media${heroCaption ? " project-cinema-hero__media--interface" : ""}`}>
+            <div data-project-hero-media className="project-cinema-hero__media">
               <div className="project-cinema-hero__selection" aria-hidden="true">
                 <span className="project-cinema-hero__handle project-cinema-hero__handle--tl" />
                 <span className="project-cinema-hero__handle project-cinema-hero__handle--tr" />
@@ -330,18 +333,17 @@ const ProjectHeader = ({
               >
                 <img
                   src={imageError ? "/placeholder.svg" : heroImage}
-                  alt={heroCaption || title}
+                  alt={title}
                   className="project-cinema-hero__image"
                   style={heroImageStyle}
                   loading="eager"
                   decoding="async"
                   fetchpriority="high"
-                  sizes="(min-width: 1024px) 42rem, 100vw"
+                  sizes={isWideHero ? "(min-width: 1280px) 76rem, 100vw" : "(min-width: 1024px) 42rem, 100vw"}
                   onError={() => setImageError(true)}
                 />
               </div>
             </div>
-            {heroCaption ? <p className="mt-4 text-sm leading-6 text-gray-600">{heroCaption}</p> : null}
           </div>
         </motion.div>
       </div>

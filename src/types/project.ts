@@ -12,6 +12,9 @@ export interface ProjectVisual {
 
   /** Optional supporting note for comparison or context */
   note?: string | null;
+
+  /** Portrait phone screens render narrower than wide desktop screens */
+  orientation?: "wide" | "tall";
 }
 
 export interface ProjectType {
@@ -116,6 +119,8 @@ export interface ProjectType {
   
   /** Link to live demo or deployed project */
   liveUrl?: string | null;
+  /** Hide the prototype prompt when liveUrl leads to an operating business site. */
+  liveUrlIsCurrentSite?: boolean;
   
   /** Link to Figma design */
   figmaUrl?: string | null;

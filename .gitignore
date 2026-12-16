@@ -32,3 +32,6 @@ graphify-out/.graphify_root
 graphify-out/manifest.json
 graphify-out/cost.json
 graphify-out/cache/
+
+# Local hook state
+.claude/.last-check-pass

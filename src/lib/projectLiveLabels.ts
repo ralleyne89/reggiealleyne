@@ -1,5 +1,7 @@
 export const getProjectLiveLabel = (projectSlug?: string) => {
   switch (projectSlug) {
+    case "motorflow":
+      return "Visit Motorflow";
     case "tech-noir":
       return "Open interactive demo";
     case "chill-vibes-music-player":
@@ -14,6 +16,8 @@ export const getProjectLiveLabel = (projectSlug?: string) => {
       return "Visit Pretty Paws";
     case "bobs-big-break":
       return "Play Game";
+    case "glam-house":
+      return "Visit the live Shopify store";
     case "voc-copilot":
       return "View Case Study Site";
     default:
