@@ -134,7 +134,7 @@ const screenCopyBySlug: Record<string, Record<string, ScreenCopy>> = {
     },
     "/images/voc-copilot-counts.jpg": {
       label: "Counted and cited chapter",
-      note: "The guardrail in one line: code computes every number and the model never writes one. Quotes only render when they match their stored review word for word.",
+      note: "The guardrail in one line: code computes every number and the model never writes one. A quote only renders when its exact words appear in the stored review.",
     },
   },
 };
@@ -274,7 +274,7 @@ const interfaceEvidenceCopyBySlug: Record<string, InterfaceEvidenceCopy> = {
       {
         icon: Workflow,
         label: "Collect before counting",
-        body: "Reviews from every source go into one pile, and duplicates are dropped first, so a repeated complaint can't inflate a theme.",
+        body: "Reviews from every source go into one pile, and duplicate reviews are dropped first, so the same review can't inflate a theme twice.",
       },
       {
         icon: PanelsTopLeft,
@@ -284,7 +284,7 @@ const interfaceEvidenceCopyBySlug: Record<string, InterfaceEvidenceCopy> = {
       {
         icon: Eye,
         label: "Show the words behind each claim",
-        body: "Every quote is an exact match to its stored review, or it is dropped. A PM can open any theme and read the evidence before making a call.",
+        body: "Every quote is an exact passage from its stored review, or it is dropped. A PM can open any theme and read the evidence before making a call.",
       },
     ],
   },

@@ -19,13 +19,16 @@ const legacy = new Set([
   "chill-vibes-music-player",
   "cllctve-platform",
   "covelo-timecard-system",
+  "doggy-date",
   "glam-house",
   "health-at-home",
   "helm",
   "improv-learning",
   "pretty-paws-grooming",
   "scent-stack",
+  "symptom-checkr",
   "tutor-d",
+  "wristband",
 ]);
 
 const evidence = fs.readFileSync(evidenceFile, "utf8");
@@ -41,6 +44,8 @@ const section = (startMarker, endMarker) => {
 
 const screenCopy = section("const screenCopyBySlug", "const excludedScreenSourcesBySlug");
 const evidenceCopy = section("const interfaceEvidenceCopyBySlug", "const compactItems");
+// Images the page leaves out on purpose need no caption.
+const excluded = section("const excludedScreenSourcesBySlug", "const processSteps");
 
 const slugBlock = (source, slug) => {
   const re = new RegExp(`\\n  "?${slug.replace(/[-]/g, "\\-")}"?: \\{`);
@@ -56,19 +61,32 @@ const failures = [];
 for (const file of fs.readdirSync(projectsDir)) {
   if (!file.endsWith(".ts")) continue;
   const source = fs.readFileSync(path.join(projectsDir, file), "utf8");
-  const slug = source.match(/slug:\s*"([^"]+)"/)?.[1];
-  if (!slug || legacy.has(slug)) continue;
+  const slug = source.match(/slug:\s*["']([^"']+)["']/)?.[1];
+  if (!slug) {
+    failures.push(`${file}: could not find a slug, so it was not checked`);
+    continue;
+  }
+  if (legacy.has(slug)) continue;
 
   if (!slugBlock(evidenceCopy, slug)) {
     failures.push(`${slug}: no entry in interfaceEvidenceCopyBySlug`);
   }
 
   const imagesBlock = source.match(/images:\s*\[([\s\S]*?)\]/)?.[1] || "";
-  const images = [...imagesBlock.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  const cover = source.match(/\bimage:\s*["']([^"']+)["']/)?.[1];
+  const images = [
+    ...[...imagesBlock.matchAll(/["']([^"']+)["']/g)].map((m) => m[1]),
+    ...(cover ? [cover] : []),
+  ].filter((image, index, all) => all.indexOf(image) === index);
+  if (!images.length) {
+    failures.push(`${slug}: could not find its images, so they were not checked`);
+  }
   const captions = slugBlock(screenCopy, slug) || "";
   // A labelled entry in the project's own visuals list also captions it.
   const visualsBlock = source.match(/visuals:\s*\[([\s\S]*?)\n\s*\],/)?.[1] || "";
+  const skipped = excluded.match(new RegExp(`"?${slug}"?:\\s*\\[([^\\]]*)\\]`))?.[1] || "";
   for (const image of images) {
+    if (skipped.includes(`"${image}"`)) continue;
     if (!captions.includes(`"${image}"`) && !visualsBlock.includes(`"${image}"`)) {
       failures.push(`${slug}: no caption in screenCopyBySlug for ${image}`);
     }
