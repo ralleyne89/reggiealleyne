@@ -18,6 +18,8 @@ export const getProjectLiveLabel = (projectSlug?: string) => {
       return "Play Game";
     case "glam-house":
       return "Visit the live Shopify store";
+    case "voc-copilot":
+      return "View Case Study Site";
     default:
       return "View Live Demo";
   }

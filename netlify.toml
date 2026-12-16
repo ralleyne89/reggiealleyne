@@ -89,6 +89,11 @@
   status = 301
 
 [[redirects]]
+  from = "/project/20"
+  to = "/project/voc-copilot"
+  status = 301
+
+[[redirects]]
   from = "/project/13"
   to = "/project/staybooked"
   status = 301

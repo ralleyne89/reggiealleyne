@@ -16,6 +16,7 @@ import { getMotorflowProject } from './projects/motorflow';
 import { getHelmProject } from './projects/helm';
 import { getHealthAtHomeProject } from './projects/healthAtHome';
 import { getGlamHouseProject } from './projects/glamHouse';
+import { getVocCopilotProject } from './projects/vocCopilot';
 
 // Map of ID to project getter functions
 const projectGetters: Record<number, () => ProjectType> = {
@@ -35,6 +36,7 @@ const projectGetters: Record<number, () => ProjectType> = {
   17: getHelmProject,
   18: getHealthAtHomeProject,
   19: getGlamHouseProject,
+  20: getVocCopilotProject,
 };
 
 // Map of slug to project ID - FIXED to ensure correct mapping
@@ -55,6 +57,7 @@ const slugToIdMap: Record<string, number> = {
   'helm': 17,
   'health-at-home': 18,
   'glam-house': 19,
+  'voc-copilot': 20,
 };
 
 // Get a predefined project by ID
